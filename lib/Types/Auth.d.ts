@@ -95,6 +95,8 @@ export type SignalKeyStore = {
     set(data: SignalDataSet): Awaitable<void>;
      
     clear?(): Awaitable<void>;
+    list?<T extends keyof SignalDataTypeMap>(type: T): AsyncIterable<[string, SignalDataTypeMap[T]]>;
+    listIds?<T extends keyof SignalDataTypeMap>(type: T): AsyncIterable<string>;
 };
 export type SignalKeyStoreWithTransaction = SignalKeyStore & {
     isInTransaction: () => boolean;

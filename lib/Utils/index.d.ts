@@ -47,3 +47,5 @@ export * from './use-memory-auth-state';
 export * from './sqlite-auth-utils';
 export * from './interactive-messages';
 export * from './status-audience';
+export * from './audio-duration';
+export * from './migrate-auth-state';
