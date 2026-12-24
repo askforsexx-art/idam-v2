@@ -37,7 +37,7 @@ export type WAPatchCreate = {
     operation: proto.SyncdMutation.SyncdOperation;
 };
 export type Chat = proto.IConversation & {
-     
+    groupHistoryToggle?: boolean;
     lastMessageRecvTimestamp?: number;
 };
 export type ChatUpdate = Partial<Chat & {
@@ -49,6 +49,8 @@ export type ChatUpdate = Partial<Chat & {
  
 export type LastMessageList = MinimalMessage[] | proto.SyncActionValue.ISyncActionMessageRange;
 export type ChatModification = {
+    groupHistoryToggle: boolean;
+} | {
     archive: boolean;
     lastMessages: LastMessageList;
 } | {

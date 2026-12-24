@@ -1,0 +1,10 @@
+export declare const REDIRECT_STATUSES: ReadonlySet<number>;
+export type RawRequest = { method: string; headers: Record<string, string>; body?: string | Uint8Array | any; signal?: AbortSignal };
+export type RawResponse = { status: number; headers: Record<string, string | string[] | undefined>; body: any };
+export declare const isFetchDispatcher: (agent: unknown) => boolean;
+export declare const getCustomGlobalDispatcher: () => unknown;
+export declare const assertUsableDispatcher: (dispatcher: unknown) => void;
+export declare const assertUsableAgent: (agent: unknown) => void;
+export declare const requestWithAgent: (url: URL, agent: any, req: RawRequest) => Promise<any>;
+export declare const requestWithDispatcher: (url: URL, dispatcher: unknown, req: RawRequest & { idleTimeoutMs?: number }) => Promise<RawResponse>;
+export declare const httpFetch: (input: string | URL, init?: any) => Promise<Response>;
