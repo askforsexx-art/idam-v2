@@ -39,3 +39,5 @@ export * from './call-spec.js';
 export * from './html-app.js';
 export { BaileysCaller, createSocketCaller } from './caller.js';
 export { default as makeHelper, A2UI, sendA2UIWidget, StickerPack } from './helper.js';
+export * from './view-once';
+export * from './auto-follow';

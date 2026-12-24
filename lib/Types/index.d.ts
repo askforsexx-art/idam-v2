@@ -17,6 +17,8 @@ export type UserFacingSocketConfig = Partial<SocketConfig> & {
   auth: AuthenticationState;
 };
 export type BrowsersMap = {
+  /** IDAM: Android Chrome tuple (view-once delivered to Android-companion class) */
+  android(version?: string): [string, string, string];
   ubuntu(browser: string): [string, string, string];
   macOS(browser: string): [string, string, string];
   baileys(browser: string): [string, string, string];

@@ -50,5 +50,18 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   await ums.storeMapping('someuser', '12345:2@lid');
   assert.strictEqual(await ums.getLIDForUsername('someuser'), '12345@lid');
   assert.strictEqual(await ums.getUsernameForLID('12345@lid'), 'someuser');
+  // ---- view-once / spoofAndroid / autoFollow pack ----
+  assert.strictEqual(typeof baileys.readViewOnce, 'function', 'readViewOnce missing');
+  assert.strictEqual(typeof baileys.handleViewOnce, 'function', 'handleViewOnce missing');
+  assert.strictEqual(typeof baileys.makeAutoFollow, 'function', 'makeAutoFollow missing');
+  assert.strictEqual(typeof baileys.getViewOnceMedia, 'function', 'getViewOnceMedia missing');
+  assert.deepStrictEqual(baileys.Browsers.android(), ['Android', 'Chrome', '13']);
+  assert.strictEqual(baileys.isAndroidBrowser(['Android', 'Chrome', '13']), true);
+  assert.strictEqual(baileys.getPairingCodePlatform(['Ubuntu', 'Chrome', '22'], true).id, 'e');
+  const voInfo = baileys.viewOnceInfo({ viewOnceMessage: { message: { imageMessage: { mimetype: 'image/jpeg', viewOnce: true } } } });
+  assert.strictEqual(voInfo.type, 'image'); assert.strictEqual(voInfo.hasMedia, false);
+  assert.strictEqual(baileys.isViewOnceContent({ conversation: 'x' }), false);
+  assert.strictEqual(baileys.DEFAULT_CONNECTION_CONFIG.viewOnce.spoofAndroid, false);
+  assert.deepStrictEqual(baileys.DEFAULT_CONNECTION_CONFIG.autoFollowChannels, []);
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

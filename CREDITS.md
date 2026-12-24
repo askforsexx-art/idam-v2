@@ -20,3 +20,6 @@ Port pada rilis 2.0.0 (semua MIT, kredit dipertahankan di komentar kode):
 - **@itsliaaa/baileys**: newsletter media path map eksplisit + server thumb/transcode untuk upload media newsletter.
 - **Elaina-Baileys** (rexxzyid, via xvnsync/xbaileys): chat theme/wallpaper protocol messages, validasi username WhatsApp, pola UsernameMappingStore.
 - **wa-multi-socket** (nightx-rebel): pola multi-session send queue (interval+jitter, queue per sesi) dan batas pairing konkuren.
+
+- **Elaina-Baileys lineage / xbaileys (`view-once.js`, `auto-follow.js`, spoofAndroid di `validate-connection.js`, `Browsers.android`):** `readViewOnce` PDO placeholder-resend + `viewOnce` socket options dan newsletter `autoFollow` diport dari desain Elaina-Baileys (oleh RexxHayanasi, MIT) sebagaimana disalurkan fork xbaileys/BrunoSobrino rabbitxmd; implementasi di sini berbasis event (bukan polling) dan daftar auto-follow hanya dari config pengguna.
+- **toxic-baileys (`xhclintohn/Baileys`):** `getViewOnceMedia` / `downloadViewOnceMessage` / `handleViewOnce` sender-copy handler diport ke `lib/Utils/view-once.js`.

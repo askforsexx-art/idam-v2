@@ -171,6 +171,10 @@ export interface WASocket {
     getNewsletterStatuses(jid: string, options?: { count?: number; before?: number | string; after?: number | string; viewRole?: string }): Promise<NewsletterStatusList>;
     getNewsletterStatusUpdates(jid: string, options?: { count?: number; since?: number | string; before?: number | string; after?: number | string }): Promise<NewsletterStatusList>;
     readMessages(keys: proto.IMessageKey[]): Promise<void>;
+    /** IDAM: recover view-once media (PDO placeholder resend + event wait). Returns buffer:null when unrecoverable. */
+    readViewOnce(quoted: proto.IWebMessageInfo, options?: import('./Utils/view-once.js').ReadViewOnceOptions): Promise<import('./Utils/view-once.js').ReadViewOnceResult | null>;
+    /** IDAM: follow a newsletter channel now (same primitive autoFollowChannels uses on connect). */
+    autoFollowNewsletter(jid: string, options?: { mute?: boolean }): Promise<string>;
     sendPresenceUpdate(type: string, toJid?: string): Promise<void>;
     updateMediaMessage(message: proto.IWebMessageInfo): Promise<proto.IWebMessageInfo>;
     logout(msg?: string): Promise<void>;

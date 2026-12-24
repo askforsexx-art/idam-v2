@@ -126,11 +126,14 @@ Ported in 2.0.0:
   (`manager.sendMessage`, interval/jitter/max-queue) + `maxConcurrentPairings`.
 - VoIP: AudioFeeder/VoipClient `pause()`/`resume()`/`isPaused()`.
 
-Deliberately not ported: view-once recovery / platform spoofing (account-risk
-and sender-privacy features flagged in their own sources), hidden auto-follow
-channel behaviour found in one Elaina combo fork, live MEX username-management
-calls (query IDs are client-version-specific and need live-account testing;
-validation + mapping store shipped instead).
+View-once recovery (Elaina/toxic), `spoofAndroid` platform presets and
+newsletter auto-follow were added in a follow-up commit on this branch
+(see CHANGELOG [2.0.0] bullets): event-based `readViewOnce` + PDO
+placeholder resend, Android login/registration/pairing payload presets
+(default OFF), and config-driven `autoFollowChannels` (no hardcoded channel).
+Still not ported: live MEX username-management calls (query IDs are
+client-version-specific and need live-account testing; validation +
+mapping store shipped instead).
 
 Rebrand: Kurosaki/RaidenX -> **IDAM** everywhere user-facing and in code
 identifiers/strings (37 files), package renamed to

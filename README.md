@@ -38,6 +38,8 @@ Rebrand total: Kurosaki → **IDAM**. Paket npm sekarang `@kazehayadev1/idam-bai
 - **Username tools** (port Elaina): `validateUsername()`, `normalizeUsername()`, `UsernameMappingStore` (persist username ↔ LID di signal key store, LRU cache).
 - **Multi-session send queue** (pola wa-multi-socket): `manager.sendMessage(sessionId, jid, content)` dengan pacing per sesi (`sendIntervalMs`, `sendJitterMs`, `maxQueuedMessagesPerUser`) + `maxConcurrentPairings`.
 - **VoIP playlist controls**: `call.pause()` / `call.resume()` / `call.isPaused()` di samping `play`/`enqueue`/`skip` yang sudah ada, plus group call, video, dan screen share.
+- **View-once recovery** (port Elaina/toxic-baileys): `sock.readViewOnce(quotedMessage)` / util `readViewOnce(conn, quoted, options?)` — meminta resend lewat PDO placeholder resend lalu menunggu event pesan asli (bukan polling tidur). Handler `handleViewOnce(sock, { onViewOnce })` dengan sender-copy cache. Opsi `makeWASocket({ viewOnce: { placeholderResend: true, spoofAndroid: true } })` (default `false` = stock): `spoofAndroid` membuat sesi terdaftar sebagai Android phone (Pixel 6/Android 13) sehingga media view-once dikirim ke sesi ini — perlu re-pair, uji pada nomor yang siap. `Browsers.android()` untuk pairing sebagai klien Android Chrome.
+- **Newsletter auto-follow** (port Elaina-lineage): `makeWASocket({ autoFollowChannels: ['123@newsletter'], autoFollowMute: true })` mengikuti channel yang Anda daftarkan sendiri sekali saat koneksi terbuka; per-call lewat `sock.autoFollowNewsletter(jid)`. Tidak ada channel hardcoded di library.
 
 ## Features
 
