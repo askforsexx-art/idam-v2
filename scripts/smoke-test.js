@@ -90,5 +90,13 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(inlineVo.extendedTextMessage.viewOnce, true);
   const wrappedVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true }, {});
   assert.ok(wrappedVo.viewOnceMessage, 'default viewOnce send stays v1 wrapper');
+  assert.strictEqual(typeof baileys.getButtonType, 'function', 'getButtonType missing');
+  assert.strictEqual(baileys.getButtonType({ interactiveMessage: { nativeFlowMessage: { buttons: [{ name: 'quick_reply', buttonParamsJson: '{}' }] } } }), 'interactive');
+  assert.strictEqual(baileys.getButtonType({ conversation: 'x' }), null);
+  assert.strictEqual(baileys.buildInteractiveButtons([{ id: 'a', text: 'A' }])[0].name, 'quick_reply');
+  assert.strictEqual(baileys.validateInteractiveButtons([{ name: 'cta_url', buttonParamsJson: { url: 'https://x' } }]).valid, false);
+  const bizNode = baileys.getButtonArgs('cta_catalog')[0];
+  assert.strictEqual(bizNode.content.find(c => c.tag === 'interactive').content[0].attrs.v, '2');
+  assert.ok(bizNode.content.some(c => c.tag === 'quality_control'));
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });
