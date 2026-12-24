@@ -255,7 +255,7 @@ export class USyncUsernameProtocol {
     parser(node: AnyObject): string | null;
 }
 
-// --- Ditambahkan di 1.1.0: export hasil port Kurosaki-Baileys (tipe longgar; tipe rinci ada di lib/**/*.d.ts) ---
+// --- Ditambahkan di 1.1.0: export hasil port IDAM-Baileys (tipe longgar; tipe rinci ada di lib/**/*.d.ts) ---
 export const getKeyAuthor: any;
 export const writeRandomPadMax16: any;
 export const unpadRandomMax16: any;
@@ -920,3 +920,28 @@ export const CallManager: any;
 export const CallStatus: any;
 export const IncomingCall: any;
 export const Calls: any;
+
+// --- IDAM-Baileys 2.0.0 additions (tipe rinci ada di lib/Utils/*.d.ts) ---
+export const RateLimitQueue: any;
+export const createRateLimitQueue: any;
+export const validateUsername: any;
+export const normalizeUsername: any;
+export const displayUsername: any;
+export const stripUsernamePrefix: any;
+export const isUsernamePin: any;
+export const UsernameValidationError: any;
+export const USERNAME_MIN_LENGTH: any;
+export const USERNAME_MAX_LENGTH: any;
+export const USERNAME_PIN_LENGTH: any;
+export const UsernameMappingStore: any;
+export const createUsernameMappingStore: any;
+export const CHAT_THEME_PRESETS: any;
+export const CHAT_BUBBLE_PRESETS: any;
+export const CHAT_THEME_COLOR_PRESETS: any;
+export const CHAT_ANIMATED_WALLPAPER_PRESETS: any;
+export const CHAT_STOCK_WALLPAPER_IDS: any;
+export const prepareChatThemeMessage: any;
+export const prepareChatThemeMessages: any;
+export const getChatThemeExamples: any;
+export const isChatThemeExample: any;
+export const NEWSLETTER_MEDIA_PATH_MAP: any;

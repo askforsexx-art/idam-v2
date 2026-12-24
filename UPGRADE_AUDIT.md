@@ -1,30 +1,30 @@
-# RaidenX-Baileys — Upgrade Audit: upstream sync to Baileys v7.3
+# IDAM-Baileys — Upgrade Audit: upstream sync to Baileys v7.3
 
 _Audited 2026-12-24 against `WhiskeySockets/Baileys` `main` (cloned alongside this repo for reference)._
-_Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/raidenx-baileys`_
+_Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/idam-baileys`_
 
 ## TL;DR recommendation
 
 | Phase | What | Version | Status |
 |---|---|---|---|
 | **1 (this branch)** | Safe modernization of the current CJS `lib/` — WA version bump, dep bumps (same-major), metadata/repo-URL fixes, opt-in banner, smoke/check scripts | **1.2.0** | ✅ Done, ready to publish to npm |
-| **2 (next)** | Full port onto upstream v7.3 monorepo: ESM TypeScript `packages/baileys` + `baileys-core` (Rust→WASM) + new `libsignal` 7.0.1 + `protococktail` + optional `baileys-voip`, with RaidenX/Kurosaki mods re-applied as add-ons | **2.0.0** | 📋 Scoped below — this is a breaking rewrite, not a dep bump |
+| **2 (next)** | Full port onto upstream v7.3 monorepo: ESM TypeScript `packages/baileys` + `baileys-core` (Rust→WASM) + new `libsignal` 7.0.1 + `protococktail` + optional `baileys-voip`, with IDAM/IDAM mods re-applied as add-ons | **2.0.0** | 📋 Scoped below — this is a breaking rewrite, not a dep bump |
 
-**Why not just "bump deps to 7.3"?** Upstream 7.x is no longer a single CJS package you can drop in. It is now a pnpm monorepo, ESM-only, and its Signal/crypto core moved to a prebuilt Rust/WASM package. RaidenX ships *compiled CJS* (`lib/*.js`, no `src/`) plus ~40 custom files. A blind file-copy would break every custom feature. Phase 1 ships something publishable today; Phase 2 is the real sync.
+**Why not just "bump deps to 7.3"?** Upstream 7.x is no longer a single CJS package you can drop in. It is now a pnpm monorepo, ESM-only, and its Signal/crypto core moved to a prebuilt Rust/WASM package. IDAM ships *compiled CJS* (`lib/*.js`, no `src/`) plus ~40 custom files. A blind file-copy would break every custom feature. Phase 1 ships something publishable today; Phase 2 is the real sync.
 
 ---
 
-## 1. Current (RaidenX 1.1.0) vs upstream (7.3.0)
+## 1. Current (IDAM 1.1.0) vs upstream (7.3.0)
 
-| | RaidenX 1.1.0 | Upstream Baileys 7.3.0 (`WhiskeySockets/Baileys@main`) |
+| | IDAM 1.1.0 | Upstream Baileys 7.3.0 (`WhiskeySockets/Baileys@main`) |
 |---|---|---|
-| Package | `@kazehayadev1/raidenx-baileys@1.1.0` | `baileys@7.3.0` (monorepo root is private) |
+| Package | `@kazehayadev1/idam-baileys@1.1.0` | `baileys@7.3.0` (monorepo root is private) |
 | Module system | Dual CJS+ESM wrapper (`lib/index.js` + generated `lib/index.mjs`) | ESM only (`"type":"module"`, `tsc` + `tsc-esm-fix`) |
 | Source layout | **No `src/`** — compiled `lib/` committed (217 `.js`, 407 files) | `packages/baileys/src/*.ts` (446 `.ts` across packages) |
 | WA client version | `2.3000.1057193885` | `2.3000.1060042243` (`packages/baileys/src/Defaults/baileys-version.json`) |
 | WAProto | `WAProto/index.js` 8.2 MB / 189k lines, CJS (`require("protobufjs/minimal.js")`), WA `1057193885` | `protococktail@3.1058448691.0` — ESM `index.js` 6.6 MB / 150k lines, revision `1058448691`, plus `data/{binary,abprops,wam,mex,media}` |
 | Signal | `libsignal` via `github:RahmadTenpoles/libsignal-node` (old JS) | `libsignal@7.0.1` built on `baileys-core@0.6.1` (Rust→WASM, prebuilt fetched on install) |
-| VoIP/calls | Custom `lib/CallManager` + `lib/VoIP` (Kurosaki WASM) | Separate optional package `baileys-voip@0.1.3` (WASM, peer `baileys@^7.2.0`, `node-datachannel`) |
+| VoIP/calls | Custom `lib/CallManager` + `lib/VoIP` (IDAM WASM) | Separate optional package `baileys-voip@0.1.3` (WASM, peer `baileys@^7.2.0`, `node-datachannel`) |
 | Package manager | `yarn@1.22.19` | `pnpm@10.28.2` (workspace, `pnpm-workspace.yaml`) |
 | Node | `>=20` | `>=20` |
 
@@ -34,7 +34,7 @@ _Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/raidenx
 |---|---|---|---|---|
 | `pino` | `^7.0.0` | `^9.6.0` | `^9.6` | Same logger API; verify `pino-pretty` users pin their own |
 | `ws` | `^8.13.0` | `^8.21.0` | `^8.21.0` | Allows latest 8.23.x |
-| `axios` | `^1.3.3` | `^1.7.9` | — (upstream dropped axios) | RaidenX still uses it (registration, media fetch) |
+| `axios` | `^1.3.3` | `^1.7.9` | — (upstream dropped axios) | IDAM still uses it (registration, media fetch) |
 | `protobufjs` | `^7.2.4` | `^7.5.5` | `^7.6.5` via protococktail | CJS `protobufjs/minimal` still present in 7.x |
 | `typescript` (dev) | `^4.6.4` | `^5.8.2` | `^5.8.2` | dev only (no `src/` build in Phase 1) |
 | `@types/node` (dev) | `^16.0.0` | `^20.9.0` | `^20.9.0` | dev only |
@@ -47,37 +47,37 @@ _Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/raidenx
 
 Registry check at audit time (2026-12-24): `baileys@7.3.0`, `protococktail@3.1058448691.0`, `pino@10.4.0`, `ws@8.23.4`, `axios@1.23.0` — existing `^` ranges already admit the latest patch/minor, so the bumps above mainly raise the *minimum* supported version.
 
-## 3. RaidenX/Kurosaki-only code that must survive the Phase-2 port
+## 3. IDAM/IDAM-only code that must survive the Phase-2 port
 
 These have **no upstream equivalent** (or upstream equivalents with different APIs). Inventory from `lib/`:
 
 - **Modded/** (integrated features, not add-ons): `bot-signature` (WA_BOT_MSG proof verify), `extras`, `html-app`, `metaai`, `rich-reader`, `message_builder`
 - **CallManager/** (VoIP WASM compat layer, `createCallManager`/`CallManager`), **Mcp/** (`makeMcpServer`)
-- **Socket/** extras: `clutch-handler`, `dugong`, `newsletter-kurosaki`, `registration`, `usync`, plus RaidenX modifications inside `messages-send` (`sendPrivateRelay`, `photoPoll`/`buttonLocation`/`rawMessage`, meta relay nodes), `messages-recv`, `groups`, `chats`, `business`, `mex`
+- **Socket/** extras: `clutch-handler`, `dugong`, `newsletter-idam`, `registration`, `usync`, plus IDAM modifications inside `messages-send` (`sendPrivateRelay`, `photoPoll`/`buttonLocation`/`rawMessage`, meta relay nodes), `messages-recv`, `groups`, `chats`, `business`, `mex`
 - **Utils/** extras (~35 files): rich-message family (`rich-*`, `a2ui`), `html-app`, `auth-store` + multi-DB auth states (mongo/mysql/postgres/redis/rosedb/single-file/sqlite/sql.js), `multi-session`, `native-backend`, `seller-key-memory`→`sender-key-memory`, `scheduled-message`, `payment-messages`, `sticker-pack`, `stealth-guard`/`anchor-guard`/`session-security`/`restriction-utils`, `ttl-cache`, `atomic-write`, `baileys-event-stream`, `caller`, `channel-messages`, `offline-node-processor`, `media-processor`, `group-metadata-cache`, `helper`
-- **Store/** (`make-in-memory-store`, cache-manager store), **Types/Newsletter.kurosaki**
+- **Store/** (`make-in-memory-store`, cache-manager store), **Types/Newsletter.idam**
 - **WAProto custom retentions**: `LIDMigrationMapping` / `LIDMigrationMappingSyncPayload` (used by `process-message`); spot-checked symbols (`BotProgressIndicatorMetadata`, `RequestPaymentMessage`, `InteractiveMessage`) also exist in upstream protococktail ✅
-- **Import-time banner** in `lib/index.js` (clears console + prints logo on `require()`) → made opt-in in Phase 1 (`RAIDEN_SHOW_BANNER=1`). Upstream has no banner; in 2.0 it should move to an example, not the entry point.
+- **Import-time banner** in `lib/index.js` (clears console + prints logo on `require()`) → made opt-in in Phase 1 (`IDAM_SHOW_BANNER=1`). Upstream has no banner; in 2.0 it should move to an example, not the entry point.
 
 ## 4. Other issues found
 
 | Issue | Severity | Phase-1 fix |
 |---|---|---|
-| `package.json` repository URL pointed to old `raiden-baileys` repo; README install name `@kazehayadev1/raiden-baileys` ≠ actual package `…/raidenx-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
+| `package.json` repository URL pointed to old `raiden-baileys` repo; README install name `@kazehayadev1/raiden-baileys` ≠ actual package `…/idam-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
 | `npm run lint` pointed at non-existent `src/` | Medium | ✅ `scripts/check-lib.js` (syntax-checks `lib/`+`WAProto`) |
 | No test script | Medium | ✅ `scripts/smoke-test.js` + `npm test` |
 | WA version hardcoded in 3 places (`baileys-version.json`, `Defaults/index.js` fallback, `Utils/generics.js`) | Low | ✅ All synced to `1060042243`; dedupe to single source in 2.0 |
-| Importing the library cleared the host terminal & printed a logo | Medium (breaks apps/servers) | ✅ Opt-in via `RAIDEN_SHOW_BANNER=1` |
+| Importing the library cleared the host terminal & printed a logo | Medium (breaks apps/servers) | ✅ Opt-in via `IDAM_SHOW_BANNER=1` |
 | Runtime `npm audit`: `uuid@9` moderate advisory (GHSA-w5hq-g745-h8pq) | Low | ✅ Bumped `uuid` to `^11.1.1` (same `v4()` API). Remaining: `music-metadata@7` → vulnerable `file-type` (high); upstream 7.3 dropped `music-metadata` entirely, so it is removed — not blindly bumped — in Phase 2 |
 | `engines`/CI: none in repo (no GitHub Actions) | Low | 📋 Add CI in Phase 2 (check-lib + smoke on Node 20/22) |
-| **`libsignal` dep pointed to private fork `github:RahmadTenpoles/libsignal-node` (verified 2026-12-24: GitHub returns auth-required for `ls-remote https://…/RahmadTenpoles/libsignal-node.git`, while `WhiskeySockets/libsignal-node` is public) — fresh `npm install` fails for everyone without access** | **Critical** | ✅ Switched to `github:WhiskeySockets/libsignal-node` (same source Baileys 6.7.18 shipped; RaidenX only uses classic APIs: `SessionCipher/SessionBuilder/SessionRecord/ProtocolAddress/curve`). ⚠️ If the Rahmad fork carried custom patches, re-apply them as documented patches in Phase 2 (upstream `libsignal@7.0.1` supersedes) and re-test real pairing |
+| **`libsignal` dep pointed to private fork `github:RahmadTenpoles/libsignal-node` (verified 2026-12-24: GitHub returns auth-required for `ls-remote https://…/RahmadTenpoles/libsignal-node.git`, while `WhiskeySockets/libsignal-node` is public) — fresh `npm install` fails for everyone without access** | **Critical** | ✅ Switched to `github:WhiskeySockets/libsignal-node` (same source Baileys 6.7.18 shipped; IDAM only uses classic APIs: `SessionCipher/SessionBuilder/SessionRecord/ProtocolAddress/curve`). ⚠️ If the Rahmad fork carried custom patches, re-apply them as documented patches in Phase 2 (upstream `libsignal@7.0.1` supersedes) and re-test real pairing |
 
 ## 5. Phase 2 plan (2.0.0) — recommended execution order
 
-1. **Scaffold from upstream**: copy `packages/baileys` (7.3.0 TS `src/`) + workspace deps (`baileys-core`, `libsignal`, `protococktail`, optional `baileys-voip`) into this repo as a pnpm workspace; keep `@kazehayadev1/raidenx-baileys` name. Decide CJS: upstream is ESM-only — either ship ESM-only (breaking, cleanest) or add a CJS build step like `libsignal` does (`dist/cjs` + `mark-cjs` script).
+1. **Scaffold from upstream**: copy `packages/baileys` (7.3.0 TS `src/`) + workspace deps (`baileys-core`, `libsignal`, `protococktail`, optional `baileys-voip`) into this repo as a pnpm workspace; keep `@kazehayadev1/idam-baileys` name. Decide CJS: upstream is ESM-only — either ship ESM-only (breaking, cleanest) or add a CJS build step like `libsignal` does (`dist/cjs` + `mark-cjs` script).
 2. **WAProto**: replace with `protococktail@3.1058448691.0`; re-add `LIDMigrationMapping*` if missing; run encode/decode spot-checks for every Modded message type before switching defaults.
-3. **Port mods as add-ons first, core patches second**: `Modded/`, `Mcp/`, rich-message utils, multi-DB auth states, Store → new `src/` modules with minimal edits. Then re-apply core patches (`sendPrivateRelay`, meta/biz relay nodes, `newsletter-kurosaki`, LID session canonicalization) file-by-file against upstream `src/Socket/*`, using upstream tests (`packages/baileys/src/__tests__/`) as the regression net.
-4. **Signal/VoIP decision**: adopt upstream `libsignal@7.0.1` (WASM) and evaluate `baileys-voip@0.1.3` vs keeping Kurosaki `CallManager` — do not ship both calling stacks.
+3. **Port mods as add-ons first, core patches second**: `Modded/`, `Mcp/`, rich-message utils, multi-DB auth states, Store → new `src/` modules with minimal edits. Then re-apply core patches (`sendPrivateRelay`, meta/biz relay nodes, `newsletter-idam`, LID session canonicalization) file-by-file against upstream `src/Socket/*`, using upstream tests (`packages/baileys/src/__tests__/`) as the regression net.
+4. **Signal/VoIP decision**: adopt upstream `libsignal@7.0.1` (WASM) and evaluate `baileys-voip@0.1.3` vs keeping IDAM `CallManager` — do not ship both calling stacks.
 5. **Drop/replace legacy deps**: `chalk@4`→native/`chalk@5` (ESM), `node-fetch@2`→global fetch, `cache-manager@4`→upstream `@cacheable/node-cache`/LRU, GitHub `libsignal` fork→upstream.
 6. **Version bump to 2.0.0** with migration notes (ESM import, `makeWASocket` unchanged where possible, removed deep CJS paths documented). Publish with provenance (`publishConfig.provenance` like upstream).
 
@@ -93,3 +93,49 @@ npm publish --access public   # needs your npm login/token — cannot be done fr
 ```
 
 > ⚠️ Not yet tested against a real WhatsApp connection (pairing/handshake with the new WA version string). Test `example` pairing in a disposable session before announcing 1.2.0 widely. The `libsignal` GitHub dependency also means `npm install` needs network access to GitHub.
+
+## 7. IDAM 2.0.0 massive upgrade (2026-12-24, branch upgrade/idam-massive-v2)
+
+Direction (per project owner): upgrade **our modded fork** from other modded
+forks — not a replacement with the official package. Sources cloned for diffing
+(side workspace, not committed): Khyz-Baileys 3.1.0, toxic-baileys 1.9.9,
+@vinzsockets/baileys 1.0.1, @itsliaaa/baileys 0.5.6, xvnsync/xbaileys,
+nightx-rebel/wa-multi-socket. `kazehayadev01/kurosaki-baileys` is private on
+GitHub (clone requires auth); RaidenX already contained the merged Kurosaki
+code, so the 1.0.6 VoIP surface (playlist/group/video/screen-share) was verified
+in-tree instead of re-cloned.
+
+Already present in RaidenX 1.1 (verified, not re-ported): full JID utils
+(@hosted/@hosted.lid, isJidBot/isJidMetaAI/transferDevice), richMessage card,
+sendPrivateRelay, LID mapping + session migration, VoIP playlist/group/video/
+screen-share, multi-session manager with backoff+jitter reconnect, SQLite auth
+via node:sqlite with multi-file migration, creds.me.lid handling.
+
+Ported in 2.0.0:
+- Khyz: opt-in `rateLimit` send queue (dependency-free RateLimitQueue),
+  `relayMessage` `onTarget`, carousel shorthand in sendMessage.
+- Toxic: SQLite auth AES-256-GCM `encryptionKey`, pre-key pruning
+  (`maxPreKeys`), VACUUM compaction (`compactThresholdBytes`, `compact()`,
+  `prunePreKeys()`); multi-file `maxPreKeys` pruning.
+- itsliaaa: `NEWSLETTER_MEDIA_PATH_MAP` + server thumb/transcode params and
+  thumbnail fields in newsletter/media upload.
+- Elaina/xbaileys: chat themes (`sendChatTheme`/`setThemeGroup`/
+  `setChatThemeGroup`, presets, stock/animated/custom wallpaper, reset),
+  username validation + persistent `UsernameMappingStore` (LRU + key store).
+- wa-multi-socket pattern: multi-session safe send queue
+  (`manager.sendMessage`, interval/jitter/max-queue) + `maxConcurrentPairings`.
+- VoIP: AudioFeeder/VoipClient `pause()`/`resume()`/`isPaused()`.
+
+Deliberately not ported: view-once recovery / platform spoofing (account-risk
+and sender-privacy features flagged in their own sources), hidden auto-follow
+channel behaviour found in one Elaina combo fork, live MEX username-management
+calls (query IDs are client-version-specific and need live-account testing;
+validation + mapping store shipped instead).
+
+Rebrand: Kurosaki/RaidenX -> **IDAM** everywhere user-facing and in code
+identifiers/strings (37 files), package renamed to
+`@kazehayadev1/idam-baileys` 2.0.0. Exceptions kept intentionally: GitHub repo
+slug (`kazehayadev01/raidenx-baileys`, remote unchanged), legacy alias files
+`lib/Socket/newsletter-kurosaki.js` + `lib/Types/Newsletter.kurosaki.js`,
+legacy env `RAIDEN_SHOW_BANNER`, upstream license/credit notices, and the
+migration note in CHANGELOG/CREDITS.

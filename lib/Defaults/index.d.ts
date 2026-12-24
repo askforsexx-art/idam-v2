@@ -54,6 +54,7 @@ export declare const MEDIA_HKDF_KEY_MAPPING: {
     'biz-cover-photo': string;
 };
 export type MediaType = keyof typeof MEDIA_HKDF_KEY_MAPPING;
+export declare const NEWSLETTER_MEDIA_PATH_MAP: { [key in MediaType]?: string };
 export declare const MEDIA_KEYS: MediaType[];
 export declare const MIN_PREKEY_COUNT = 5;
 export declare const INITIAL_PREKEY_COUNT = 812;

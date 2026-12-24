@@ -294,6 +294,8 @@ export type AnyMessageContent =
   | {
       /** AI rich response; editrich mengedit pesan setelah terkirim (delay dalam ms) */
       richMessage: { [key: string]: any; editrich?: { delay?: number; [key: string]: any } };
+      /** IDAM/Khyz carousel: swipeable interactive cards in one message */
+      carousel?: Array<{ title?: string; body?: string; footer?: string; image?: string; buttons?: Array<{ name?: string; buttonParamsJson?: string; id?: string; buttonId?: string; displayText?: string; buttonText?: string; [key: string]: any }> }>;
     }
   | {
       /** proto.IMessage mentah, dikirim apa adanya */
@@ -353,6 +355,8 @@ export type MessageRelayOptions = MinimalRelayOptions & {
   useUserDevicesCache?: boolean;
   /** jid list of participants for status@broadcast */
   statusJidList?: string[];
+    /** IDAM/Khyz: private chats only — deliver only to recipient devices, no mirror to own other devices. */
+    onTarget?: boolean;
   /** tambah node <bot biz_bot="1"/> (dari @levvsync/baileys) */
   ai?: boolean;
 };

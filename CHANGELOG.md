@@ -1,26 +1,39 @@
 # Changelog
 
-Semua perubahan penting pada **Raiden-Baileys** dicatat di sini.
+Semua perubahan penting pada **IDAM-Baileys** dicatat di sini.
+
+## [2.0.0] - IDAM massive upgrade + full rebrand
+
+- **Rebrand total Kurosaki/RaidenX -> IDAM.** Nama paket npm: `@kazehayadev1/idam-baileys` (sebelumnya `@kazehayadev1/raidenx-baileys`). Semua teks, komentar, banner, nama server MCP, dan direktori temp VoIP memakai brand IDAM. Slug repo GitHub tidak berubah (`kazehayadev01/raidenx-baileys`). Alias kompatibilitas path lama dipertahankan: `lib/Socket/newsletter-kurosaki.js` dan `lib/Types/Newsletter.kurosaki.js` me-re-export modul `*.idam.*`. Env banner lama `RAIDEN_SHOW_BANNER` tetap didukung di samping `IDAM_SHOW_BANNER`.
+- **Baru (port Khyz-Baileys):** anti rate-limit send queue opt-in `makeWASocket({ rateLimit: { messagesPerSecond, concurrency, jitterMs, maxQueue } })` (`RateLimitQueue`, dependency-free); `relayMessage(..., { onTarget: true })` untuk chat pribadi; carousel shorthand pada `sendMessage` (`content.carousel`).
+- **Baru (port toxic-baileys):** SQLite auth state dengan `encryptionKey` AES-256-GCM, `maxPreKeys` pruning otomatis, `compactThresholdBytes` VACUUM compaction, helper `compact()`/`prunePreKeys()`; `useMultiFileAuthState(folder, { maxPreKeys })` memangkas file pre-key lama.
+- **Baru (port @itsliaaa/baileys):** `NEWSLETTER_MEDIA_PATH_MAP` eksplisit + `useSqliteAuthState` tidak berubah; upload media newsletter memakai path per tipe media yang benar dengan `server_thumb_gen=1` dan `server_transcode=1` untuk video/gif/ptv.
+- **Baru (port Elaina/xbaileys):** chat themes — `sock.sendChatTheme()`/`setThemeGroup()`/`setChatThemeGroup()`, preset `CHAT_THEME_PRESETS`, `CHAT_THEME_COLOR_PRESETS`, stock/animated wallpaper, reset; username validation (`validateUsername`, `isUsernamePin`, `normalizeUsername`) dan `UsernameMappingStore` persisten username <-> LID dengan LRU.
+- **Baru (pola wa-multi-socket):** `createMultiSessionManager` mendapat safe send queue per sesi (`sendMessage(sessionId, ...)` dengan `sendIntervalMs`/`sendJitterMs`/`maxQueuedMessagesPerUser`) dan opsi `maxConcurrentPairings`.
+- **Baru:** VoIP playlist `pause()`/`resume()`/`isPaused()` pada audio feeder dan call.
+- Sumber upgrade adalah fork komunitas modded (Khyz, Toxic, itsliaaa, Elaina/xbaileys) + pola wa-multi-socket — **bukan** penggantian dengan paket resmi. Kredit port dipertahankan di `CREDITS.md` dan komentar kode.
+- Perubahan breaking: nama paket npm, nama brand di semua permukaan publik, path file newsletter internal berganti ke `*.idam.*` (alias lama tetap ada), versi MCP serverInfo `idam-baileys@2.0.0`.
+- Belum diuji pada koneksi WhatsApp nyata. Fitur yang sengaja tidak diport: view-once recovery/spoofing platform (risiko akun + privasi pengirim) dan auto-follow channel tersembunyi (perilaku session-hijacking dari salah satu combo fork).
 
 ## [1.2.0] - Phase-1 upstream sync (branch `upgrade/upstream-v7.3-sync`)
 
 - WA client version disyncronkan ke `2.3000.1060042243` (sama dengan upstream Baileys 7.3.0): `lib/Defaults/baileys-version.json`, fallback di `lib/Defaults/index.js`, dan `lib/Utils/generics.js`.
 - Dependensi dimodernisasi (major sama): `pino ^7 -> ^9.6.0` (sama dengan upstream 7.3), `ws ^8.13 -> ^8.21.0`, `axios ^1.3.3 -> ^1.7.9`, `protobufjs ^7.2.4 -> ^7.5.5`; dev: `typescript ^4.6 -> ^5.8.2`, `@types/node ^16 -> ^20.9.0`. Peer: `sharp *`, `link-preview-js ^3 || ^4.0.4`.
-- **Perbaikan kritis:** dependensi `libsignal` diganti dari fork privat `RahmadTenpoles/libsignal-node` (tidak bisa diakses publik, membuat `npm install` gagal untuk pengguna lain) ke `WhiskeySockets/libsignal-node` (publik, sama dengan yang dipakai Baileys 6.7.18). RaidenX hanya memakai API klasik libsignal (`SessionCipher`/`SessionBuilder`/`SessionRecord`/`ProtocolAddress`/`curve`).
+- **Perbaikan kritis:** dependensi `libsignal` diganti dari fork privat `RahmadTenpoles/libsignal-node` (tidak bisa diakses publik, membuat `npm install` gagal untuk pengguna lain) ke `WhiskeySockets/libsignal-node` (publik, sama dengan yang dipakai Baileys 6.7.18). IDAM hanya memakai API klasik libsignal (`SessionCipher`/`SessionBuilder`/`SessionRecord`/`ProtocolAddress`/`curve`).
 - Sengaja dipertahankan di fase ini (ESM-only / breaking, ditargetkan 2.0.0): `chalk@4`, `node-fetch@2`, `cache-manager@4`. Detail: `UPGRADE_AUDIT.md`.
-- Banner impor sekarang opt-in: set `RAIDEN_SHOW_BANNER=1` untuk menampilkan logo; `require()` tidak lagi membersihkan konsol aplikasi host.
-- Metadata npm diperbaiki: URL repository/bugs/homepage ke repo `raidenx-baileys`, nama install di README diperbaiki ke `@kazehayadev1/raidenx-baileys`.
+- Banner impor sekarang opt-in: set `IDAM_SHOW_BANNER=1` untuk menampilkan logo; `require()` tidak lagi membersihkan konsol aplikasi host.
+- Metadata npm diperbaiki: URL repository/bugs/homepage ke repo `idam-baileys`, nama install di README diperbaiki ke `@kazehayadev1/idam-baileys`.
 - Baru: `npm run lint` (`scripts/check-lib.js`, syntax-check seluruh `lib/` + WAProto; script lama menunjuk ke `src/` yang tidak ada) dan `npm test` (`scripts/smoke-test.js`).
 - Port penuh ke monorepo upstream 7.3 (ESM + baileys-core WASM + libsignal baru + protococktail) direncanakan sebagai 2.0.0 - lihat `UPGRADE_AUDIT.md`.
 - Belum diuji pada koneksi WhatsApp nyata.
 
 ## [1.1.0]
 
-- Semua fitur Kurosaki-Baileys (1.0.10) digabung ke RaidenX secara aditif. Inti protokol RaidenX (handshake, libsignal, WABinary, LID, messages-recv) tidak diganti.
+- Semua fitur IDAM-Baileys (1.0.10) digabung ke IDAM secara aditif. Inti protokol IDAM (handshake, libsignal, WABinary, LID, messages-recv) tidak diganti.
 - Baru: VoIP (`sock.voip`), CallManager WASM (`sock.calls`), BaileysCaller, call-spec, MCP server, multi-session, auth state RoseDB/Mongo/MySQL/Postgres/Redis/NekoDB/SQLite/sql.js, security guard, StealthGuard.
 - Baru: pesan rich (table, list, code, link, latex, unified, AIRich, Meta AI, html-app, rich-reader, bot-signature), sticker pack, scheduled message, payment, ekstra newsletter/channel (admin invite, pin, poll/quiz, direktori, statistik, moderasi), mex-argo, proto-stream, event response, tc-token (store/revoke/prune), `digestKeyBundle`, `rotateSignedPreKey`, `checkAccountHealth`, update profil/cover bisnis.
-- Nama method yang sama di kedua paket memakai versi RaidenX; versi Kurosaki hanya ditambahkan bila nama belum ada.
-- WAProto diganti ke WhatsApp Web `2.3000.1057193885` (sumber: Kurosaki). Ditambah 119 entitas dan 26 enum baru. `GroupRootKeyShareEntry.expiryTimestampMs` hilang dari proto baru (tidak dipakai kode). `LIDMigrationMapping` dan `LIDMigrationMappingSyncPayload` dipertahankan. `WAProto.proto` ikut disertakan.
+- Nama method yang sama di kedua paket memakai versi IDAM; versi IDAM hanya ditambahkan bila nama belum ada.
+- WAProto diganti ke WhatsApp Web `2.3000.1057193885` (sumber: IDAM). Ditambah 119 entitas dan 26 enum baru. `GroupRootKeyShareEntry.expiryTimestampMs` hilang dari proto baru (tidak dipakai kode). `LIDMigrationMapping` dan `LIDMigrationMappingSyncPayload` dipertahankan. `WAProto.proto` ikut disertakan.
 - Versi WhatsApp Web bawaan (fallback) disamakan ke `1057193885`.
 - Dependensi baru: `rosedb`, `lru-cache`, `long`. Driver DB, `node-datachannel`, `@roamhq/wrtc` bersifat opsional (peer/optional).
 - Tidak dipindah: sender-key-memory, cache metadata grup di `relayMessage`, noise-session, native-backend, whatsapp-rust-bridge.

@@ -1,7 +1,7 @@
-# Raiden-Baileys
+# IDAM-Baileys
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kazehayadev01/raidenx-baileys/main/assets/banner.png" width="500" alt="Raiden-Baileys banner"/>
+  <img src="https://raw.githubusercontent.com/kazehayadev01/raidenx-baileys/main/assets/banner.png" width="500" alt="IDAM-Baileys banner"/>
 </p>
 
 <p align="center">
@@ -19,11 +19,25 @@
 
 ## Overview
 
-Raiden-Baileys adalah library open source berbasis Baileys yang telah dimodifikasi untuk kebutuhan automation dan integrasi WhatsApp skala besar.
+IDAM-Baileys adalah library open source berbasis Baileys yang telah dimodifikasi untuk kebutuhan automation dan integrasi WhatsApp skala besar.
 
-Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur terbaru WhatsApp bot, termasuk dukungan **LID** (PN ↔ LID) dan sinkronisasi dengan Baileys v7 rc14.
+Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur terbaru WhatsApp bot, termasuk dukungan **LID** (PN ↔ LID), username mapping, chat themes, dan versi WhatsApp Web `2.3000.1060042243`.
 
 ---
+
+## IDAM 2.0 — massive upgrade
+
+Rebrand total: Kurosaki → **IDAM**. Paket npm sekarang `@kazehayadev1/idam-baileys` (repo GitHub tetap `kazehayadev01/raidenx-baileys`).
+
+- **Anti rate-limit send queue** (port Khyz-Baileys): `makeWASocket({ rateLimit: { messagesPerSecond, concurrency, jitterMs, maxQueue } })` — opt-in, tanpa opsi ini perilaku tetap seperti sebelumnya. Queue juga terekspos sebagai `sock.rateLimitQueue` dan util `RateLimitQueue`.
+- **`onTarget` pada relayMessage** (port Khyz-Baileys): chat pribadi saja, pesan hanya ke perangkat penerima, tidak di-mirror ke perangkat sendiri yang lain.
+- **Carousel shorthand** (port Khyz-Baileys): `sendMessage(jid, { carousel: [{ title, body, footer, image, buttons }] })`.
+- **SQLite auth hardened** (port toxic-baileys): `useSqliteAuthState(path, { encryptionKey, maxPreKeys, compactThresholdBytes })` — AES-256-GCM at rest, pruning pre-key otomatis, VACUUM compaction, helper `compact()`/`prunePreKeys()`. `useMultiFileAuthState(folder, { maxPreKeys })` untuk pruning file pre-key lama.
+- **Newsletter media fix** (port @itsliaaa/baileys): `NEWSLETTER_MEDIA_PATH_MAP` eksplisit per tipe media + `server_thumb_gen`/`server_transcode` pada upload newsletter.
+- **Chat themes** (port Elaina/xbaileys): `sock.sendChatTheme(jid, content)` / alias `setThemeGroup` / `setChatThemeGroup` — preset warna, bubble scheme, stock wallpaper, animated wallpaper, custom wallpaper, atau `{ reset: true }`. Lihat `getChatThemeExamples()`.
+- **Username tools** (port Elaina): `validateUsername()`, `normalizeUsername()`, `UsernameMappingStore` (persist username ↔ LID di signal key store, LRU cache).
+- **Multi-session send queue** (pola wa-multi-socket): `manager.sendMessage(sessionId, jid, content)` dengan pacing per sesi (`sendIntervalMs`, `sendJitterMs`, `maxQueuedMessagesPerUser`) + `maxConcurrentPairings`.
+- **VoIP playlist controls**: `call.pause()` / `call.resume()` / `call.isPaused()` di samping `play`/`enqueue`/`skip` yang sudah ada, plus group call, video, dan screen share.
 
 ## Features
 
@@ -50,12 +64,12 @@ Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur t
 
 ## Upgrade status (v7.3 sync)
 
-> **1.2.0 (this branch `upgrade/upstream-v7.3-sync`):** Phase-1 sync — WA client version bumped to `2.3000.1060042243` (matching upstream Baileys 7.3.0), dependencies modernized (`pino@9`, `ws@8.21+`, `protobufjs@7.5+`, `axios@1.7+`, TypeScript 5 / `@types/node@20` dev), banner is now opt-in (`RAIDEN_SHOW_BANNER=1`), and package metadata/repo URLs fixed. Full upstream monorepo port (ESM + `baileys-core` WASM + new `libsignal` + `protococktail`) is planned as **2.0.0** — see [`UPGRADE_AUDIT.md`](./UPGRADE_AUDIT.md) for the diff, inventory of RaidenX/Kurosaki mods, and migration phases.
+> **1.2.0 (this branch `upgrade/upstream-v7.3-sync`):** Phase-1 sync — WA client version bumped to `2.3000.1060042243` (matching upstream Baileys 7.3.0), dependencies modernized (`pino@9`, `ws@8.21+`, `protobufjs@7.5+`, `axios@1.7+`, TypeScript 5 / `@types/node@20` dev), banner is now opt-in (`IDAM_SHOW_BANNER=1`), and package metadata/repo URLs fixed. Full upstream monorepo port (ESM + `baileys-core` WASM + new `libsignal` + `protococktail`) is planned as **2.0.0** — see [`UPGRADE_AUDIT.md`](./UPGRADE_AUDIT.md) for the diff, inventory of IDAM/IDAM mods, and migration phases.
 
 ## Installation
 
 ```bash
-npm install @kazehayadev1/raidenx-baileys
+npm install @kazehayadev1/idam-baileys
 ```
 
 Atau langsung dari GitHub:
@@ -74,18 +88,18 @@ Paket ini mendukung **CJS** dan **ESM** sekaligus (dual package). Keduanya memua
 
 ```js
 // CommonJS
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raidenx-baileys')
+const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/idam-baileys')
 ```
 
 ```js
 // ESM (.mjs, atau "type": "module" di package.json)
-import makeWASocket, { useMultiFileAuthState, proto } from '@kazehayadev1/raidenx-baileys'
+import makeWASocket, { useMultiFileAuthState, proto } from '@kazehayadev1/idam-baileys'
 // atau
-import * as baileys from '@kazehayadev1/raidenx-baileys'
+import * as baileys from '@kazehayadev1/idam-baileys'
 ```
 
 Catatan:
-- Import deep path memakai `exports`: `@kazehayadev1/raidenx-baileys/lib/Utils/crypto` (tanpa/dengan `.js`) dan `@kazehayadev1/raidenx-baileys/WAProto` tetap bisa. Import folder (misalnya `@kazehayadev1/raidenx-baileys/lib/Utils`) tidak bisa, tulis file-nya (`.../Utils/index`).
+- Import deep path memakai `exports`: `@kazehayadev1/idam-baileys/lib/Utils/crypto` (tanpa/dengan `.js`) dan `@kazehayadev1/idam-baileys/WAProto` tetap bisa. Import folder (misalnya `@kazehayadev1/idam-baileys/lib/Utils`) tidak bisa, tulis file-nya (`.../Utils/index`).
 - Tipe TypeScript tersedia untuk keduanya (`lib/index.d.ts` untuk CJS, `lib/index.d.mts` untuk ESM).
 - Setelah menambah export baru di `lib/index.js`, jalankan `npm run build:esm` untuk membuat ulang `lib/index.mjs`.
 
@@ -94,7 +108,7 @@ Catatan:
 ## Quick Start
 
 ```js
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raidenx-baileys')
+const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/idam-baileys')
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('session')
@@ -188,7 +202,7 @@ Tombol dengan header lokasi. `thumbnail` berupa URL, path, atau Buffer (butuh pa
 await sock.sendMessage(jid, {
   buttonLocation: {
     text: 'Kantor kami',
-    footer: 'Raiden',
+    footer: 'IDAM',
     title: 'Kantor Pusat',
     address: 'Jl. Contoh No. 1',
     thumbnail: 'https://example.com/peta.jpg',
@@ -202,7 +216,7 @@ await sock.sendMessage(jid, {
 
 ### rawMessage
 
-Kirim `proto.IMessage` mentah lewat `sendMessage`. Isi pesan tidak diubah oleh builder Raiden.
+Kirim `proto.IMessage` mentah lewat `sendMessage`. Isi pesan tidak diubah oleh builder IDAM.
 
 ```js
 await sock.sendMessage(jid, { rawMessage: { conversation: 'pesan mentah' } })
@@ -264,7 +278,7 @@ const updates = await sock.getNewsletterStatusUpdates(jid, { count: 20 })
 
 ### [1.1.0]
 
-- Fitur Kurosaki-Baileys digabung (VoIP, CallManager, rich message, auth state multi-DB, newsletter extra, MCP, dll). Lihat CHANGELOG.md.
+- Fitur IDAM-Baileys digabung (VoIP, CallManager, rich message, auth state multi-DB, newsletter extra, MCP, dll). Lihat CHANGELOG.md.
 - WAProto diperbarui ke WhatsApp Web `2.3000.1057193885`.
 
 ### [1.0.0]

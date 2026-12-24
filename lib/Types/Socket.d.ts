@@ -107,6 +107,9 @@ export type SocketConfig = {
   countryCode: string;
   /** provide a cache to store media, so does not have to be re-uploaded */
   mediaCache?: CacheStore;
+  /** IDAM anti rate-limit: when set, sendMessage calls are queued through an
+   * internal RateLimitQueue instead of firing immediately. Undefined = unthrottled. */
+  rateLimit?: { messagesPerSecond?: number; concurrency?: number; jitterMs?: number; maxQueue?: number };
   /**
    * map to store the retry counts for failed messages;
    * used to determine whether to retry a message or not */

@@ -1,7 +1,7 @@
 {
-    "name": "@kazehayadev1/raidenx-baileys",
-    "version": "1.2.0",
-    "description": "RaidenX-Baileys: modified Baileys by Kaze (Kurosaki-Baileys features merged, WA version 2.3000.1060042243, upstream deps synced Phase-1 - see UPGRADE_AUDIT.md)",
+    "name": "@kazehayadev1/idam-baileys",
+    "version": "2.0.0",
+    "description": "IDAM-Baileys: advanced modded Baileys by Kaze - interactive & rich messages, VoIP/group calls, LID + username mapping, chat themes, multi-session, encrypted SQLite auth, newsletter fixes (WA 2.3000.1060042243)",
     "keywords": [
         "whatsapp",
         "baileys",
@@ -11,7 +11,9 @@
         "botwa",
         "libsignal",
         "signal-protocol",
-        "typescript"
+        "typescript",
+        "idam",
+        "idam-baileys"
     ],
     "license": "MIT",
     "author": "Kaze, Kelvin, Tayro (https://instagram.com/qwerty267_)",
