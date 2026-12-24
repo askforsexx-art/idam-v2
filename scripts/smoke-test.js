@@ -116,5 +116,9 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(baileys.UsernameErrorCode.NOT_AVAILABLE, 40601, 'UsernameErrorCode missing');
   assert.strictEqual(typeof baileys.getGroupMetadataUsernames, 'function', 'getGroupMetadataUsernames missing');
   assert.strictEqual(typeof baileys.getMessageKeyUsernames, 'function', 'getMessageKeyUsernames missing');
+  assert.strictEqual(typeof baileys.encryptScheduledMessage, 'function', 'encryptScheduledMessage missing');
+  assert.strictEqual(typeof baileys.decryptConditionalRevealMessage, 'function', 'decryptConditionalRevealMessage missing');
+  assert.strictEqual(typeof baileys.parseScheduledMessageMeta, 'function', 'parseScheduledMessageMeta missing');
+  assert.strictEqual(baileys.SCHEDULED_MESSAGE_RETENTION_SECONDS, 2592000, 'retention constant missing');
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -435,6 +435,7 @@ export type MiscMessageGenerationOptions = MinimalRelayOptions & {
   font?: number;
    
   broadcast?: boolean;
+  scheduledTimestamp?: Date | number;
 };
 export type MessageGenerationOptionsFromContent =
   MiscMessageGenerationOptions & {

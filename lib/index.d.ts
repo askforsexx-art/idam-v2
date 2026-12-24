@@ -184,6 +184,8 @@ export interface WASocket {
     learnUsernames(updates: UsernameUpdate[]): void;
     getKnownUsername(jid: string): string | undefined;
     applySyncedOwnUsername(username: string | null): Promise<void>;
+    unscheduleMessage(jid: string, key: proto.IMessageKey): Promise<void>;
+    scheduledMessageCache: any;
      
     readViewOnce(quoted: proto.IWebMessageInfo, options?: import('./Utils/view-once.js').ReadViewOnceOptions): Promise<import('./Utils/view-once.js').ReadViewOnceResult | null>;
      

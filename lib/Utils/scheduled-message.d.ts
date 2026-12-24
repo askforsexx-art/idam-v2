@@ -49,3 +49,37 @@ export declare function buildUnscheduleProtocolMessage(key: proto.IMessageKey): 
     protocolMessage: proto.Message.IProtocolMessage
 }
 export declare function isScheduledTimeValid(scheduledTimestampS: number, nowSeconds?: number, window?: ScheduledMessageWindow): boolean
+
+export declare const SCHEDULED_MESSAGE_RETENTION_SECONDS: number
+export declare const SCHEDULED_MESSAGE_LIMIT_NACK_CODE: number
+export interface ScheduledMessageMeta {
+    scheduledTimestamp: number
+    revealKeyId: string
+    revealKey?: Uint8Array
+}
+export interface PendingScheduledMessage {
+    key: any
+    pushName?: string | null
+    verifiedBizName?: string | null
+    encIv: string
+    encPayload: string
+    outerMessageSecret?: string
+    revealKey?: string
+    scheduledTimestamp: number
+}
+export declare function parseScheduledMessageMeta(stanza: any): ScheduledMessageMeta | undefined
+export declare function decodeScheduledMessageRevealKey(rk: string): Uint8Array | undefined
+export declare function decryptConditionalRevealMessage(message: any, revealKey: Uint8Array, outerMessageSecret?: Uint8Array | null): any
+export declare function encryptScheduledMessage(message: any): {
+    revealKey: Buffer
+    revealKeyId: string
+    encIv: Buffer
+    encPayload: Buffer
+    messageSecret: Buffer
+    wrapped: any
+}
+export declare function getUnschedulableReason(message: any): string | undefined
+export declare function pendingScheduledMessageCacheKey(revealKeyId: string): string
+export declare function orphanRevealKeyCacheKey(revealKeyId: string): string
+export declare function sentScheduledMessageCacheKey(chatJid: string, messageId: string): string
+export declare function cancelledScheduledMessageCacheKey(revealKeyId: string): string

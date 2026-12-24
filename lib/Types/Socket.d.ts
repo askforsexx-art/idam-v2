@@ -126,6 +126,7 @@ export type SocketConfig = {
   userDevicesCache?: PossiblyExtendedCacheStore;
    
   callOfferCache?: CacheStore;
+  scheduledMessageCache?: CacheStore;
    
   placeholderResendCache?: CacheStore;
    
