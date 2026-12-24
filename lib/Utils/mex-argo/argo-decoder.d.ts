@@ -16,3 +16,4 @@ export interface WaMexArgoResponse {
 }
  
 export declare function decodeMexArgoResponse(bytes: Uint8Array, wire: WaArgoWire): WaMexArgoResponse;
+export declare function isBinaryArgoPayload(content: unknown): boolean;
