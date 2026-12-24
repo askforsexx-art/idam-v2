@@ -1,0 +1,11 @@
+export declare const SECRET_ENC_TYPE: { EVENT_EDIT: number; MESSAGE_EDIT: number; MESSAGE_SCHEDULE: number; POLL_EDIT: number; POLL_ADD_OPTION: number };
+export declare const MESSAGE_EDIT_WINDOW_SECONDS: number;
+export type MessageAddonKind = 'pollVote' | 'encReaction' | 'encComment' | 'eventResponse' | 'eventEdit' | 'messageEdit' | 'pollEdit' | 'pollAddOption' | 'botMessage';
+export type MessageAddonFailureReason = 'not-addon' | 'invalid-envelope' | 'parent-missing' | 'secret-missing' | 'secret-bad-length' | 'decrypt-failed' | 'decode-failed' | 'invalid-payload' | 'sender-mismatch' | 'outside-edit-window';
+export declare const getMessageAddonEnvelope: (message: any) => any;
+export declare const getMessageAddonKind: (message: any) => MessageAddonKind | undefined;
+export declare const toMessageSecretBytes: (secret: any) => Uint8Array | undefined;
+export declare const getMessageSecret: (message: any) => Uint8Array | undefined;
+export declare const makeAddonParentLookup: (getMessage: (key: any) => Promise<any>) => (key: any) => Promise<any>;
+export declare const buildAddonJidCandidates: (original: any, addon: any) => any[];
+export declare const decryptMessageAddon: (input: any, deps: any) => Promise<any>;

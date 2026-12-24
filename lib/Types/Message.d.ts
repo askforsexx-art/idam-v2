@@ -298,9 +298,44 @@ export type AnyRegularMessageContent = (
   | RequestPhoneNumber
 ) &
   ViewOnce &
-  { limitedTimeOffer?: LimitedTimeOfferOptions; copyButtonFormat?: 'auto' | 'offer' | 'wrapped' | 'interactive' };
+  { limitedTimeOffer?: LimitedTimeOfferOptions; copyButtonFormat?: 'auto' | 'offer' | 'wrapped' | 'interactive'; sound?: WAMediaUpload };
+export interface PollVoteOptions {
+    key: WAMessageKey;
+    selectedOptions: (string | Uint8Array)[];
+    messageSecret?: Uint8Array;
+}
+export interface EventResponseOptions {
+    key: WAMessageKey;
+    response: 'going' | 'notGoing' | 'maybe';
+    extraGuestCount?: number;
+    messageSecret?: Uint8Array;
+}
+export interface EventEditOptions {
+    key: WAMessageKey;
+    name: string;
+    description?: string;
+    startDate: Date;
+    endDate?: Date;
+    location?: any;
+    joinLink?: string;
+    isCancelled?: boolean;
+    isScheduleCall?: boolean;
+    extraGuestsAllowed?: boolean;
+    reminderOffsetSec?: number;
+    call?: 'audio' | 'video';
+    messageSecret?: Uint8Array;
+}
+export interface PollAddOptionOptions {
+    key: WAMessageKey;
+    optionName: string;
+    messageSecret?: Uint8Array;
+}
 export type AnyMessageContent =
   | AnyRegularMessageContent
+  | { pollVote: PollVoteOptions }
+  | { eventResponse: EventResponseOptions }
+  | { eventEdit: EventEditOptions }
+  | { addPollOption: PollAddOptionOptions }
    
   | {
        

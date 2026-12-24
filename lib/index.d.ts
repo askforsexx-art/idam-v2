@@ -187,6 +187,7 @@ export interface WASocket {
     updateStatusAudience(setting: any): Promise<any>;
     unscheduleMessage(jid: string, key: proto.IMessageKey): Promise<void>;
     scheduledMessageCache: any;
+    messageSecretStore: any;
      
     readViewOnce(quoted: proto.IWebMessageInfo, options?: import('./Utils/view-once.js').ReadViewOnceOptions): Promise<import('./Utils/view-once.js').ReadViewOnceResult | null>;
      

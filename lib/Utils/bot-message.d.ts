@@ -1,0 +1,10 @@
+export declare const META_AI_BOT_JID: string;
+export declare const META_AI_PERSONA_ID: string;
+export declare const isBotJid: (jid: string | undefined) => boolean;
+export declare const deriveBotMessageSecret: (messageSecret: Uint8Array) => Uint8Array;
+export declare const prepareMessageForBot: (message: any, botJid: string) => void;
+export declare const getInvokedBotJid: (message: any) => string | undefined;
+export declare const buildBotInvokeCopy: (message: any, botJid: string) => any;
+export declare const getBotPersonaType: (botJid: string) => 'default' | '1p' | 'ugc' | undefined;
+export declare const buildDirectBotNode: (botJid: string) => any;
+export declare const buildInlineBotNode: (botJid: string, encNode: any) => any;

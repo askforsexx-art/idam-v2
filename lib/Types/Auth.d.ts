@@ -81,6 +81,12 @@ export type SignalDataTypeMap = {
         timestamp?: string;
     };
     'identity-key': Uint8Array;
+    'message-secret': MessageSecretRecord;
+};
+export type MessageSecretRecord = {
+    secret: Uint8Array;
+    timestampS?: number;
+    expiresAtS?: number;
 };
 export type SignalDataSet = {
     [T in keyof SignalDataTypeMap]?: {
