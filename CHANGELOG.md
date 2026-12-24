@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada **Raiden-Baileys** dicatat di sini.
 
+## [1.2.0] - Phase-1 upstream sync (branch `upgrade/upstream-v7.3-sync`)
+
+- WA client version disyncronkan ke `2.3000.1060042243` (sama dengan upstream Baileys 7.3.0): `lib/Defaults/baileys-version.json`, fallback di `lib/Defaults/index.js`, dan `lib/Utils/generics.js`.
+- Dependensi dimodernisasi (major sama): `pino ^7 -> ^9.6.0` (sama dengan upstream 7.3), `ws ^8.13 -> ^8.21.0`, `axios ^1.3.3 -> ^1.7.9`, `protobufjs ^7.2.4 -> ^7.5.5`; dev: `typescript ^4.6 -> ^5.8.2`, `@types/node ^16 -> ^20.9.0`. Peer: `sharp *`, `link-preview-js ^3 || ^4.0.4`.
+- **Perbaikan kritis:** dependensi `libsignal` diganti dari fork privat `RahmadTenpoles/libsignal-node` (tidak bisa diakses publik, membuat `npm install` gagal untuk pengguna lain) ke `WhiskeySockets/libsignal-node` (publik, sama dengan yang dipakai Baileys 6.7.18). RaidenX hanya memakai API klasik libsignal (`SessionCipher`/`SessionBuilder`/`SessionRecord`/`ProtocolAddress`/`curve`).
+- Sengaja dipertahankan di fase ini (ESM-only / breaking, ditargetkan 2.0.0): `chalk@4`, `node-fetch@2`, `cache-manager@4`. Detail: `UPGRADE_AUDIT.md`.
+- Banner impor sekarang opt-in: set `RAIDEN_SHOW_BANNER=1` untuk menampilkan logo; `require()` tidak lagi membersihkan konsol aplikasi host.
+- Metadata npm diperbaiki: URL repository/bugs/homepage ke repo `raidenx-baileys`, nama install di README diperbaiki ke `@kazehayadev1/raidenx-baileys`.
+- Baru: `npm run lint` (`scripts/check-lib.js`, syntax-check seluruh `lib/` + WAProto; script lama menunjuk ke `src/` yang tidak ada) dan `npm test` (`scripts/smoke-test.js`).
+- Port penuh ke monorepo upstream 7.3 (ESM + baileys-core WASM + libsignal baru + protococktail) direncanakan sebagai 2.0.0 - lihat `UPGRADE_AUDIT.md`.
+- Belum diuji pada koneksi WhatsApp nyata.
+
 ## [1.1.0]
 
 - Semua fitur Kurosaki-Baileys (1.0.10) digabung ke RaidenX secara aditif. Inti protokol RaidenX (handshake, libsignal, WABinary, LID, messages-recv) tidak diganti.

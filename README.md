@@ -1,7 +1,7 @@
 # Raiden-Baileys
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kazehayadev01/raiden-baileys/main/assets/banner.png" width="500" alt="Raiden-Baileys banner"/>
+  <img src="https://raw.githubusercontent.com/kazehayadev01/raidenx-baileys/main/assets/banner.png" width="500" alt="Raiden-Baileys banner"/>
 </p>
 
 <p align="center">
@@ -48,10 +48,14 @@ Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur t
 
 ---
 
+## Upgrade status (v7.3 sync)
+
+> **1.2.0 (this branch `upgrade/upstream-v7.3-sync`):** Phase-1 sync — WA client version bumped to `2.3000.1060042243` (matching upstream Baileys 7.3.0), dependencies modernized (`pino@9`, `ws@8.21+`, `protobufjs@7.5+`, `axios@1.7+`, TypeScript 5 / `@types/node@20` dev), banner is now opt-in (`RAIDEN_SHOW_BANNER=1`), and package metadata/repo URLs fixed. Full upstream monorepo port (ESM + `baileys-core` WASM + new `libsignal` + `protococktail`) is planned as **2.0.0** — see [`UPGRADE_AUDIT.md`](./UPGRADE_AUDIT.md) for the diff, inventory of RaidenX/Kurosaki mods, and migration phases.
+
 ## Installation
 
 ```bash
-npm install @kazehayadev1/raiden-baileys
+npm install @kazehayadev1/raidenx-baileys
 ```
 
 Atau langsung dari GitHub:
@@ -70,18 +74,18 @@ Paket ini mendukung **CJS** dan **ESM** sekaligus (dual package). Keduanya memua
 
 ```js
 // CommonJS
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raiden-baileys')
+const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raidenx-baileys')
 ```
 
 ```js
 // ESM (.mjs, atau "type": "module" di package.json)
-import makeWASocket, { useMultiFileAuthState, proto } from '@kazehayadev1/raiden-baileys'
+import makeWASocket, { useMultiFileAuthState, proto } from '@kazehayadev1/raidenx-baileys'
 // atau
-import * as baileys from '@kazehayadev1/raiden-baileys'
+import * as baileys from '@kazehayadev1/raidenx-baileys'
 ```
 
 Catatan:
-- Import deep path memakai `exports`: `@kazehayadev1/raiden-baileys/lib/Utils/crypto` (tanpa/dengan `.js`) dan `@kazehayadev1/raiden-baileys/WAProto` tetap bisa. Import folder (misalnya `@kazehayadev1/raiden-baileys/lib/Utils`) tidak bisa, tulis file-nya (`.../Utils/index`).
+- Import deep path memakai `exports`: `@kazehayadev1/raidenx-baileys/lib/Utils/crypto` (tanpa/dengan `.js`) dan `@kazehayadev1/raidenx-baileys/WAProto` tetap bisa. Import folder (misalnya `@kazehayadev1/raidenx-baileys/lib/Utils`) tidak bisa, tulis file-nya (`.../Utils/index`).
 - Tipe TypeScript tersedia untuk keduanya (`lib/index.d.ts` untuk CJS, `lib/index.d.mts` untuk ESM).
 - Setelah menambah export baru di `lib/index.js`, jalankan `npm run build:esm` untuk membuat ulang `lib/index.mjs`.
 
@@ -90,7 +94,7 @@ Catatan:
 ## Quick Start
 
 ```js
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raiden-baileys')
+const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/raidenx-baileys')
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('session')
