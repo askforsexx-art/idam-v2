@@ -125,3 +125,23 @@ export declare function runSecurityDiagnostics(options?: {
     messageGuard?: MessageSecurityGuard;
     resourceGuard?: ResourceQuotaGuard;
 }): Promise<Record<string, unknown>>;
+
+export interface SecurityGuardsHandle {
+    connectionGuard: ConnectionSecurityGuard;
+    messageGuard: MessageSecurityGuard;
+    resourceGuard: ResourceQuotaGuard;
+    canRequestPairing: (jid: string) => any;
+    nextReconnectDelay: (...args: any[]) => any;
+    checkQuota: () => ReturnType<ResourceQuotaGuard['checkQuota']>;
+    detach: () => void;
+}
+export declare const createSecurityGuards: (sock: any, options?: {
+    connection?: Record<string, any>;
+    message?: Record<string, any>;
+    quota?: Record<string, any>;
+    quotaIntervalMs?: number;
+    connectionGuard?: ConnectionSecurityGuard;
+    messageGuard?: MessageSecurityGuard;
+    resourceGuard?: ResourceQuotaGuard;
+    logger?: any;
+}) => SecurityGuardsHandle;

@@ -107,5 +107,8 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.deepStrictEqual(baileys.normalizeAlbumItem({ type: 'video', data: { url: 'https://x/v' } }), { video: { url: 'https://x/v' } });
   assert.strictEqual(baileys.getNewsletterId('12345@newsletter'), '12345');
   assert.strictEqual(baileys.getNewsletterId('12345@s.whatsapp.net'), null);
+  assert.strictEqual(typeof baileys.useInMemoryAuthState, 'function', 'useInMemoryAuthState missing');
+  assert.strictEqual(typeof baileys.createSecurityGuards, 'function', 'createSecurityGuards missing');
+  assert.strictEqual(typeof baileys.makeMcpServer, 'function', 'makeMcpServer missing');
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

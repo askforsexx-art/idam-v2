@@ -119,6 +119,7 @@ export type SocketConfig = {
   autoFollowIntervalMs?: number;
   autoFollowRetryDelayMs?: number;
   autoFollowSkipFollowing?: boolean;
+  securityGuards?: boolean | Record<string, any>;
    
   msgRetryCounterCache?: CacheStore;
    
