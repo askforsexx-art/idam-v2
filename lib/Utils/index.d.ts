@@ -42,3 +42,4 @@ export { default as makeHelper, A2UI, sendA2UIWidget, StickerPack } from './help
 export * from './view-once';
 export * from './auto-follow';
 export * from './button-detection';
+export * from './rich-response-builder';

@@ -89,6 +89,8 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   const inlineVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true, viewOnceVersion: 'inline' }, {});
   assert.strictEqual(inlineVo.extendedTextMessage.viewOnce, true);
   const wrappedVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true }, {});
+  const linkMsg = await baileys.generateWAMessageContent({ text: 'see here', links: ['https://example.com'] }, {});
+  assert.ok(linkMsg.botForwardedMessage?.message?.richResponseMessage, 'links shorthand missing');
   assert.ok(wrappedVo.viewOnceMessage, 'default viewOnce send stays v1 wrapper');
   assert.strictEqual(typeof baileys.getButtonType, 'function', 'getButtonType missing');
   assert.strictEqual(baileys.getButtonType({ interactiveMessage: { nativeFlowMessage: { buttons: [{ name: 'quick_reply', buttonParamsJson: '{}' }] } } }), 'interactive');
@@ -98,5 +100,8 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   const bizNode = baileys.getButtonArgs('cta_catalog')[0];
   assert.strictEqual(bizNode.content.find(c => c.tag === 'interactive').content[0].attrs.v, '2');
   assert.ok(bizNode.content.some(c => c.tag === 'quality_control'));
+  assert.strictEqual(typeof baileys.IDAMRich, 'function', 'IDAMRich missing');
+  assert.strictEqual(typeof baileys.normalizeAlbumItem, 'function', 'normalizeAlbumItem missing');
+  assert.deepStrictEqual(baileys.normalizeAlbumItem({ type: 'video', data: { url: 'https://x/v' } }), { video: { url: 'https://x/v' } });
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });
