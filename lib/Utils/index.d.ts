@@ -70,3 +70,4 @@ export * from './group-history-toggle';
 export * from './group-status';
 export * from './admin-only-groups';
 export * from './event-notifications';
+export * from './media-sidecar';
