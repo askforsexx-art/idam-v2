@@ -7,6 +7,7 @@ export * from "./Message.js";
 export * from "./Socket.js";
 export * from "./Events.js";
 export * from "./EventNotification.js";
+export * from "./BusinessAgent.js";
 export * from "./Product.js";
 export * from "./Call.js";
 export * from "./Signal.js";

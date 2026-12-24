@@ -1,0 +1,13 @@
+import type { BusinessAgent, BusinessAgentUpdate, ChatAssignmentUpdate } from '../Types/BusinessAgent';
+export type AssignmentUpdate = BusinessAgentUpdate | ChatAssignmentUpdate;
+export type ChatAssignmentDirectory = { agents: Omit<BusinessAgent, 'isMe'>[]; chats: Record<string, string> };
+export declare const agentIdOf: (agent: string | BusinessAgent) => string;
+export declare const chatJid: (jid: string) => string | undefined;
+export declare const alternateChat: (jid: string, mapping: any) => Promise<string | null>;
+export declare const assignedAgent: (chats: Record<string, string>, jid: string, mapping: any) => Promise<string | undefined>;
+export declare const assignedChats: (chats: Record<string, string>, agentId: string, mapping: any) => Promise<string[]>;
+export declare const describeAgent: (agent: Omit<BusinessAgent, 'isMe'>, me?: any) => BusinessAgent;
+export declare const parseAssignment: (mutation: any, me?: any) => AssignmentUpdate | undefined;
+export declare const emitAssignmentUpdate: (ev: { emit: (name: string, data: any) => void }, update: AssignmentUpdate) => void;
+export declare const missingAfterSnapshot: (previous: ChatAssignmentDirectory | undefined, next: ChatAssignmentDirectory | undefined, updates: AssignmentUpdate[], mapping: any, me?: any) => Promise<AssignmentUpdate[]>;
+export declare const applyAssignments: (previous: ChatAssignmentDirectory | undefined, mutations: any[], mapping: any, me?: any, historical?: number) => Promise<{ agents: Omit<BusinessAgent, 'isMe'>[]; chats: Record<string, string>; updates: AssignmentUpdate[] }>;

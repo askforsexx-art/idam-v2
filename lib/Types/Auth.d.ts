@@ -24,6 +24,11 @@ export type LIDMapping = {
     lid: string;
 };
 export type LTHashState = {
+    chatAssignments?: {
+        complete: boolean;
+        agents: import('./BusinessAgent').BusinessAgent[];
+        chats: Record<string, string>;
+    };
     version: number;
     hash: Buffer;
     indexValueMap: {

@@ -185,6 +185,11 @@ export interface WASocket {
     getKnownUsername(jid: string): string | undefined;
     applySyncedOwnUsername(username: string | null): Promise<void>;
     updateStatusAudience(setting: any): Promise<any>;
+    getAgents(): Promise<any[]>;
+    getChatAssignment(jid: string): Promise<any>;
+    getAssignedChats(agent: any): Promise<string[]>;
+    assignChat(jid: string, agent: any): Promise<any>;
+    unassignChat(jid: string): Promise<any>;
     unscheduleMessage(jid: string, key: proto.IMessageKey): Promise<void>;
     scheduledMessageCache: any;
     messageSecretStore: any;

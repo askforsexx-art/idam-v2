@@ -88,6 +88,10 @@ export type ChatModification = {
 } | {
     disableLinkPreviews: proto.SyncActionValue.IPrivacySettingDisableLinkPreviewsAction;
 } | {
+    chatAssignment: {
+        agentId: string;
+    };
+} | {
     addLabel: LabelActionBody;
 } | {
     addChatLabel: ChatLabelAssociationActionBody;

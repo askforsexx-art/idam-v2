@@ -9,6 +9,7 @@ import type { Label } from './Label.js';
 import type { LabelAssociation } from './LabelAssociation.js';
 import type { MessageUpsertType, MessageUserReceiptUpdate, WAMessage, WAMessageKey, WAMessageUpdate } from './Message.js';
 import type { SharableEventNotification } from './EventNotification.js';
+import type { BusinessAgentUpdate, ChatAssignmentUpdate } from './BusinessAgent.js';
 import type { ConnectionState } from './State.js';
 export type BaileysEventMap = {
      
@@ -65,6 +66,10 @@ export type BaileysEventMap = {
     };
 
     'event.notification': SharableEventNotification;
+
+    'agent.update': BusinessAgentUpdate;
+
+    'chat-assignment.update': ChatAssignmentUpdate;
      
     'messages.reaction': {
         key: WAMessageKey;
