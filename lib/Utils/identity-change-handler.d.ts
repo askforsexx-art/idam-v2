@@ -34,4 +34,4 @@ export type IdentityChangeContext = {
     logger: ILogger;
 };
 export declare function handleIdentityChange(node: BinaryNode, ctx: IdentityChangeContext): Promise<IdentityChangeResult>;
-//# sourceMappingURL=identity-change-handler.d.ts.map
+

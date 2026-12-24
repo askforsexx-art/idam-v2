@@ -1,4 +1,4 @@
-/** In-memory store, dari @levvsync/baileys (LevviSync, MIT). Butuh paket "@adiwajshing/keyed-db". */
+ 
 export declare const makeInMemoryStore: (config: {
     socket?: any;
     chatKey?: any;

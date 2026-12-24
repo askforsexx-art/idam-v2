@@ -71,21 +71,12 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
   communityInviteCode: (jid: string) => Promise<string | undefined>;
   communityRevokeInvite: (jid: string) => Promise<string | undefined>;
   communityAcceptInvite: (code: string) => Promise<string | undefined>;
-  /**
-   * revoke a v4 invite for someone
-   * @param communityJid community jid
-   * @param invitedJid jid of person you invited
-   * @returns true if successful
-   */
+   
   communityRevokeInviteV4: (
     communityJid: string,
     invitedJid: string,
   ) => Promise<boolean>;
-  /**
-   * accept a CommunityInviteMessage
-   * @param key the key of the invite message, or optionally only provide the jid of the person who sent the invite
-   * @param inviteMessage the message to accept
-   */
+   
   communityAcceptInviteV4: (
     key: string | WAMessageKey,
     inviteMessage: proto.Message.IGroupInviteMessage,
@@ -177,13 +168,13 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
       statusJidList,
     }: import("../Types/index.js").MessageRelayOptions,
   ) => Promise<string>;
-  /** Pesan dengan indikator langkah/progres AI (proto.BotProgressIndicatorMetadata). */
+   
   sendMetaStep: (
     jid: string,
     first: import("../Types/Message.js").MetaStepInput,
     options?: { quoted?: import("../index.js").WAMessage; estimatedCompletionTime?: number },
   ) => Promise<import("../Types/Message.js").MetaStepHandle>;
-  /** Relay proto.IMessage ke sebagian perangkat saja (dari @levvsync/baileys). Mengembalikan message id. */
+   
   sendPrivateRelay: (
     jid: string,
     message: proto.IMessage,
@@ -663,4 +654,5 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
 export declare const extractCommunityMetadata: (
   result: BinaryNode,
 ) => GroupMetadata;
-//# sourceMappingURL=communities.d.ts.map
+
+

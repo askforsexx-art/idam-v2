@@ -19,7 +19,7 @@ export declare class ActiveCall extends EventEmitter {
     mute: (muted: boolean) => void;
     waitForEnd: () => Promise<string>;
 
-    /** Replace whatever is playing with `source`. */
+     
     play: (source: string) => boolean;
     enqueue: (source: string | string[]) => number;
     skip: () => boolean;
@@ -43,7 +43,7 @@ export declare class ActiveCall extends EventEmitter {
 }
 
 export type VoipClientConfig = {
-    /** Existing Baileys socket (also accepted as `socket` or `conn`). */
+     
     sock?: any;
     socket?: any;
     conn?: any;
@@ -51,12 +51,12 @@ export type VoipClientConfig = {
     wasmPath?: string;
     storageDir?: string;
     enableLogs?: boolean;
-    /** Custom log sink, or `debug: true` to console.log. */
+     
     logger?: (...args: any[]) => void;
     debug?: boolean;
-    /** Path to ffmpeg (default: $FFMPEG_PATH or `ffmpeg`). */
+     
     ffmpegPath?: string;
-    /** Auto-reject incoming calls (an active outgoing call is unaffected). */
+     
     autoRejectIncoming?: boolean;
 };
 
@@ -65,12 +65,12 @@ export declare class VoipClient {
     isInitialized: () => boolean;
     getActiveCall: () => ActiveCall | null;
     getSocket: () => any;
-    /** Hand over the socket after (re)connect; a different socket tears the old stack down first. */
+     
     connectWithSocket: (sock: any) => Promise<void>;
     connect: () => Promise<void>;
-    /** Rebind to a reconnected socket without rebuilding the engine. */
+     
     attach: (socket: any) => Promise<void>;
-    /** `to` can be digits, a `@s.whatsapp.net` JID or a `@lid` JID. */
+     
     call: (target: string | CallOptions, opts?: Omit<CallOptions, 'to'>) => Promise<ActiveCall>;
     callGroup: (groupJid: string, opts?: GroupCallOptions) => Promise<ActiveCall>;
     joinGroupCall: (invite: JoinGroupCallInvite, opts?: CallOptions) => Promise<ActiveCall>;

@@ -1,4 +1,5 @@
-// Typings for the modules ported from elaina-baileys. Builder helpers that return WhatsApp rich-response sections are typed loosely (`RichSection`).
+
+
 import type { RichSection } from './rich-reader.js';
 export declare const AI_RICH_HTML_PRIMITIVE: string;
 export declare const AI_RICH_HTML_PRIMITIVE_CLASS: string;

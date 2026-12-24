@@ -127,4 +127,5 @@ export declare class Dugong {
     jids?: string[],
   ): Promise<import("../index.js").WAMessage>;
 }
-//# sourceMappingURL=dugong.d.ts.map
+
+

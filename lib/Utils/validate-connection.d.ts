@@ -8,4 +8,25 @@ export declare const configureSuccessfulPairing: (stanza: BinaryNode, { advSecre
     reply: BinaryNode;
 };
 export declare const encodeSignedDeviceIdentity: (account: proto.IADVSignedDeviceIdentity, includeSignatureKey: boolean) => Uint8Array<ArrayBufferLike>;
-//# sourceMappingURL=validate-connection.d.ts.map
+export interface SpoofAndroidProfile {
+    profile: string;
+    scope: 'login' | 'full';
+    full: boolean;
+    device: string;
+    osVersion: string;
+    osBuildNumber: string;
+    manufacturer?: string;
+    deviceBoard?: string;
+    deviceModelType?: string;
+    phoneId?: string;
+    deviceExpId?: string;
+    appVersion?: number[];
+    releaseChannel?: string;
+}
+export declare const SPOOF_PROFILES: Record<string, {
+    device: string; osVersion: string; osBuildNumber: string; manufacturer: string;
+    deviceBoard: string; deviceModelType: string; phoneId: string; deviceExpId: string; appVersion: number[];
+}>;
+export declare const getUserAgent: (config: SocketConfig, profile?: SpoofAndroidProfile | null) => proto.IClientPayload['userAgent'];
+export declare const resolveSpoofAndroid: (config: SocketConfig, purpose?: 'login' | 'registration' | 'pairing') => SpoofAndroidProfile | null;
+

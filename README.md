@@ -1,7 +1,7 @@
 # IDAM-Baileys
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kazehayadev01/raidenx-baileys/main/assets/banner.png" width="500" alt="IDAM-Baileys banner"/>
+  <img src="assets/banner.png" width="500" alt="IDAM-Baileys banner"/>
 </p>
 
 <p align="center">
@@ -27,19 +27,19 @@ Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur t
 
 ## IDAM 2.0 — massive upgrade
 
-Rebrand total: Kurosaki → **IDAM**. Paket npm sekarang `@kazehayadev1/idam-baileys` (repo GitHub tetap `kazehayadev01/raidenx-baileys`).
+Brand tunggal: **IDAM**. Paket npm: `@kazehayadev1/idam-baileys`.
 
-- **Anti rate-limit send queue** (port Khyz-Baileys): `makeWASocket({ rateLimit: { messagesPerSecond, concurrency, jitterMs, maxQueue } })` — opt-in, tanpa opsi ini perilaku tetap seperti sebelumnya. Queue juga terekspos sebagai `sock.rateLimitQueue` dan util `RateLimitQueue`.
-- **`onTarget` pada relayMessage** (port Khyz-Baileys): chat pribadi saja, pesan hanya ke perangkat penerima, tidak di-mirror ke perangkat sendiri yang lain.
-- **Carousel shorthand** (port Khyz-Baileys): `sendMessage(jid, { carousel: [{ title, body, footer, image, buttons }] })`.
-- **SQLite auth hardened** (port toxic-baileys): `useSqliteAuthState(path, { encryptionKey, maxPreKeys, compactThresholdBytes })` — AES-256-GCM at rest, pruning pre-key otomatis, VACUUM compaction, helper `compact()`/`prunePreKeys()`. `useMultiFileAuthState(folder, { maxPreKeys })` untuk pruning file pre-key lama.
-- **Newsletter media fix** (port @itsliaaa/baileys): `NEWSLETTER_MEDIA_PATH_MAP` eksplisit per tipe media + `server_thumb_gen`/`server_transcode` pada upload newsletter.
-- **Chat themes** (port Elaina/xbaileys): `sock.sendChatTheme(jid, content)` / alias `setThemeGroup` / `setChatThemeGroup` — preset warna, bubble scheme, stock wallpaper, animated wallpaper, custom wallpaper, atau `{ reset: true }`. Lihat `getChatThemeExamples()`.
-- **Username tools** (port Elaina): `validateUsername()`, `normalizeUsername()`, `UsernameMappingStore` (persist username ↔ LID di signal key store, LRU cache).
-- **Multi-session send queue** (pola wa-multi-socket): `manager.sendMessage(sessionId, jid, content)` dengan pacing per sesi (`sendIntervalMs`, `sendJitterMs`, `maxQueuedMessagesPerUser`) + `maxConcurrentPairings`.
+- **Anti rate-limit send queue** (port community fork): `makeWASocket({ rateLimit: { messagesPerSecond, concurrency, jitterMs, maxQueue } })` — opt-in, tanpa opsi ini perilaku tetap seperti sebelumnya. Queue juga terekspos sebagai `sock.rateLimitQueue` dan util `RateLimitQueue`.
+- **`onTarget` pada relayMessage** (port community fork): chat pribadi saja, pesan hanya ke perangkat penerima, tidak di-mirror ke perangkat sendiri yang lain.
+- **Carousel shorthand** (port community fork): `sendMessage(jid, { carousel: [{ title, body, footer, image, buttons }] })`.
+- **SQLite auth hardened** (port community fork): `useSqliteAuthState(path, { encryptionKey, maxPreKeys, compactThresholdBytes })` — AES-256-GCM at rest, pruning pre-key otomatis, VACUUM compaction, helper `compact()`/`prunePreKeys()`. `useMultiFileAuthState(folder, { maxPreKeys })` untuk pruning file pre-key lama.
+- **Newsletter media fix** (port community fork): `NEWSLETTER_MEDIA_PATH_MAP` eksplisit per tipe media + `server_thumb_gen`/`server_transcode` pada upload newsletter.
+- **Chat themes** (port community forks): `sock.sendChatTheme(jid, content)` / alias `setThemeGroup` / `setChatThemeGroup` — preset warna, bubble scheme, stock wallpaper, animated wallpaper, custom wallpaper, atau `{ reset: true }`. Lihat `getChatThemeExamples()`.
+- **Username tools** (port community fork): `validateUsername()`, `normalizeUsername()`, `UsernameMappingStore` (persist username ↔ LID di signal key store, LRU cache).
+- **Multi-session send queue** (pola multi-session pattern): `manager.sendMessage(sessionId, jid, content)` dengan pacing per sesi (`sendIntervalMs`, `sendJitterMs`, `maxQueuedMessagesPerUser`) + `maxConcurrentPairings`.
 - **VoIP playlist controls**: `call.pause()` / `call.resume()` / `call.isPaused()` di samping `play`/`enqueue`/`skip` yang sudah ada, plus group call, video, dan screen share.
-- **View-once recovery** (port Elaina/toxic-baileys): `sock.readViewOnce(quotedMessage)` / util `readViewOnce(conn, quoted, options?)` — meminta resend lewat PDO placeholder resend lalu menunggu event pesan asli (bukan polling tidur). Handler `handleViewOnce(sock, { onViewOnce })` dengan sender-copy cache. Opsi `makeWASocket({ viewOnce: { placeholderResend: true, spoofAndroid: true } })` (default `false` = stock): `spoofAndroid` membuat sesi terdaftar sebagai Android phone (Pixel 6/Android 13) sehingga media view-once dikirim ke sesi ini — perlu re-pair, uji pada nomor yang siap. `Browsers.android()` untuk pairing sebagai klien Android Chrome.
-- **Newsletter auto-follow** (port Elaina-lineage): `makeWASocket({ autoFollowChannels: ['123@newsletter'], autoFollowMute: true })` mengikuti channel yang Anda daftarkan sendiri sekali saat koneksi terbuka; per-call lewat `sock.autoFollowNewsletter(jid)`. Tidak ada channel hardcoded di library.
+- **View-once recovery** (port community fork/community fork): `sock.readViewOnce(quotedMessage)` / util `readViewOnce(conn, quoted, options?)` — meminta resend lewat PDO placeholder resend lalu menunggu event pesan asli (bukan polling tidur). Handler `handleViewOnce(sock, { onViewOnce })` dengan sender-copy cache. Opsi `makeWASocket({ viewOnce: { placeholderResend: true, spoofAndroid: true } })` (default `false` = stock): `spoofAndroid` membuat sesi terdaftar sebagai Android phone (Pixel 6/Android 13) sehingga media view-once dikirim ke sesi ini — perlu re-pair, uji pada nomor yang siap. `Browsers.android()` untuk pairing sebagai klien Android Chrome. Profil spoof: `spoofAndroid: { profile: 'pixel9' | 'pixel6' | custom, scope: 'login' | 'full' }`; helper `getViewOnceInfo`/`stripQuotedViewOnceMedia`/`PdoAliasMap`, opsi kirim `viewOnceVersion`, dan event stub `VIEW_ONCE_UNAVAILABLE` untuk fanout yang ditahan server.
+- **Newsletter auto-follow** (port community fork-lineage): `makeWASocket({ autoFollowChannels: ['123@newsletter'], autoFollowMute: true })` mengikuti channel yang Anda daftarkan sendiri sekali saat koneksi terbuka; per-call lewat `sock.autoFollowNewsletter(jid)`. Tidak ada channel hardcoded di library.
 
 ## Features
 

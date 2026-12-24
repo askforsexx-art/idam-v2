@@ -12,28 +12,28 @@ export type CallOptions = {
     audioSource?: AudioInputSource;
     audio?: AudioInputSource;
     durationMs?: number;
-    /** Replay the audio source/playlist when it runs out. */
+     
     loop?: boolean;
-    /** Ordered list of tracks (file path, URL, `lavfi:<graph>` or `silence`). */
+     
     playlist?: string[];
-    /** Hang up when the playlist is empty (default true). */
+     
     endWhenQueueEmpty?: boolean;
     idleGraceMs?: number;
-    /** Delay before audio starts once the call is active (default 1800). */
+     
     audioStartDelayMs?: number;
     audioDelayMs?: number;
     video?: boolean;
     isVideo?: boolean;
     videoSource?: string;
     videoPlaylist?: string[];
-    /** Implies `video: true`. */
+     
     screenShare?: boolean;
 };
 
 export type GroupCallOptions = CallOptions & {
-    /** Group metadata if you already have it; otherwise groupMetadata() is fetched. */
+     
     metadata?: any;
-    /** Limit the call to these members (PN or LID JIDs). Default: every member. */
+     
     participants?: string[];
 };
 

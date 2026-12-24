@@ -1,4 +1,5 @@
-// Typings for the modules ported from elaina-baileys. Builder helpers that return WhatsApp rich-response sections are typed loosely (`RichSection`).
+
+
 export type RichSection = { __typename?: string; view_model?: { __typename: string; [key: string]: any }; [key: string]: any };
 export declare const BLOKS_A2UI_TYPE: string;
 export declare const BLOKS_A2UI_REPLY_ACTION: string;

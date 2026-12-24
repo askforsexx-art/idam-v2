@@ -38,9 +38,9 @@ export type SignalCreds = {
     readonly registrationId: number;
 };
 export type AccountSettings = {
-    /** unarchive chats when a new message is received */
+     
     unarchiveChats: boolean;
-    /** the default mode to start new conversations with */
+     
     defaultDisappearingMode?: Pick<proto.IConversation, 'ephemeralExpiration' | 'ephemeralSettingTimestamp'>;
 };
 export type AuthenticationCreds = SignalCreds & {
@@ -56,7 +56,7 @@ export type AuthenticationCreds = SignalCreds & {
     lastAccountSyncTimestamp?: number;
     platform?: string;
     processedHistoryMessages: MinimalMessage[];
-    /** number of times history & app state has been synced */
+     
     accountSyncCounter: number;
     accountSettings: AccountSettings;
     registered: boolean;
@@ -93,7 +93,7 @@ export type SignalKeyStore = {
         [id: string]: SignalDataTypeMap[T];
     }>;
     set(data: SignalDataSet): Awaitable<void>;
-    /** clear all the data in the store */
+     
     clear?(): Awaitable<void>;
 };
 export type SignalKeyStoreWithTransaction = SignalKeyStore & {
@@ -113,4 +113,4 @@ export type AuthenticationState = {
     keys: SignalKeyStore;
 };
 export {};
-//# sourceMappingURL=Auth.d.ts.map
+

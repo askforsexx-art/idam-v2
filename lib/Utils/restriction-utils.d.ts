@@ -16,4 +16,5 @@ export type BoomRestrictionInfo = {
 export declare function getRestrictionFromAckAttrs(attrs: Record<string, string | undefined> | undefined): AckRestrictionInfo | null;
 export declare function getRestrictionFromBoomError(err: any): BoomRestrictionInfo | null;
 export declare function isRestrictionErrorCode(code: number): boolean;
-//# sourceMappingURL=restriction-utils.d.ts.map
+
+

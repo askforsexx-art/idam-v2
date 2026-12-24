@@ -1,13 +1,13 @@
 import type { UserFacingSocketConfig } from "../Types/index.js";
 export { Dugong } from "./dugong.js";
 declare const makeWASocket: (config: UserFacingSocketConfig) => {
-  /** CallManager (whatsapp-rust/WASM, port dari baileys-main). Dibuat malas saat pertama diakses. Jangan dipakai bersamaan dengan sock.voip. */
+   
   readonly calls: import("../CallManager/index.js").CallManager;
-  /** Kirim status saluran (teks, gambar, video, gif, audio). Bot harus admin saluran yang punya fitur status. */
+   
   sendNewsletterStatus: (jid: string, content: any, options?: import("../Utils/newsletter-status.js").NewsletterStatusOptions) => Promise<import("../Utils/newsletter-status.js").NewsletterStatusSendResult>;
-  /** Reaksi ke status saluran; reaction kosong/undefined = hapus reaksi. */
+   
   sendNewsletterStatusReaction: (jid: string, parentServerId: number | string, reaction?: string, options?: { messageId?: string; ackTimeoutMs?: number }) => Promise<import("../Utils/newsletter-status.js").NewsletterStatusSendResult>;
-  /** Hapus status saluran (id = key.id hasil sendNewsletterStatus). */
+   
   revokeNewsletterStatus: (jid: string, statusId: string, options?: { ackTimeoutMs?: number }) => Promise<import("../Utils/newsletter-status.js").NewsletterStatusSendResult>;
   getNewsletterStatuses: (jid: string, options?: { count?: number; before?: number | string; after?: number | string; viewRole?: string }) => Promise<import("../Utils/newsletter-status.js").NewsletterStatusList>;
   getNewsletterStatusUpdates: (jid: string, options?: { count?: number; since?: number | string; before?: number | string; after?: number | string }) => Promise<import("../Utils/newsletter-status.js").NewsletterStatusList>;
@@ -177,13 +177,13 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
       statusJidList,
     }: import("../index.js").MessageRelayOptions,
   ) => Promise<string>;
-  /** Pesan dengan indikator langkah/progres AI (proto.BotProgressIndicatorMetadata). */
+   
   sendMetaStep: (
     jid: string,
     first: import("../Types/Message.js").MetaStepInput,
     options?: { quoted?: import("../index.js").WAMessage; estimatedCompletionTime?: number },
   ) => Promise<import("../Types/Message.js").MetaStepHandle>;
-  /** Relay proto.IMessage ke sebagian perangkat saja (dari @levvsync/baileys). Mengembalikan message id. */
+   
   sendPrivateRelay: (
     jid: string,
     message: import("../index.js").proto.IMessage,
@@ -664,4 +664,5 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   >;
 };
 export default makeWASocket;
-//# sourceMappingURL=index.d.ts.map
+
+

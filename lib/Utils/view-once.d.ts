@@ -15,15 +15,43 @@ export interface ViewOnceInfo {
     caption?: string;
 }
 
+export interface ViewOnceMetaInfo {
+    isViewOnce: boolean;
+    version: string | null;
+    wrapped: boolean;
+    inline: boolean;
+    wrapperKey: string | null;
+    contentType: string;
+    content: proto.IMessageContent;
+    mediaType: string | null;
+    media: any;
+    hasMedia: boolean;
+    hasMediaKey: boolean;
+    mimetype?: string;
+    caption?: string;
+}
+
+export declare class PdoAliasMap {
+    constructor(maxPairs?: number);
+    register(originalId: string, pdoId: string): void;
+    get(id: string): string | undefined;
+    has(id: string): boolean;
+    delete(id: string): void;
+    clear(): void;
+    readonly size: number;
+}
+export declare const createPdoAliasMap: (maxPairs?: number) => PdoAliasMap;
+
 export interface ReadViewOnceOptions {
+    pdoAliases?: PdoAliasMap | Map<string, string>;
     store?: {
         loadMessage?: (jid: string, id: string) => Promise<proto.IWebMessageInfo | null | undefined> | proto.IWebMessageInfo | null | undefined;
         loadMessageById?: (id: string) => Promise<proto.IWebMessageInfo | null | undefined> | proto.IWebMessageInfo | null | undefined;
     };
     key?: MessageIdKey;
-    /** event-wait timeout in ms (default 30000) */
+     
     timeoutMs?: number;
-    /** legacy Elaina polling knobs (kept for compat) */
+     
     tries?: number;
     intervalMs?: number;
     logger?: any;
@@ -31,6 +59,10 @@ export interface ReadViewOnceOptions {
 }
 
 export interface ReadViewOnceResult extends ViewOnceInfo {
+    isViewOnce?: boolean;
+    version?: string | null;
+    wrapped?: boolean;
+    inline?: boolean;
     buffer: Buffer | null;
     message?: proto.IWebMessageInfo;
 }
@@ -67,5 +99,16 @@ export declare const extractViewOnceMedia: typeof getViewOnceMedia;
 export declare const downloadViewOnceMessage: (sock: any, message: proto.IWebMessageInfo) => Promise<Buffer | null>;
 export declare const viewOnceInfo: (raw: any) => ViewOnceInfo | null;
 export declare const isViewOnceContent: (content: any) => boolean;
+export declare const isViewOnceMessage: (input: any) => boolean;
+export declare const getViewOnceInfo: (input: any) => ViewOnceMetaInfo | null;
+export declare const getViewOnceWrapper: (content: any) => { key: string; version: string; message: proto.IMessageContent } | null;
+export declare const unwrapMessageContent: (content: any) => any;
+export declare const wrapViewOnceMessage: (content: proto.IMessageContent, options?: { version?: 'inline' | 'v1' | 'v2' | 'v2Extension' }) => proto.IMessageContent;
+export declare const stripQuotedViewOnceMedia: <T>(input: T) => T;
+export declare const getViewOnceType: (input: any) => 'read' | 'write' | null;
+export declare const isViewOnceUnavailableType: (type: unknown) => boolean;
+export declare const shouldSkipPlaceholderResend: (type: unknown, options?: { placeholderResend?: boolean }) => boolean;
+export declare const buildViewOnceUnavailableMessage: (key: MessageIdKey, unavailableType?: string) => proto.IWebMessageInfo & { viewOnceUnavailableType?: string };
+export declare const hasUsableMediaKeys: (media: any) => boolean;
 export declare const readViewOnce: (conn: any, quoted: proto.IWebMessageInfo, options?: ReadViewOnceOptions) => Promise<ReadViewOnceResult | null>;
 export declare const handleViewOnce: (sock: any, options: HandleViewOnceOptions) => ViewOnceHandler;

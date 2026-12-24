@@ -5,7 +5,7 @@ export declare const ReminderFrequency: Readonly<Record<string, number>>;
 export declare const ReminderStatus: Readonly<Record<string, number>>;
 export declare const MONEY_OFFSET: 1000;
 
-/** Takes the human amount; the wire value is amount * offset. */
+ 
 export declare function money(amount: number, currencyCode: string, offset?: number): proto.IMoney;
 export declare function readMoney(value?: proto.IMoney | null): { amount: number; currencyCode?: string } | undefined;
 

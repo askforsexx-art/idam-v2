@@ -41,7 +41,7 @@ export type WAMediaPayloadStream = {
   stream: Readable;
 };
 export type WAMediaUpload = Buffer | WAMediaPayloadStream | WAMediaPayloadURL;
-/** Set of message types that are supported by the library */
+ 
 export type MessageType = keyof proto.Message;
 export declare enum WAMessageAddressingMode {
   PN = "pn",
@@ -112,17 +112,20 @@ export interface WAUrlInfo {
   originalThumbnailUrl?: string;
 }
 type Mentionable = {
-  /** list of jids that are mentioned in the accompanying text */
+   
   mentions?: string[];
-  /** mention all */
+   
   mentionAll?: boolean;
 };
 type Contextable = {
-  /** add contextInfo to the message */
+   
   contextInfo?: proto.IContextInfo;
 };
 type ViewOnce = {
   viewOnce?: boolean;
+  viewOnceVersion?: 'auto' | 'inline' | 'v1' | 'v2' | 'v2Extension';
+  viewOnceV2?: boolean;
+  viewOnceV2Extension?: boolean;
 };
 type Editable = {
   edit?: WAMessageKey;
@@ -135,7 +138,7 @@ export type PollMessageOptions = {
   name: string;
   selectableCount?: number;
   values: string[];
-  /** 32 byte message secret to encrypt poll selections */
+   
   messageSecret?: Uint8Array;
   toAnnouncementGroup?: boolean;
 };
@@ -170,16 +173,16 @@ export type AnyMediaMessageContent = (
       caption?: string;
       gifPlayback?: boolean;
       jpegThumbnail?: string;
-      /** if set to true, will send as a `video note` */
+       
       ptv?: boolean;
     } & Mentionable &
       Contextable &
       WithDimensions)
   | {
       audio: WAMediaUpload;
-      /** if set to true, will send as a `voice note` */
+       
       ptt?: boolean;
-      /** optionally tell the duration of the audio */
+       
       seconds?: number;
     }
   | ({
@@ -269,9 +272,7 @@ export type AnyRegularMessageContent = (
   | {
       pin: WAMessageKey;
       type: proto.PinInChat.Type;
-      /**
-       * 24 hours, 7 days, 30 days
-       */
+       
       time?: 86400 | 604800 | 2592000;
     }
   | {
@@ -290,15 +291,15 @@ export type AnyRegularMessageContent = (
   ViewOnce;
 export type AnyMessageContent =
   | AnyRegularMessageContent
-  /** konten tambahan dari @levvsync/baileys (LevviSync, MIT) */
+   
   | {
-      /** AI rich response; editrich mengedit pesan setelah terkirim (delay dalam ms) */
+       
       richMessage: { [key: string]: any; editrich?: { delay?: number; [key: string]: any } };
-      /** IDAM/Khyz carousel: swipeable interactive cards in one message */
+       
       carousel?: Array<{ title?: string; body?: string; footer?: string; image?: string; buttons?: Array<{ name?: string; buttonParamsJson?: string; id?: string; buttonId?: string; displayText?: string; buttonText?: string; [key: string]: any }> }>;
     }
   | {
-      /** proto.IMessage mentah, dikirim apa adanya */
+       
       rawMessage: proto.IMessage;
     }
   | {
@@ -324,7 +325,7 @@ export type AnyMessageContent =
       force?: boolean;
     }
   | {
-      /** Delete your message or anyone's message in a group (admin required) */
+       
       delete: WAMessageKey;
     }
   | {
@@ -335,101 +336,101 @@ export type AnyMessageContent =
     };
 export type GroupMetadataParticipants = Pick<GroupMetadata, "participants">;
 type MinimalRelayOptions = {
-  /** override the message ID with a custom provided string */
+   
   messageId?: string;
-  /** should we use group metadata cache, or fetch afresh from the server; default assumed to be "true" */
+   
   useCachedGroupMetadata?: boolean;
 };
 export type MessageRelayOptions = MinimalRelayOptions & {
-  /** only send to a specific participant; used when a message decryption fails for a single user */
+   
   participant?: {
     jid: string;
     count: number;
   };
-  /** additional attributes to add to the WA binary node */
+   
   additionalAttributes?: {
     [_: string]: string;
   };
   additionalNodes?: BinaryNode[];
-  /** should we use the devices cache, or fetch afresh from the server; default assumed to be "true" */
+   
   useUserDevicesCache?: boolean;
-  /** jid list of participants for status@broadcast */
+   
   statusJidList?: string[];
-    /** IDAM/Khyz: private chats only — deliver only to recipient devices, no mirror to own other devices. */
+     
     onTarget?: boolean;
-  /** tambah node <bot biz_bot="1"/> (dari @levvsync/baileys) */
+   
   ai?: boolean;
 };
-/** Input satu langkah untuk sendMetaStep. */
+ 
 export type MetaStepInput = {
   title?: string;
   body?: string;
-  /** true: langkah langsung berstatus FINISHED. Default false (EXECUTING). */
+   
   disabled?: boolean;
-  /** nama atau nilai enum PlanningStepStatus */
+   
   status?: "UNKNOWN" | "PLANNED" | "EXECUTING" | "FINISHED" | number;
   reasoning?: boolean;
   sections?: { title?: string; body?: string }[];
   sources?: { title?: string; url?: string }[];
-  /** judul progres (progressDescription); default: title langkah pertama */
+   
   description?: string;
-  /** teks pesan; default: judul langkah terakhir */
+   
   text?: string;
 };
-/** Hasil sendMetaStep. */
+ 
 export type MetaStepHandle = {
   key: WAMessageKey;
   message: WAMessage;
   steps: any[];
-  /** kirim edit pesan dengan daftar langkah saat ini */
+   
   update: () => Promise<MetaStepEditResult>;
-  /** langkah berikutnya; langkah lama jadi FINISHED kecuali { keepPrevious: true } */
+   
   step: (next: MetaStepInput, options?: { keepPrevious?: boolean }) => Promise<MetaStepEditResult>;
-  /** semua langkah jadi FINISHED. String: jadi progressDescription. Objek: langkah penutup (title/body/text). */
+   
   done: (last?: string | MetaStepInput) => Promise<MetaStepEditResult>;
-  /** alias done */
+   
   finish: (last?: string | MetaStepInput) => Promise<MetaStepEditResult>;
 };
-/** Hasil edit sendMetaStep. */
+ 
 export type MetaStepEditResult = {
   key: WAMessageKey;
-  /** id pesan edit yang dikirim */
+   
   editId: string;
   message: proto.IMessage;
 };
-/** Opsi sendPrivateRelay (dari @levvsync/baileys, LevviSync, MIT) */
+ 
 export type PrivateRelayOptions = MinimalRelayOptions & {
   additionalAttributes?: { [_: string]: string };
   additionalNodes?: BinaryNode[];
   ai?: boolean;
   useUserDevicesCache?: boolean;
-  /** wajib untuk status@broadcast */
+   
   statusJidList?: string[];
-  /** "exclude" (default): semua kecuali target. "include": hanya target. */
+   
   mode?: "include" | "exclude";
-  /** nomor / JID PN / JID LID, opsional ":device" */
+   
   target?: string[];
   targetMe?: boolean;
-  /** default true */
+   
   hideDecryptFail?: boolean;
   deviceMode?: "all" | "primary" | "secondary";
 };
 export type MiscMessageGenerationOptions = MinimalRelayOptions & {
-  /** optional, if you want to manually set the timestamp of the message */
+   
   timestamp?: Date;
-  /** the message you want to quote */
+   
   quoted?: WAMessage;
-  /** disappearing messages settings */
+   
   ephemeralExpiration?: number | string;
-  /** timeout for media upload to WA server */
+   
   mediaUploadTimeoutMs?: number;
-  /** jid list of participants for status@broadcast */
+   
   statusJidList?: string[];
-  /** backgroundcolor for status */
+   
   backgroundColor?: string;
-  /** font type for status */
+   
   font?: number;
-  /** if it is broadcast */
+   
   broadcast?: boolean;
 };
 export type MessageGenerationOptionsFromContent =
@@ -455,7 +456,7 @@ export type MediaGenerationOptions = {
   logger?: ILogger;
   mediaTypeOverride?: MediaType;
   upload: WAMediaUploadFunction;
-  /** cache media so it does not have to be uploaded again */
+   
   mediaCache?: CacheStore;
   mediaUploadTimeoutMs?: number;
   options?: RequestInit;
@@ -478,11 +479,7 @@ export type MessageContentGenerationOptions = MediaGenerationOptions & {
 };
 export type MessageGenerationOptions = MessageContentGenerationOptions &
   MessageGenerationOptionsFromContent;
-/**
- * Type of message upsert
- * 1. notify => notify the user, this message was just received
- * 2. append => append the message to the chat history, no notification required
- */
+ 
 export type MessageUpsertType = "append" | "notify";
 export type MessageUserReceipt = proto.IUserReceipt;
 export type WAMessageUpdate = {
@@ -506,4 +503,5 @@ export type MediaDecryptionKeyInfo = {
   macKey?: Uint8Array;
 };
 export type MinimalMessage = Pick<WAMessage, "key" | "messageTimestamp">;
-//# sourceMappingURL=Message.d.ts.map
+
+

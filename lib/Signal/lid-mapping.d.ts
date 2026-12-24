@@ -16,4 +16,4 @@ export declare class LIDMappingStore {
     getPNsForLIDs(lids: string[]): Promise<LIDMapping[] | null>;
     private _getPNsForLIDsImpl;
 }
-//# sourceMappingURL=lid-mapping.d.ts.map
+

@@ -12,16 +12,16 @@ export type RequestJoinMethod = 'invite_link' | 'linked_group_join' | 'non_admin
 export interface GroupMetadata {
     id: string;
     notify?: string;
-    /** group uses 'lid' or 'pn' to send messages */
+     
     addressingMode?: WAMessageAddressingMode;
     owner: string | undefined;
     ownerPn?: string | undefined;
     owner_country_code?: string | undefined;
     subject: string;
-    /** group subject owner */
+     
     subjectOwner?: string;
     subjectOwnerPn?: string;
-    /** group subject modification date */
+     
     subjectTime?: number;
     creation?: number;
     desc?: string;
@@ -29,26 +29,26 @@ export interface GroupMetadata {
     descOwnerPn?: string;
     descId?: string;
     descTime?: number;
-    /** if this group is part of a community, it returns the jid of the community to which it belongs */
+     
     linkedParent?: string;
-    /** is set when the group only allows admins to change group settings */
+     
     restrict?: boolean;
-    /** is set when the group only allows admins to write messages */
+     
     announce?: boolean;
-    /** is set when the group also allows members to add participants */
+     
     memberAddMode?: boolean;
-    /** Request approval to join the group */
+     
     joinApprovalMode?: boolean;
-    /** is this a community */
+     
     isCommunity?: boolean;
-    /** is this the announce of a community */
+     
     isCommunityAnnounce?: boolean;
-    /** number of group participants */
+     
     size?: number;
     participants: GroupParticipant[];
     ephemeralDuration?: number;
     inviteCode?: string;
-    /** the person who added you to group or changed some setting in group */
+     
     author?: string;
     authorPn?: string;
 }
@@ -65,4 +65,4 @@ export interface GroupModificationResponse {
         [key: string]: {};
     };
 }
-//# sourceMappingURL=GroupMetadata.d.ts.map
+

@@ -10,10 +10,7 @@ export type LidMappingUpdateResult = {
     data: BaileysEventMap['lid-mapping.update'];
 };
 export type SyncActionResult = ContactsUpsertResult | LidMappingUpdateResult;
-/**
- * Process contactAction and return events to emit.
- * Pure function - no side effects.
- */
+ 
 export declare const processContactAction: (action: proto.SyncActionValue.IContactAction, id: string | undefined, logger?: ILogger) => SyncActionResult[];
 export declare const emitSyncActionResults: (ev: BaileysEventEmitter, results: SyncActionResult[]) => void;
-//# sourceMappingURL=sync-action-utils.d.ts.map
+

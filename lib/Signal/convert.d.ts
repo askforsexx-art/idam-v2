@@ -1,7 +1,7 @@
 export interface SignalConvertContext {
-    /** creds.registrationId */
+     
     localRegistrationId: number;
-    /** creds.signedIdentityKey.public (32 atau 33 byte) */
+     
     localIdentityPublic: Uint8Array;
 }
 export declare const encodeSessionRecord: (rec: object) => Uint8Array;
@@ -9,9 +9,9 @@ export declare const decodeSessionRecord: (buf: Uint8Array) => any;
 export declare const encodeSenderKeyRecord: (rec: object) => Uint8Array;
 export declare const decodeSenderKeyRecord: (buf: Uint8Array) => any;
 export declare const expandMessageKey: (seed: Uint8Array, index: number) => { index: number; cipherKey: Buffer; macKey: Buffer; iv: Buffer };
-/** Sesi libsignal-node (hasil session.serialize()) -> bytes RecordStructure; null kalau tidak ada sesi terbuka. */
+ 
 export declare const libsignalSessionToRecord: (serialized: any, ctx: SignalConvertContext) => Uint8Array | null;
-/** bytes RecordStructure -> objek 'session' libsignal-node. Kunci pesan tertunda tidak ikut. */
+ 
 export declare const recordToLibsignalSession: (bytes: Uint8Array, now?: number) => any;
 export declare const senderKeyToRecord: (stored: Uint8Array | any[]) => Uint8Array;
 export declare const recordToSenderKey: (bytes: Uint8Array) => Buffer;

@@ -1,5 +1,7 @@
-// Syntax-check every compiled JS file in lib/ and WAProto (Phase-1 replacement
-// for the old `eslint src` script, which pointed at a src/ tree this repo does not ship).
+
+
+
+
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');

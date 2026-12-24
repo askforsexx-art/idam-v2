@@ -34,4 +34,5 @@ export type QuickReplyAction = {
   deleted?: boolean;
   timestamp?: string;
 };
-//# sourceMappingURL=Bussines.d.ts.map
+
+

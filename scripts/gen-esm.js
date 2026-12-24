@@ -1,12 +1,15 @@
-// Membuat ulang lib/index.mjs dari daftar export CJS (lib/index.js).
-// Jalankan: node scripts/gen-esm.js   (otomatis dijalankan lewat `npm run build:esm`)
+
+
+
+
 const fs = require('fs')
 const path = require('path')
 
 const RESERVED = new Set(['default', '__esModule'])
 const ID = /^[A-Za-z_$][\w$]*$/
 
-// banner konsol di lib/index.js memanggil clearConsole(); simpan & kembalikan stdout
+
+
 const write = process.stdout.write
 process.stdout.write = () => true
 const cjs = require('../lib/index.js')

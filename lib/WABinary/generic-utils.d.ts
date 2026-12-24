@@ -14,4 +14,4 @@ export declare const getBinaryNodeMessages: ({ content }: BinaryNode) => proto.W
 export declare function binaryNodeToString(node: BinaryNode | BinaryNode['content'], i?: number): string;
 export declare const getBinaryNodeFilter: (node: BinaryNode[] | undefined) => boolean;
 export declare const getAdditionalNode: (name: string) => BinaryNode[];
-//# sourceMappingURL=generic-utils.d.ts.map
+

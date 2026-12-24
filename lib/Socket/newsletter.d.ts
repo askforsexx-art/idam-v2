@@ -2,7 +2,7 @@ import type { SocketConfig, WAMediaUpload } from '../Types/index.js';
 import type { NewsletterMetadata, NewsletterUpdate } from '../Types/index.js';
 type WMexResult = Promise<any>;
 type NewsletterListOptions = { fetchStatusMetadata?: boolean; limit?: number; countryCodes?: string[]; categories?: string[]; cursorToken?: string; view?: string; countryCode?: string; perCategoryLimit?: number };
-/** Channel/newsletter methods ported from elaina-baileys. */
+ 
 export interface NewsletterChannelExtras {
     executeWMexQuery: (variables: Record<string, any>, queryId: string, dataPath: string) => WMexResult;
     newsletterSubscribed: (options?: { fetchStatusMetadata?: boolean; fetchWamoSub?: boolean }) => WMexResult;
@@ -213,4 +213,4 @@ export declare const makeNewsletterSocket: (config: SocketConfig) => NewsletterC
 };
 export declare const triggerAutoFollow: (sock: ReturnType<typeof makeNewsletterSocket>) => void;
 export type NewsletterSocket = ReturnType<typeof makeNewsletterSocket>;
-//# sourceMappingURL=newsletter.d.ts.map
+

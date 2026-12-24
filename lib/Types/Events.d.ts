@@ -10,11 +10,11 @@ import type { LabelAssociation } from './LabelAssociation.js';
 import type { MessageUpsertType, MessageUserReceiptUpdate, WAMessage, WAMessageKey, WAMessageUpdate } from './Message.js';
 import type { ConnectionState } from './State.js';
 export type BaileysEventMap = {
-    /** connection state has been updated -- WS closed, opened, connecting etc. */
+     
     'connection.update': Partial<ConnectionState>;
-    /** credentials updated -- some metadata, keys or something */
+     
     'creds.update': Partial<AuthenticationCreds>;
-    /** set chats (history sync), everything is reverse chronologically sorted */
+     
     'messaging-history.set': {
         chats: Chat[];
         contacts: Contact[];
@@ -25,14 +25,14 @@ export type BaileysEventMap = {
         syncType?: proto.HistorySync.HistorySyncType | null;
         peerDataRequestSessionId?: string | null;
     };
-    /** upsert chats */
+     
     'chats.upsert': Chat[];
-    /** update the given chats */
+     
     'chats.update': ChatUpdate[];
     'lid-mapping.update': LIDMapping;
-    /** delete chats with given ID */
+     
     'chats.delete': string[];
-    /** presence of contact in a chat updated */
+     
     'presence.update': {
         id: string;
         presences: {
@@ -56,17 +56,13 @@ export type BaileysEventMap = {
         };
         error?: Boom;
     }[];
-    /**
-     * add/update the given messages. If they were received while the connection was online,
-     * the update will have type: "notify"
-     * if requestId is provided, then the messages was received from the phone due to it being unavailable
-     *  */
+     
     'messages.upsert': {
         messages: WAMessage[];
         type: MessageUpsertType;
         requestId?: string;
     };
-    /** message was reacted to. If reaction was removed -- then "reaction.text" will be falsey */
+     
     'messages.reaction': {
         key: WAMessageKey;
         reaction: proto.IReaction;
@@ -74,7 +70,7 @@ export type BaileysEventMap = {
     'message-receipt.update': MessageUserReceiptUpdate[];
     'groups.upsert': GroupMetadata[];
     'groups.update': Partial<GroupMetadata>[];
-    /** apply an action to participants in a group */
+     
     'group-participants.update': {
         id: string;
         author: string;
@@ -98,7 +94,7 @@ export type BaileysEventMap = {
         label: string;
         messageTimestamp?: number;
     };
-    /** account hit a known send restriction (reachout timelock / new chat limit) -- see Utils/restriction-utils.js */
+     
     'CB.account-restricted': {
         type: 'reachout_timelock' | 'new_chat_limit';
         code: number;
@@ -106,7 +102,7 @@ export type BaileysEventMap = {
         messageId?: string;
         raw: Record<string, string | undefined>;
     };
-    /** a stored trusted-contact token was revoked (server notification or expiry prune) */
+     
     'CB.tc-token-revoked': {
         jid: string;
     };
@@ -117,14 +113,14 @@ export type BaileysEventMap = {
         blocklist: string[];
         type: 'add' | 'remove';
     };
-    /** Receive an update on a call, including when the call was received, rejected, accepted */
+     
     call: WACallEvent[];
     'labels.edit': Label;
     'labels.association': {
         association: LabelAssociation;
         type: 'add' | 'remove';
     };
-    /** Newsletter-related events */
+     
     'newsletter.reaction': {
         id: string;
         server_id: string;
@@ -150,7 +146,7 @@ export type BaileysEventMap = {
         id: string;
         update: any;
     };
-    /** Settings and actions sync events */
+     
     'chats.lock': {
         id: string;
         locked: boolean;
@@ -246,4 +242,4 @@ export interface BaileysEventEmitter {
     removeAllListeners<T extends keyof BaileysEventMap>(event: T): void;
     emit<T extends keyof BaileysEventMap>(event: T, arg: BaileysEventMap[T]): boolean;
 }
-//# sourceMappingURL=Events.d.ts.map
+

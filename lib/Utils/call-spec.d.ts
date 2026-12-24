@@ -1,7 +1,4 @@
-/**
- * Helper murni untuk spec panggilan WhatsApp (WhatsApp Calls Research Group, https://wacrg.org/, spec CC BY 4.0).
- * Ringkasan lokal: docs/wacrg/. Tidak menggantikan `sock.voip` / `sock.calls`.
- */
+ 
 export interface CallNode {
     tag: string;
     attrs: Record<string, string>;

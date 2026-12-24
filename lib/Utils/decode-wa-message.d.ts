@@ -30,10 +30,7 @@ export declare const extractAddressingContext: (stanza: BinaryNode) => {
     senderAlt: string | undefined;
     recipientAlt: string | undefined;
 };
-/**
- * Decode the received node as a message.
- * @note this will only parse the message, not decrypt it
- */
+ 
 export declare function decodeMessageNode(stanza: BinaryNode, meId: string, meLid: string): {
     fullMessage: WAMessage;
     author: string;
@@ -45,4 +42,4 @@ export declare const decryptMessageNode: (stanza: BinaryNode, meId: string, meLi
     author: string;
     decrypt(): Promise<void>;
 };
-//# sourceMappingURL=decode-wa-message.d.ts.map
+

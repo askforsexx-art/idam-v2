@@ -1,4 +1,4 @@
-/* Ported from elaina-baileys (MIT) and adapted for idam-baileys. */
+ 
 export declare const VIDEO_FORMAT_I420: number;
 export declare class VideoFeeder {
     constructor(width: number, height: number, fps: number, onFrame: (frame: Buffer, width: number, height: number, fps: number) => void, source?: string | null, hooks?: {

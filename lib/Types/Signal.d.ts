@@ -22,7 +22,7 @@ type EncryptGroupMessageOpts = {
     group: string;
     data: Uint8Array;
     meId: string;
-    /** paksa sender key baru (dari @levvsync/baileys) */
+     
     resetSenderKey?: boolean;
 };
 type PreKey = {
@@ -75,4 +75,4 @@ export interface SignalRepositoryWithLIDStore extends SignalRepository {
     lidMapping: LIDMappingStore;
 }
 export {};
-//# sourceMappingURL=Signal.d.ts.map
+

@@ -30,4 +30,5 @@ export declare function pruneExpiredTcTokens(authState: AuthStateLike, opts?: {
 }): Promise<string[]>;
 export declare function buildTcTokenFromJid({ authState, jid, baseContent, maxAgeMs }: TcTokenParams): Promise<BinaryNode[] | undefined>;
 export {};
-//# sourceMappingURL=tc-token-utils.d.ts.map
+
+

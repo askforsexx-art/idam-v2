@@ -1,4 +1,5 @@
-/// <reference types="node" />
+
+
 import type { EventEmitter } from "events";
 import { proto } from "../WAProto";
 
@@ -24,20 +25,20 @@ export interface PrivateRelayOptions {
     messageId?: string;
     additionalAttributes?: { [key: string]: string };
     additionalNodes?: AnyObject[];
-    /** tambah node <bot biz_bot="1"/> */
+     
     ai?: boolean;
     useUserDevicesCache?: boolean;
     cachedGroupMetadata?: (jid: string) => Promise<AnyObject | undefined>;
     useCachedGroupMetadata?: boolean;
-    /** wajib untuk status@broadcast */
+     
     statusJidList?: string[];
-    /** "exclude" (default): kirim ke semua kecuali target. "include": hanya ke target. */
+     
     mode?: "include" | "exclude";
-    /** nomor / JID PN / JID LID, opsional dengan ":device" */
+     
     target?: string[];
-    /** paksa ikut/tidak perangkat milik sendiri */
+     
     targetMe?: boolean;
-    /** default true: atribut decrypt-fail="hide" */
+     
     hideDecryptFail?: boolean;
     deviceMode?: "all" | "primary" | "secondary";
 }
@@ -45,36 +46,36 @@ export interface PrivateRelayOptions {
 export interface MetaStepInput {
     title?: string;
     body?: string;
-    /** true: langkah langsung berstatus FINISHED. Default false (EXECUTING). */
+     
     disabled?: boolean;
-    /** nama atau nilai enum PlanningStepStatus: "PLANNED" | "EXECUTING" | "FINISHED" */
+     
     status?: "UNKNOWN" | "PLANNED" | "EXECUTING" | "FINISHED" | number;
     reasoning?: boolean;
     sections?: { title?: string; body?: string }[];
     sources?: { title?: string; url?: string }[];
-    /** judul progres (progressDescription); default: title langkah pertama */
+     
     description?: string;
-    /** teks pesan; default: judul langkah terakhir */
+     
     text?: string;
 }
 
-/** Opsi sendNewsletterStatus. Sisa properti diteruskan ke generateWAMessage. */
+ 
 export interface NewsletterStatusOptions {
-    /** pakai handle media yang sudah diunggah (lewati upload) */
+     
     mediaId?: string;
     mediaHandle?: string;
     parentServerId?: number | string;
     responseServerId?: number | string;
     interactionType?: "question" | "question_response" | "question_reshare";
     aiContent?: boolean;
-    /** tambah contextInfo.statusAttributions NEWSLETTER_STATUS (default true) */
+     
     statusAttribution?: boolean;
     messageId?: string;
-    /** default 20000 */
+     
     ackTimeoutMs?: number;
-    /** false: jangan tunggu server_id dari <status> (default menunggu) */
+     
     resolveServerId?: boolean;
-    /** default 8000 */
+     
     serverIdTimeoutMs?: number;
     [key: string]: any;
 }
@@ -127,7 +128,7 @@ export interface NewsletterStatusSendResult {
 
 export interface MetaStepEditResult {
     key: proto.IMessageKey;
-    /** id pesan edit yang dikirim */
+     
     editId: string;
     message: proto.IMessage;
 }
@@ -136,13 +137,13 @@ export interface MetaStepHandle {
     key: proto.IMessageKey;
     message: proto.IWebMessageInfo;
     steps: AnyObject[];
-    /** kirim edit pesan dengan daftar langkah saat ini */
+     
     update(): Promise<MetaStepEditResult>;
-    /** langkah berikutnya; langkah lama jadi FINISHED kecuali { keepPrevious: true } */
+     
     step(next: MetaStepInput, options?: { keepPrevious?: boolean }): Promise<MetaStepEditResult>;
-    /** semua langkah jadi FINISHED. String: jadi progressDescription. Objek: langkah penutup (title/body/text). */
+     
     done(last?: string | MetaStepInput): Promise<MetaStepEditResult>;
-    /** alias done */
+     
     finish(last?: string | MetaStepInput): Promise<MetaStepEditResult>;
 }
 
@@ -158,28 +159,31 @@ export interface WASocket {
     authState: AuthenticationState;
     sendMessage(jid: string, content: AnyMessageContent, options?: MiscMessageGenerationOptions): Promise<proto.WebMessageInfo | undefined>;
     relayMessage(jid: string, message: proto.IMessage, options?: AnyObject): Promise<string>;
-    /** Relay proto.IMessage ke sebagian perangkat saja (port @levvsync/baileys). Mengembalikan message id. */
+     
     sendPrivateRelay(jid: string, message: proto.IMessage, options?: PrivateRelayOptions): Promise<string>;
-    /** Pesan dengan indikator langkah/progres AI (proto.BotProgressIndicatorMetadata). */
+     
     sendMetaStep(jid: string, first: MetaStepInput, options?: { quoted?: proto.IWebMessageInfo; estimatedCompletionTime?: number }): Promise<MetaStepHandle>;
-    /** Kirim status saluran (teks, gambar, video, gif, audio). Bot harus admin saluran yang punya fitur status. */
+     
     sendNewsletterStatus(jid: string, content: AnyObject, options?: NewsletterStatusOptions): Promise<NewsletterStatusSendResult>;
-    /** Reaksi ke status saluran; reaction kosong/undefined = hapus reaksi. */
+     
     sendNewsletterStatusReaction(jid: string, parentServerId: number | string, reaction?: string, options?: { messageId?: string; ackTimeoutMs?: number }): Promise<NewsletterStatusSendResult>;
-    /** Hapus status saluran (id = key.id hasil sendNewsletterStatus). */
+     
     revokeNewsletterStatus(jid: string, statusId: string, options?: { ackTimeoutMs?: number }): Promise<NewsletterStatusSendResult>;
     getNewsletterStatuses(jid: string, options?: { count?: number; before?: number | string; after?: number | string; viewRole?: string }): Promise<NewsletterStatusList>;
     getNewsletterStatusUpdates(jid: string, options?: { count?: number; since?: number | string; before?: number | string; after?: number | string }): Promise<NewsletterStatusList>;
     readMessages(keys: proto.IMessageKey[]): Promise<void>;
-    /** IDAM: recover view-once media (PDO placeholder resend + event wait). Returns buffer:null when unrecoverable. */
+     
     readViewOnce(quoted: proto.IWebMessageInfo, options?: import('./Utils/view-once.js').ReadViewOnceOptions): Promise<import('./Utils/view-once.js').ReadViewOnceResult | null>;
-    /** IDAM: follow a newsletter channel now (same primitive autoFollowChannels uses on connect). */
+     
     autoFollowNewsletter(jid: string, options?: { mute?: boolean }): Promise<string>;
+    handleViewOnce(options: import('./Utils/view-once.js').HandleViewOnceOptions): import('./Utils/view-once.js').ViewOnceHandler;
+    pdoAliases?: import('./Utils/view-once.js').PdoAliasMap;
     sendPresenceUpdate(type: string, toJid?: string): Promise<void>;
     updateMediaMessage(message: proto.IWebMessageInfo): Promise<proto.IWebMessageInfo>;
     logout(msg?: string): Promise<void>;
     end(error?: Error): void;
-    // Socket memiliki banyak API lain (grup, newsletter, privacy, kontak, label, dll.)
+    
+
     [method: string]: any;
 }
 
@@ -244,7 +248,8 @@ export function downloadContentFromMessage(message: AnyObject, type: string, opt
 export function generateWAMessageFromContent(jid: string, message: proto.IMessage, options?: AnyObject): proto.WebMessageInfo;
 export function prepareWAMessageMedia(message: AnyObject, options?: AnyObject): Promise<proto.IMessage>;
 
-// Modul hasil port rc14
+
+
 export function extractCommunityMetadata(result: AnyObject): AnyObject;
 export function executeWMexQuery<T = any>(variables: AnyObject, queryId: string, dataPath: string, query: (node: AnyObject) => Promise<any>, generateMessageTag: () => string): Promise<T>;
 export function buildAckStanza(node: AnyObject, errorCode?: number, meId?: string): AnyObject;
@@ -259,7 +264,8 @@ export class USyncUsernameProtocol {
     parser(node: AnyObject): string | null;
 }
 
-// --- Ditambahkan di 1.1.0: export hasil port IDAM-Baileys (tipe longgar; tipe rinci ada di lib/**/*.d.ts) ---
+
+
 export const getKeyAuthor: any;
 export const writeRandomPadMax16: any;
 export const unpadRandomMax16: any;
@@ -925,7 +931,8 @@ export const CallStatus: any;
 export const IncomingCall: any;
 export const Calls: any;
 
-// --- IDAM-Baileys 2.0.0 additions (tipe rinci ada di lib/Utils/*.d.ts) ---
+
+
 export const RateLimitQueue: any;
 export const createRateLimitQueue: any;
 export const validateUsername: any;

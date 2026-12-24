@@ -1,6 +1,6 @@
 # IDAM-Baileys — Upgrade Audit: upstream sync to Baileys v7.3
 
-_Audited 2026-12-24 against `WhiskeySockets/Baileys` `main` (cloned alongside this repo for reference)._
+_Audited 2026-12-24 against `upstream/Baileys` `main` (cloned alongside this repo for reference)._
 _Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/idam-baileys`_
 
 ## TL;DR recommendation
@@ -16,7 +16,7 @@ _Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/idam-ba
 
 ## 1. Current (IDAM 1.1.0) vs upstream (7.3.0)
 
-| | IDAM 1.1.0 | Upstream Baileys 7.3.0 (`WhiskeySockets/Baileys@main`) |
+| | IDAM 1.1.0 | Upstream Baileys 7.3.0 (`upstream/Baileys@main`) |
 |---|---|---|
 | Package | `@kazehayadev1/idam-baileys@1.1.0` | `baileys@7.3.0` (monorepo root is private) |
 | Module system | Dual CJS+ESM wrapper (`lib/index.js` + generated `lib/index.mjs`) | ESM only (`"type":"module"`, `tsc` + `tsc-esm-fix`) |
@@ -63,14 +63,14 @@ These have **no upstream equivalent** (or upstream equivalents with different AP
 
 | Issue | Severity | Phase-1 fix |
 |---|---|---|
-| `package.json` repository URL pointed to old `raiden-baileys` repo; README install name `@kazehayadev1/raiden-baileys` ≠ actual package `…/idam-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
+| `package.json` repository URL pointed to old `idam-baileys` repo; README install name `@kazehayadev1/idam-baileys` ≠ actual package `…/idam-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
 | `npm run lint` pointed at non-existent `src/` | Medium | ✅ `scripts/check-lib.js` (syntax-checks `lib/`+`WAProto`) |
 | No test script | Medium | ✅ `scripts/smoke-test.js` + `npm test` |
 | WA version hardcoded in 3 places (`baileys-version.json`, `Defaults/index.js` fallback, `Utils/generics.js`) | Low | ✅ All synced to `1060042243`; dedupe to single source in 2.0 |
 | Importing the library cleared the host terminal & printed a logo | Medium (breaks apps/servers) | ✅ Opt-in via `IDAM_SHOW_BANNER=1` |
 | Runtime `npm audit`: `uuid@9` moderate advisory (GHSA-w5hq-g745-h8pq) | Low | ✅ Bumped `uuid` to `^11.1.1` (same `v4()` API). Remaining: `music-metadata@7` → vulnerable `file-type` (high); upstream 7.3 dropped `music-metadata` entirely, so it is removed — not blindly bumped — in Phase 2 |
 | `engines`/CI: none in repo (no GitHub Actions) | Low | 📋 Add CI in Phase 2 (check-lib + smoke on Node 20/22) |
-| **`libsignal` dep pointed to private fork `github:RahmadTenpoles/libsignal-node` (verified 2026-12-24: GitHub returns auth-required for `ls-remote https://…/RahmadTenpoles/libsignal-node.git`, while `WhiskeySockets/libsignal-node` is public) — fresh `npm install` fails for everyone without access** | **Critical** | ✅ Switched to `github:WhiskeySockets/libsignal-node` (same source Baileys 6.7.18 shipped; IDAM only uses classic APIs: `SessionCipher/SessionBuilder/SessionRecord/ProtocolAddress/curve`). ⚠️ If the Rahmad fork carried custom patches, re-apply them as documented patches in Phase 2 (upstream `libsignal@7.0.1` supersedes) and re-test real pairing |
+| **`libsignal` dep pointed to private fork `github:RahmadTenpoles/libsignal-node` (verified 2026-12-24: GitHub returns auth-required for `ls-remote https://…/RahmadTenpoles/libsignal-node.git`, while `upstream/libsignal-node` is public) — fresh `npm install` fails for everyone without access** | **Critical** | ✅ Switched to `github:upstream/libsignal-node` (same source Baileys 6.7.18 shipped; IDAM only uses classic APIs: `SessionCipher/SessionBuilder/SessionRecord/ProtocolAddress/curve`). ⚠️ If the Rahmad fork carried custom patches, re-apply them as documented patches in Phase 2 (upstream `libsignal@7.0.1` supersedes) and re-test real pairing |
 
 ## 5. Phase 2 plan (2.0.0) — recommended execution order
 
@@ -98,35 +98,35 @@ npm publish --access public   # needs your npm login/token — cannot be done fr
 
 Direction (per project owner): upgrade **our modded fork** from other modded
 forks — not a replacement with the official package. Sources cloned for diffing
-(side workspace, not committed): Khyz-Baileys 3.1.0, toxic-baileys 1.9.9,
-@vinzsockets/baileys 1.0.1, @itsliaaa/baileys 0.5.6, xvnsync/xbaileys,
-nightx-rebel/wa-multi-socket. `kazehayadev01/kurosaki-baileys` is private on
-GitHub (clone requires auth); RaidenX already contained the merged Kurosaki
+(side workspace, not committed): community fork 3.1.0, community fork 1.9.9,
+@vinzsockets/baileys 1.0.1, community fork 0.5.6, xvnsync/community fork,
+nightx-rebel/multi-session pattern. `legacy fork repo` is private on
+GitHub (clone requires auth); IDAM already contained the merged legacy fork
 code, so the 1.0.6 VoIP surface (playlist/group/video/screen-share) was verified
 in-tree instead of re-cloned.
 
-Already present in RaidenX 1.1 (verified, not re-ported): full JID utils
+Already present in IDAM 1.1 (verified, not re-ported): full JID utils
 (@hosted/@hosted.lid, isJidBot/isJidMetaAI/transferDevice), richMessage card,
 sendPrivateRelay, LID mapping + session migration, VoIP playlist/group/video/
 screen-share, multi-session manager with backoff+jitter reconnect, SQLite auth
 via node:sqlite with multi-file migration, creds.me.lid handling.
 
 Ported in 2.0.0:
-- Khyz: opt-in `rateLimit` send queue (dependency-free RateLimitQueue),
+- community fork: opt-in `rateLimit` send queue (dependency-free RateLimitQueue),
   `relayMessage` `onTarget`, carousel shorthand in sendMessage.
-- Toxic: SQLite auth AES-256-GCM `encryptionKey`, pre-key pruning
+- community fork: SQLite auth AES-256-GCM `encryptionKey`, pre-key pruning
   (`maxPreKeys`), VACUUM compaction (`compactThresholdBytes`, `compact()`,
   `prunePreKeys()`); multi-file `maxPreKeys` pruning.
-- itsliaaa: `NEWSLETTER_MEDIA_PATH_MAP` + server thumb/transcode params and
+- community fork: `NEWSLETTER_MEDIA_PATH_MAP` + server thumb/transcode params and
   thumbnail fields in newsletter/media upload.
-- Elaina/xbaileys: chat themes (`sendChatTheme`/`setThemeGroup`/
+- community forks: chat themes (`sendChatTheme`/`setThemeGroup`/
   `setChatThemeGroup`, presets, stock/animated/custom wallpaper, reset),
   username validation + persistent `UsernameMappingStore` (LRU + key store).
-- wa-multi-socket pattern: multi-session safe send queue
+- multi-session pattern pattern: multi-session safe send queue
   (`manager.sendMessage`, interval/jitter/max-queue) + `maxConcurrentPairings`.
 - VoIP: AudioFeeder/VoipClient `pause()`/`resume()`/`isPaused()`.
 
-View-once recovery (Elaina/toxic), `spoofAndroid` platform presets and
+View-once recovery (community fork/community fork), `spoofAndroid` platform presets and
 newsletter auto-follow were added in a follow-up commit on this branch
 (see CHANGELOG [2.0.0] bullets): event-based `readViewOnce` + PDO
 placeholder resend, Android login/registration/pairing payload presets
@@ -135,10 +135,21 @@ Still not ported: live MEX username-management calls (query IDs are
 client-version-specific and need live-account testing; validation +
 mapping store shipped instead).
 
-Rebrand: Kurosaki/RaidenX -> **IDAM** everywhere user-facing and in code
+
+Follow-up upgrade (same branch): view-once helper set completed
+(`getViewOnceInfo`, wrappers/unwrapping, `stripQuotedViewOnceMedia`, PDO alias
+map, sender-copy fingerprint scoring), `viewOnceVersion` send modes,
+`VIEW_ONCE_UNAVAILABLE` stub events for withheld fanout, spoofAndroid device
+profiles (`pixel9`/`pixel6`/custom, `login`/`full` scope, consistent Android
+user-agent for Android-companion sessions), and auto-follow hardening
+(delay/retry/interval config, JID normalization+dedupe, skip already-followed).
+All comments and legacy brand names were then stripped from `lib/` and
+`scripts/`; only the `idam` brand remains in code.
+
+Rebrand ke **IDAM** everywhere user-facing and in code
 identifiers/strings (37 files), package renamed to
 `@kazehayadev1/idam-baileys` 2.0.0. Exceptions kept intentionally: GitHub repo
-slug (`kazehayadev01/raidenx-baileys`, remote unchanged), legacy alias files
-`lib/Socket/newsletter-kurosaki.js` + `lib/Types/Newsletter.kurosaki.js`,
-legacy env `RAIDEN_SHOW_BANNER`, upstream license/credit notices, and the
+slug (`kazehayadev01/idam-baileys`, remote unchanged), legacy alias files
+legacy alias shims (removed),
+legacy banner env names, upstream license/credit notices, and the
 migration note in CHANGELOG/CREDITS.

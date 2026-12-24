@@ -22,18 +22,9 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupInviteCode: (jid: string) => Promise<string | undefined>;
     groupRevokeInvite: (jid: string) => Promise<string | undefined>;
     groupAcceptInvite: (code: string) => Promise<string | undefined>;
-    /**
-     * revoke a v4 invite for someone
-     * @param groupJid group jid
-     * @param invitedJid jid of person you invited
-     * @returns true if successful
-     */
+     
     groupRevokeInviteV4: (groupJid: string, invitedJid: string) => Promise<boolean>;
-    /**
-     * accept a GroupInviteMessage
-     * @param key the key of the invite message, or optionally only provide the jid of the person who sent the invite
-     * @param inviteMessage the message to accept
-     */
+     
     groupAcceptInviteV4: (key: string | WAMessageKey, inviteMessage: proto.Message.IGroupInviteMessage) => Promise<any>;
     groupGetInviteInfo: (code: string) => Promise<GroupMetadata>;
     groupToggleEphemeral: (jid: string, ephemeralExpiration: number) => Promise<void>;
@@ -147,4 +138,4 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
 };
 export declare const extractGroupMetadata: (result: BinaryNode) => GroupMetadata;
 export type GroupsSocket = ReturnType<typeof makeGroupsSocket>;
-//# sourceMappingURL=groups.d.ts.map
+

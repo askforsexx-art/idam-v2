@@ -14,7 +14,7 @@ export declare const encodeWAMessage: (message: proto.IMessage) => Buffer;
 export declare const generateRegistrationId: () => number;
 export declare const encodeBigEndian: (e: number, t?: number) => Uint8Array<ArrayBuffer>;
 export declare const toNumber: (t: Long | number | null | undefined) => number;
-/** unix timestamp of a date in seconds */
+ 
 export declare const unixTimestampSeconds: (date?: Date) => number;
 export type DebouncedTimeout = ReturnType<typeof debouncedTimeout>;
 export declare const debouncedTimeout: (intervalMs?: number, task?: () => void) => {
@@ -33,10 +33,7 @@ export declare const generateMessageIDV2: (userId?: string) => string;
 export declare const generateMessageID: () => string;
 export declare function bindWaitForEvent<T extends keyof BaileysEventMap>(ev: BaileysEventEmitter, event: T): (check: (u: BaileysEventMap[T]) => Promise<boolean | undefined>, timeoutMs?: number) => Promise<void>;
 export declare const bindWaitForConnectionUpdate: (ev: BaileysEventEmitter) => (check: (u: Partial<ConnectionState>) => Promise<boolean | undefined>, timeoutMs?: number) => Promise<void>;
-/**
- * utility that fetches latest baileys version from the master branch.
- * Use to ensure your WA connection is always on the latest version
- */
+ 
 export declare const fetchLatestBaileysVersion: (options?: RequestInit) => Promise<{
     version: WAVersion;
     isLatest: boolean;
@@ -46,10 +43,7 @@ export declare const fetchLatestBaileysVersion: (options?: RequestInit) => Promi
     isLatest: boolean;
     error: unknown;
 }>;
-/**
- * A utility that fetches the latest web version of whatsapp.
- * Use to ensure your WA connection is always on the latest version
- */
+ 
 export declare const fetchLatestWaWebVersion: (options?: RequestInit) => Promise<{
     version: WAVersion;
     isLatest: boolean;
@@ -59,27 +53,18 @@ export declare const fetchLatestWaWebVersion: (options?: RequestInit) => Promise
     isLatest: boolean;
     error: unknown;
 }>;
-/** unique message tag prefix for MD clients */
+ 
 export declare const generateMdTagPrefix: () => string;
-/**
- * Given a type of receipt, returns what the new status of the message should be
- * @param type type from receipt
- */
+ 
 export declare const getStatusFromReceiptType: (type: string | undefined) => proto.WebMessageInfo.Status | undefined;
-/**
- * Stream errors generally provide a reason, map that to a baileys DisconnectReason
- * @param reason the string reason given, eg. "conflict"
- */
+ 
 export declare const getErrorCodeFromStreamError: (node: BinaryNode) => {
     reason: string;
     statusCode: number;
 };
 export declare const getCallStatusFromNode: ({ tag, attrs }: BinaryNode) => WACallUpdateType;
 export declare const getCodeFromWSError: (error: Error) => number;
-/**
- * Is the given platform WA business
- * @param platform AuthenticationCreds.platform
- */
+ 
 export declare const isWABusinessPlatform: (platform: string) => platform is "smba" | "smbi";
 export declare function trimUndefined(obj: {
     [_: string]: any;
@@ -88,4 +73,4 @@ export declare function trimUndefined(obj: {
 };
 export declare function bytesToCrockford(buffer: Buffer): string;
 export declare function encodeNewsletterMessage(message: proto.IMessage): Uint8Array;
-//# sourceMappingURL=generics.d.ts.map
+

@@ -1,5 +1,7 @@
-// Smoke test: load the CJS entry, verify core exports and a proto round-trip.
-// Run after `npm install`:  npm test
+
+
+
+
 const assert = require('assert');
 const baileys = require('../lib/index.js');
 
@@ -9,13 +11,15 @@ assert.strictEqual(typeof baileys.useMultiFileAuthState, 'function', 'useMultiFi
 assert.ok(baileys.proto && baileys.proto.Message, 'proto.Message missing');
 assert.deepStrictEqual(baileys.version, [2, 3000, 1060042243], `unexpected WA version: ${baileys.version}`);
 
-// proto encode/decode round-trip (conversation message)
+
+
 const msg = baileys.proto.Message.create({ conversation: 'idam smoke test' });
 const bytes = baileys.proto.Message.encode(msg).finish();
 const decoded = baileys.proto.Message.decode(bytes);
 assert.strictEqual(decoded.conversation, 'idam smoke test');
 
-// custom-message spot checks used by Modded features
+
+
 for (const name of ['BotProgressIndicatorMetadata', 'WebMessageInfo']) {
   assert.ok(baileys.proto[name], `proto.${name} missing (required by Modded/Socket code)`);
 }
@@ -25,7 +29,8 @@ console.log('  makeWASocket:', typeof makeWASocket);
 console.log('  WA version  :', baileys.version.join('.'));
 console.log('  proto round-trip: OK');
 
-// ---- IDAM 2.0 checks ----
+
+
 const pkg = require('../package.json');
 assert.strictEqual(pkg.name, '@kazehayadev1/idam-baileys', 'package must be rebranded to idam-baileys');
 assert.strictEqual(pkg.version, '2.0.0');
@@ -50,7 +55,8 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   await ums.storeMapping('someuser', '12345:2@lid');
   assert.strictEqual(await ums.getLIDForUsername('someuser'), '12345@lid');
   assert.strictEqual(await ums.getUsernameForLID('12345@lid'), 'someuser');
-  // ---- view-once / spoofAndroid / autoFollow pack ----
+  
+
   assert.strictEqual(typeof baileys.readViewOnce, 'function', 'readViewOnce missing');
   assert.strictEqual(typeof baileys.handleViewOnce, 'function', 'handleViewOnce missing');
   assert.strictEqual(typeof baileys.makeAutoFollow, 'function', 'makeAutoFollow missing');
@@ -63,5 +69,26 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(baileys.isViewOnceContent({ conversation: 'x' }), false);
   assert.strictEqual(baileys.DEFAULT_CONNECTION_CONFIG.viewOnce.spoofAndroid, false);
   assert.deepStrictEqual(baileys.DEFAULT_CONNECTION_CONFIG.autoFollowChannels, []);
+  const voMeta = baileys.getViewOnceInfo({ viewOnceMessageV2: { message: { imageMessage: { viewOnce: true, mediaKey: Buffer.alloc(32) } } } });
+  assert.strictEqual(voMeta.version, 'v2'); assert.strictEqual(voMeta.wrapped, true);
+  const stripped = baileys.stripQuotedViewOnceMedia({ key: { id: '1' }, message: { viewOnceMessage: { message: { imageMessage: { viewOnce: true, mediaKey: Buffer.alloc(32), directPath: '/v/x.enc', caption: 'c' } } } } });
+  assert.strictEqual(stripped.message.viewOnceMessage.message.imageMessage.mediaKey, undefined);
+  assert.strictEqual(baileys.shouldSkipPlaceholderResend('view_once_unavailable_fanout'), true);
+  assert.strictEqual(baileys.shouldSkipPlaceholderResend('view_once_unavailable_fanout', { placeholderResend: true }), false);
+  const stubMsg = baileys.buildViewOnceUnavailableMessage({ remoteJid: '1@s.whatsapp.net', id: 'X' }, 'view_once_unavailable_fanout');
+  assert.strictEqual(stubMsg.key.isViewOnce, true); assert.deepStrictEqual(stubMsg.messageStubParameters, ['VIEW_ONCE_UNAVAILABLE']);
+  const aliasMap = baileys.createPdoAliasMap(2);
+  aliasMap.register('A', '3EB0A'); aliasMap.register('B', '3EB0B');
+  assert.strictEqual(aliasMap.get('3EB0A'), 'A');
+  assert.strictEqual(baileys.normalizeNewsletterJid('12345'), '12345@newsletter');
+  assert.strictEqual(baileys.normalizeNewsletterJid('abc@lid'), null);
+  assert.strictEqual(baileys.resolveSpoofAndroid({ viewOnce: { spoofAndroid: { scope: 'login' } } }, 'pairing'), null);
+  assert.strictEqual(baileys.resolveSpoofAndroid({ viewOnce: { spoofAndroid: true } }, 'login').device, 'Pixel 9');
+  const androidLogin = baileys.generateLoginNode('1@s.whatsapp.net', { version: [2, 3000, 1060042243], browser: baileys.Browsers.android(), countryCode: 'US' });
+  assert.strictEqual(androidLogin.userAgent.device, 'Pixel 9'); assert.strictEqual(androidLogin.userAgent.platform, 0);
+  const inlineVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true, viewOnceVersion: 'inline' }, {});
+  assert.strictEqual(inlineVo.extendedTextMessage.viewOnce, true);
+  const wrappedVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true }, {});
+  assert.ok(wrappedVo.viewOnceMessage, 'default viewOnce send stays v1 wrapper');
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

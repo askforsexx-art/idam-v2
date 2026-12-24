@@ -1,21 +1,21 @@
 import { proto } from "../../WAProto/index.js";
-/** Opsi sendNewsletterStatus. Sisa properti diteruskan ke generateWAMessage. */
+ 
 export interface NewsletterStatusOptions {
-  /** pakai handle media yang sudah diunggah (lewati upload) */
+   
   mediaId?: string;
   mediaHandle?: string;
   parentServerId?: number | string;
   responseServerId?: number | string;
   interactionType?: "question" | "question_response" | "question_reshare";
   aiContent?: boolean;
-  /** tambah contextInfo.statusAttributions NEWSLETTER_STATUS (default true) */
+   
   statusAttribution?: boolean;
   messageId?: string;
-  /** default 20000 */
+   
   ackTimeoutMs?: number;
-  /** false: jangan tunggu server_id dari <status> (default menunggu) */
+   
   resolveServerId?: boolean;
-  /** default 8000 */
+   
   serverIdTimeoutMs?: number;
   [key: string]: any;
 }

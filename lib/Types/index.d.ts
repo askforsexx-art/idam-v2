@@ -17,7 +17,7 @@ export type UserFacingSocketConfig = Partial<SocketConfig> & {
   auth: AuthenticationState;
 };
 export type BrowsersMap = {
-  /** IDAM: Android Chrome tuple (view-once delivered to Android-companion class) */
+   
   android(version?: string): [string, string, string];
   ubuntu(browser: string): [string, string, string];
   macOS(browser: string): [string, string, string];
@@ -65,4 +65,5 @@ export type CurveKeyPair = {
   private: Uint8Array;
   public: Uint8Array;
 };
-//# sourceMappingURL=index.d.ts.map
+
+
