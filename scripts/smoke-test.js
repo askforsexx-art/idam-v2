@@ -116,6 +116,10 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(baileys.UsernameErrorCode.NOT_AVAILABLE, 40601, 'UsernameErrorCode missing');
   assert.strictEqual(typeof baileys.getGroupMetadataUsernames, 'function', 'getGroupMetadataUsernames missing');
   assert.strictEqual(typeof baileys.getMessageKeyUsernames, 'function', 'getMessageKeyUsernames missing');
+assert(typeof baileys.patchInteractiveMessageForDevice === 'function', 'patchInteractiveMessageForDevice exported');
+assert(typeof baileys.mergeLimitedTimeOfferParams === 'function', 'mergeLimitedTimeOfferParams exported');
+assert(typeof baileys.normalizeStatusAudienceSetting === 'function', 'normalizeStatusAudienceSetting exported');
+assert(typeof baileys.getStatusAudienceMetadata === 'function', 'getStatusAudienceMetadata exported');
   assert.strictEqual(typeof baileys.encryptScheduledMessage, 'function', 'encryptScheduledMessage missing');
   assert.strictEqual(typeof baileys.decryptConditionalRevealMessage, 'function', 'decryptConditionalRevealMessage missing');
   assert.strictEqual(typeof baileys.parseScheduledMessageMeta, 'function', 'parseScheduledMessageMeta missing');

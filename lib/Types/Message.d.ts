@@ -234,6 +234,12 @@ export type StickerPackContent = {
   stickers: StickerPackItem[];
   cover?: WAMediaUpload;
 };
+export interface LimitedTimeOfferOptions {
+    text: string;
+    url?: string;
+    copyCode?: string;
+    expirationTime?: number | Date;
+}
 export type AnyRegularMessageContent = (
   | ({
       text: string;
@@ -291,7 +297,8 @@ export type AnyRegularMessageContent = (
   | SharePhoneNumber
   | RequestPhoneNumber
 ) &
-  ViewOnce;
+  ViewOnce &
+  { limitedTimeOffer?: LimitedTimeOfferOptions; copyButtonFormat?: 'auto' | 'offer' | 'wrapped' | 'interactive' };
 export type AnyMessageContent =
   | AnyRegularMessageContent
    
