@@ -223,10 +223,12 @@ export type WASendableProduct = Omit<
 export type StickerPackItem =
   | WAMediaUpload
   | {
-      sticker: WAMediaUpload;
+      sticker?: WAMediaUpload;
+      data?: WAMediaUpload;
       emojis?: string[];
       accessibilityLabel?: string;
     };
+export type StickerPackOptions = StickerPackContent;
 export type StickerPackContent = {
   name: string;
   publisher?: string;
