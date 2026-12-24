@@ -190,6 +190,7 @@ export interface WASocket {
     getAssignedChats(agent: any): Promise<string[]>;
     assignChat(jid: string, agent: any): Promise<any>;
     unassignChat(jid: string): Promise<any>;
+    checkBanStatus(input: string, opts?: any): Promise<any>;
     unscheduleMessage(jid: string, key: proto.IMessageKey): Promise<void>;
     scheduledMessageCache: any;
     messageSecretStore: any;

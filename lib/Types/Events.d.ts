@@ -50,6 +50,14 @@ export type BaileysEventMap = {
         all: true;
     };
     'messages.update': WAMessageUpdate[];
+    'polls.vote': {
+        pollId: string;
+        pollCreationMessageKey: WAMessageKey;
+        pollUpdateMessageKey: WAMessageKey;
+        voterJid: string;
+        vote: any;
+        senderTimestampMs?: number;
+    };
     'messages.media-update': {
         key: WAMessageKey;
         media?: {
