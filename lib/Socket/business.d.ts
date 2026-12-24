@@ -15,6 +15,7 @@ export declare const makeBusinessSocket: (config: SocketConfig) => {
   getOrderDetails: (
     orderId: string,
     tokenBase64: string,
+    sellerJid?: string,
   ) => Promise<import("../index.js").OrderDetails>;
   getCatalog: ({ jid, limit, cursor }: GetCatalogOptions) => Promise<{
     products: import("../index.js").Product[];

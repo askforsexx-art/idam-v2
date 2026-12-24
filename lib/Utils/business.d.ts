@@ -17,3 +17,15 @@ export declare const uploadingNecessaryImages: (images: WAMediaUpload[], waUploa
     url: string;
 }[]>;
 
+export type GraphQLCatalogProduct = any;
+export type GraphQLCatalogResponse = any;
+export type GraphQLCollectionsResponse = any;
+export type GraphQLProductInfo = any;
+export type GraphQLProductMutationResponse = any;
+export type GraphQLProductDeleteResponse = any;
+export type GraphQLOrderDetailsResponse = any;
+export declare const parseProductGraphQL: (product: any) => any;
+export declare const toProductGraphQLInput: (product: any) => any;
+export declare const parseCatalogGraphQL: (response: any) => any;
+export declare const parseCollectionsGraphQL: (response: any) => any;
+export declare const parseOrderDetailsGraphQL: (response: any) => any;
