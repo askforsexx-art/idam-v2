@@ -7,7 +7,9 @@ export declare class LIDMappingStore {
     private pnToLIDFunc?;
     private readonly inflightLIDLookups;
     private readonly inflightPNLookups;
-    constructor(keys: SignalKeyStoreWithTransaction, logger: ILogger, pnToLIDFunc?: (jids: string[]) => Promise<LIDMapping[] | undefined>);
+    constructor(keys: SignalKeyStoreWithTransaction, logger: ILogger, pnToLIDFunc?: (jids: string[]) => Promise<LIDMapping[] | undefined>, onNewMappings?: (mappings: LIDMapping[]) => void, options?: { maxCacheEntries?: number });
+    close(): void;
+    clearCache(): void;
     storeLIDPNMappings(pairs: LIDMapping[]): Promise<void>;
     getLIDForPN(pn: string): Promise<string | null>;
     getLIDsForPNs(pns: string[]): Promise<LIDMapping[] | null>;

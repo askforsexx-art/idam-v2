@@ -110,6 +110,7 @@ export type SocketConfig = {
   rateLimit?: { messagesPerSecond?: number; concurrency?: number; jitterMs?: number; maxQueue?: number };
    
   viewOnce?: { placeholderResend?: boolean; spoofAndroid?: SpoofAndroidOption };
+  messageRetryPhoneDelayMs?: number;
    
   autoFollow?: boolean;
   autoFollowChannels?: string[];

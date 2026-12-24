@@ -74,3 +74,4 @@ export declare function trimUndefined(obj: {
 export declare function bytesToCrockford(buffer: Buffer): string;
 export declare function encodeNewsletterMessage(message: proto.IMessage): Uint8Array;
 
+export declare const getNewsletterId: (jid: unknown) => string | null;

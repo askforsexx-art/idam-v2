@@ -91,6 +91,8 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   const wrappedVo = await baileys.generateWAMessageContent({ text: 'hi', viewOnce: true }, {});
   const linkMsg = await baileys.generateWAMessageContent({ text: 'see here', links: ['https://example.com'] }, {});
   assert.ok(linkMsg.botForwardedMessage?.message?.richResponseMessage, 'links shorthand missing');
+  const splitMsg = await baileys.generateWAMessageContent({ splitPayment: { splitId: 's1', total: 1000, currency: 'INR', participants: [{ jid: '2@s.whatsapp.net', amount: 500 }] } }, {});
+  assert.strictEqual(splitMsg.splitPaymentMessage.splitId, 's1');
   assert.ok(wrappedVo.viewOnceMessage, 'default viewOnce send stays v1 wrapper');
   assert.strictEqual(typeof baileys.getButtonType, 'function', 'getButtonType missing');
   assert.strictEqual(baileys.getButtonType({ interactiveMessage: { nativeFlowMessage: { buttons: [{ name: 'quick_reply', buttonParamsJson: '{}' }] } } }), 'interactive');
@@ -103,5 +105,7 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(typeof baileys.IDAMRich, 'function', 'IDAMRich missing');
   assert.strictEqual(typeof baileys.normalizeAlbumItem, 'function', 'normalizeAlbumItem missing');
   assert.deepStrictEqual(baileys.normalizeAlbumItem({ type: 'video', data: { url: 'https://x/v' } }), { video: { url: 'https://x/v' } });
+  assert.strictEqual(baileys.getNewsletterId('12345@newsletter'), '12345');
+  assert.strictEqual(baileys.getNewsletterId('12345@s.whatsapp.net'), null);
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -126,6 +126,9 @@ type ViewOnce = {
   viewOnceVersion?: 'auto' | 'inline' | 'v1' | 'v2' | 'v2Extension';
   viewOnceV2?: boolean;
   viewOnceV2Extension?: boolean;
+  requestPayment?: { amount?: number | string; currency?: string; expiry?: number; from?: string; background?: any; note?: string; media?: any; contextInfo?: any };
+  splitPayment?: { splitId: string; total?: number | string; currency?: string; description?: string; requesterJid?: string; participants: Array<{ jid: string; amount?: number | string; currency?: string; status?: number }>; createdAt?: number };
+  paymentReminder?: { reminderId: string; instanceId?: string; description?: string; frequency?: number; status?: number; amount?: number | string; currency?: string; payeeVpa?: string; payeeJid?: string; payerJid?: string };
 };
 type Editable = {
   edit?: WAMessageKey;
