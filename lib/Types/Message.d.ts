@@ -7,6 +7,7 @@ import type { GroupMetadata } from "./GroupMetadata.js";
 import type { CacheStore } from "./Socket.js";
 export { proto as WAProto };
 export type WAMessage = proto.IWebMessageInfo & {
+  isGroupStatus?: boolean;
   key: WAMessageKey;
   messageStubParameters?: any;
   category?: string;

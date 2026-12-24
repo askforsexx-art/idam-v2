@@ -162,6 +162,7 @@ export type SocketConfig = {
   getMessage: (key: WAMessageKey) => Promise<proto.IMessage | undefined>;
    
   cachedGroupMetadata: (jid: string) => Promise<GroupMetadata | undefined>;
+  dropNonAdminMessages?: boolean;
   makeSignalRepository: (
     auth: SignalAuthState,
     logger: ILogger,

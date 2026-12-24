@@ -1,0 +1,1 @@
+export declare const makeNonAdminMessageCheck: (config: { dropNonAdminMessages?: boolean; cachedGroupMetadata: (jid: string) => Promise<any> }, lidMapping: { getLIDForPN: (pn: string, opts?: any) => Promise<string | null>; getPNForLID: (lid: string) => Promise<string | null> }, logger: any) => (message: any) => Promise<boolean>;
