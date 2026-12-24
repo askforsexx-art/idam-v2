@@ -1,6 +1,7 @@
 
 
 import type { EventEmitter } from "events";
+import type { ResolvedUsername, UsernameAvailability, UsernameInfo, UsernameUpdate } from "./Types/Username.js";
 import { proto } from "../WAProto";
 
 export { proto };
@@ -172,6 +173,17 @@ export interface WASocket {
     getNewsletterStatuses(jid: string, options?: { count?: number; before?: number | string; after?: number | string; viewRole?: string }): Promise<NewsletterStatusList>;
     getNewsletterStatusUpdates(jid: string, options?: { count?: number; since?: number | string; before?: number | string; after?: number | string }): Promise<NewsletterStatusList>;
     readMessages(keys: proto.IMessageKey[]): Promise<void>;
+    getUsername(): Promise<UsernameInfo>;
+    setUsername(username: string): Promise<void>;
+    removeUsername(): Promise<void>;
+    checkUsernameAvailability(username: string): Promise<UsernameAvailability>;
+    setUsernameKey(key: string): Promise<void>;
+    removeUsernameKey(): Promise<void>;
+    resolveUsername(username: string, options?: { key?: string }): Promise<ResolvedUsername>;
+    fetchUsernames(...jids: string[]): Promise<{ id: string; username: string | null }[]>;
+    learnUsernames(updates: UsernameUpdate[]): void;
+    getKnownUsername(jid: string): string | undefined;
+    applySyncedOwnUsername(username: string | null): Promise<void>;
      
     readViewOnce(quoted: proto.IWebMessageInfo, options?: import('./Utils/view-once.js').ReadViewOnceOptions): Promise<import('./Utils/view-once.js').ReadViewOnceResult | null>;
      

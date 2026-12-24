@@ -15,17 +15,20 @@ export interface GroupMetadata {
      
     addressingMode?: WAMessageAddressingMode;
     owner: string | undefined;
+    ownerUsername?: string;
     ownerPn?: string | undefined;
     owner_country_code?: string | undefined;
     subject: string;
      
     subjectOwner?: string;
+    subjectOwnerUsername?: string;
     subjectOwnerPn?: string;
      
     subjectTime?: number;
     creation?: number;
     desc?: string;
     descOwner?: string;
+    descOwnerUsername?: string;
     descOwnerPn?: string;
     descId?: string;
     descTime?: number;

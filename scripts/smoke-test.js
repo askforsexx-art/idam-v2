@@ -110,5 +110,11 @@ assert.strictEqual(baileys.NEWSLETTER_MEDIA_PATH_MAP.sticker, '/newsletter/newsl
   assert.strictEqual(typeof baileys.useInMemoryAuthState, 'function', 'useInMemoryAuthState missing');
   assert.strictEqual(typeof baileys.createSecurityGuards, 'function', 'createSecurityGuards missing');
   assert.strictEqual(typeof baileys.makeMcpServer, 'function', 'makeMcpServer missing');
+  assert.strictEqual(typeof baileys.isUsernameKey, 'function', 'isUsernameKey missing');
+  assert.strictEqual(baileys.isUsernameKey('1234'), true, 'isUsernameKey 4-digit failed');
+  assert.strictEqual(baileys.isUsernameKey('ABC123'), true, 'isUsernameKey 6-char failed');
+  assert.strictEqual(baileys.UsernameErrorCode.NOT_AVAILABLE, 40601, 'UsernameErrorCode missing');
+  assert.strictEqual(typeof baileys.getGroupMetadataUsernames, 'function', 'getGroupMetadataUsernames missing');
+  assert.strictEqual(typeof baileys.getMessageKeyUsernames, 'function', 'getMessageKeyUsernames missing');
   console.log('smoke-test: IDAM 2.0 checks OK');
 })().catch(e => { console.error(e); process.exit(1); });

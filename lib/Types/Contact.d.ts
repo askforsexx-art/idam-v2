@@ -14,5 +14,6 @@ export interface Contact {
      
     imgUrl?: string | null;
     status?: string;
+    username?: string;
 }
 

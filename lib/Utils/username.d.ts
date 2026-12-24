@@ -15,3 +15,6 @@ export declare const displayUsername: (username: string) => string;
 export declare const validateUsername: (username: string) => { isValid: boolean; errorType?: string };
 export declare const isUsernamePin: (pin: string) => boolean;
 export declare const normalizeUsername: (username: string) => string;
+export declare const isUsernameKey: (key: string) => boolean;
+export declare const getMessageKeyUsernames: (key: any) => { id: any; username: any }[];
+export declare const getGroupMetadataUsernames: (metadata: any) => { id: any; username: any }[];
