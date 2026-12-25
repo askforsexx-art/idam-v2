@@ -75,3 +75,7 @@ export declare const TimeMs: {
 
 
 export declare const DEFAULT_CACHE_MAX_KEYS = 20000;
+export declare const DONATE_URL: string;
+export declare const TEXT_ENCODER: TextEncoder;
+export declare const LEXER_REGEX: RegExp;
+export declare const BOT_RENDERING_CONFIG_METADATA: { bloksVersioningId: string; pixelDensity: number };
