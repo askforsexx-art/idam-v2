@@ -167,6 +167,21 @@ export type BaileysEventMap = {
     'history-sync.completion': {
         key: any;
     };
+    'account.health': {
+        risk: 'low' | 'medium' | 'high' | 'critical';
+        score: number;
+        reasons: string[];
+        recommendation: string;
+        stats: any;
+        from?: string;
+    };
+    'guardian.paused': {
+        reason: string;
+        health?: any;
+    };
+    'guardian.resumed': {
+        health?: any;
+    };
     'newsletter-participants.update': {
         id: string;
         author: string;

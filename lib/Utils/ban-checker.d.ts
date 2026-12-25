@@ -17,3 +17,5 @@ export declare const probeIdentityDevices: (sock: any, target: string, deps?: an
 export declare const buildVerdict: (target: string, factors: { devices?: number | null; registry?: boolean | null; page?: SendPageProbe }) => BanVerdict;
 export declare const checkBanStatus: (sock: any, input: string, opts?: { fetchImpl?: typeof fetch; delayMs?: number; timeoutMs?: number; usyncDeps?: any }) => Promise<BanVerdict>;
 export declare const makeBanCheckerSocket: (sock: any) => any;
+export declare const buildReasons: (factors: { devices?: number | null; registry?: boolean | null; page?: SendPageProbe }) => string[];
+export declare const checkBanStatusBatch: (sock: any, inputs: string[], opts?: { concurrency?: number; minDelayMs?: number; jitterMs?: number; fetchImpl?: typeof fetch; delayMs?: number; timeoutMs?: number; usyncDeps?: any }) => Promise<{ results: any[]; summary: { total: number; byStatus: Record<string, number>; maxInFlight: number } }>;

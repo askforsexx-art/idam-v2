@@ -121,3 +121,4 @@ export * from './safe-json';
 export * from './view-once-cache';
 export * from './interactive-message';
 export * from './jid-display-normalization';
+export * from './account-guardian';

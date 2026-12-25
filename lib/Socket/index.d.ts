@@ -729,6 +729,8 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   migrateBlocklistLid: (jids: string[], dhash?: string, dirtyAck?: boolean) => Promise<any>;
   sendChannelStatus: (jid: string, content: any, options?: any) => Promise<any>;
   decodeChannelStatus: (node: any) => any;
+  guardian: any;
+  antiban: any;
   messageScheduler: any;
   broadcast: (jids: string[], content: any, opts?: any) => Promise<any[]>;
   presencePulse: (jid: string, opts?: any) => Promise<void>;
@@ -763,3 +765,4 @@ export declare const makeGroupHistorySocket: (config: import("../Types/index.js"
 export declare const makeVoipSocket: (sock: any, voipConfig?: any) => any;
 export declare const makePrivacySocket: (sock: any, deps?: any) => any;
 export declare const makeChannelStatusSocket: (config: import("../Types/index.js").SocketConfig, deps?: any) => any;
+export declare const attachGuardian: (sock: any, config?: any) => any;
