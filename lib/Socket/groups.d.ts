@@ -3,7 +3,7 @@ import type { GroupMetadata, ParticipantAction, SocketConfig, WAMessageKey } fro
 import { type BinaryNode } from '../WABinary/index.js';
 export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupMetadata: (jid: string) => Promise<GroupMetadata>;
-    groupCreate: (subject: string, participants: string[]) => Promise<GroupMetadata>;
+    groupCreate: (subject: string, participants: string[], options?: { memberShareGroupHistoryMode?: string }) => Promise<GroupMetadata>;
     groupLeave: (id: string) => Promise<void>;
     groupUpdateSubject: (jid: string, subject: string) => Promise<void>;
     groupRequestParticipantsList: (jid: string) => Promise<{
@@ -29,6 +29,7 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupGetInviteInfo: (code: string) => Promise<GroupMetadata>;
     groupToggleEphemeral: (jid: string, ephemeralExpiration: number) => Promise<void>;
     groupSettingUpdate: (jid: string, setting: "announcement" | "not_announcement" | "locked" | "unlocked") => Promise<void>;
+    groupMemberShareHistoryMode: (jid: string, mode: 'admin_share' | 'all_member_share') => Promise<void>;
     groupMemberAddMode: (jid: string, mode: "admin_add" | "all_member_add") => Promise<void>;
     groupJoinApprovalMode: (jid: string, mode: "on" | "off") => Promise<void>;
     groupFetchAllParticipating: () => Promise<{

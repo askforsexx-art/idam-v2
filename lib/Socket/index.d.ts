@@ -710,6 +710,9 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   setChatWallpaper: (jid: string, image: any, options?: any) => Promise<any>;
   updateMemberLabel: (jid: string, memberLabel: string, options?: any) => Promise<any>;
   spamShield?: import("../Utils/spam-shield.js").SpamShield;
+  sendGroupHistory: (groupJid: string, receivers: string[], messages: any[], options?: any) => Promise<{ bundle: any; sharedMessageKeys: any[]; notice?: any; noticeError?: Error }>;
+  importGroupHistoryBundle: (message: any) => Promise<any[]>;
+  groupMemberShareHistoryMode: (jid: string, mode: 'admin_share' | 'all_member_share') => Promise<void>;
   messageScheduler: any;
   broadcast: (jids: string[], content: any, opts?: any) => Promise<any[]>;
   presencePulse: (jid: string, opts?: any) => Promise<void>;
@@ -740,3 +743,4 @@ export declare const bindPaymentSuite: (sock: any, options?: any) => any;
 export declare const makeAccountRegistrationSocket: (sock: any) => any;
 export declare const makeManagedAccountSocket: (sock: any) => any;
 export declare const makeChatThemeSocket: (config: import("../Types/index.js").SocketConfig) => any;
+export declare const makeGroupHistorySocket: (config: import("../Types/index.js").SocketConfig, deps?: any) => any;

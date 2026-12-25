@@ -39,6 +39,7 @@ export interface GroupMetadata {
      
     announce?: boolean;
      
+    memberShareGroupHistoryMode?: 'admin_share' | 'all_member_share';
     memberAddMode?: boolean;
      
     joinApprovalMode?: boolean;
