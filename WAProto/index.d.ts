@@ -22899,4 +22899,60 @@ export namespace proto {
         public toJSON(): { [k: string]: any };
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
+
+    /** ConsumerApplication payload types (batch J-11, Pasqua harvest). */
+    class ConsumerApplication {
+        constructor(properties?: proto.IConsumerApplication);
+        public payload?: proto.ConsumerApplication.IPayload | null;
+        public metadata?: proto.ConsumerApplication.IMetadata | null;
+        public static create(properties?: proto.IConsumerApplication): proto.ConsumerApplication;
+        public static encode(message: proto.IConsumerApplication | { [k: string]: any }, writer?: $protobuf.Writer): $protobuf.Writer;
+        public static encodeDelimited(message: proto.IConsumerApplication | { [k: string]: any }, writer?: $protobuf.Writer): $protobuf.Writer;
+        public static decode(reader: $protobuf.Reader | Uint8Array, length?: number): proto.ConsumerApplication;
+        public static decodeDelimited(reader: $protobuf.Reader | Uint8Array): proto.ConsumerApplication;
+        public static verify(message: { [k: string]: any }): string | null;
+        public static fromObject(object: { [k: string]: any }): proto.ConsumerApplication;
+        public static toObject(message: proto.ConsumerApplication, options?: $protobuf.IConversionOptions): { [k: string]: any };
+        public toJSON(): { [k: string]: any };
+    }
+    namespace ConsumerApplication {
+        interface IPayload { [k: string]: any; }
+        interface IMetadata { [k: string]: any; }
+    }
+    interface IConsumerApplication {
+        payload?: proto.ConsumerApplication.IPayload | null;
+        metadata?: proto.ConsumerApplication.IMetadata | null;
+    }
+    class SubProtocol {
+        constructor(properties?: proto.ISubProtocol);
+        public payload?: Uint8Array | null;
+        public version?: number | null;
+        public static create(properties?: proto.ISubProtocol): proto.SubProtocol;
+        public static encode(message: proto.ISubProtocol | { [k: string]: any }, writer?: $protobuf.Writer): $protobuf.Writer;
+        public static decode(reader: $protobuf.Reader | Uint8Array, length?: number): proto.SubProtocol;
+        public static fromObject(object: { [k: string]: any }): proto.SubProtocol;
+        public static toObject(message: proto.SubProtocol, options?: $protobuf.IConversionOptions): { [k: string]: any };
+        public toJSON(): { [k: string]: any };
+    }
+    interface ISubProtocol {
+        payload?: Uint8Array | null;
+        version?: number | null;
+    }
+    class MessageText {
+        constructor(properties?: proto.IMessageText);
+        public text?: string | null;
+        public mentionedJid?: string[] | null;
+        public static create(properties?: proto.IMessageText): proto.MessageText;
+        public static encode(message: proto.IMessageText | { [k: string]: any }, writer?: $protobuf.Writer): $protobuf.Writer;
+        public static decode(reader: $protobuf.Reader | Uint8Array, length?: number): proto.MessageText;
+        public static fromObject(object: { [k: string]: any }): proto.MessageText;
+        public static toObject(message: proto.MessageText, options?: $protobuf.IConversionOptions): { [k: string]: any };
+        public toJSON(): { [k: string]: any };
+    }
+    interface IMessageText {
+        text?: string | null;
+        mentionedJid?: string[] | null;
+        commands?: any[] | null;
+        mentions?: any[] | null;
+    }
 }

@@ -193065,3 +193065,7 @@ module.exports = $root;
 
 module.exports.default = $root;
 module.exports.proto = $root.proto;
+
+// ConsumerApplication + SubProtocol + MessageText types (batch J-11,
+// harvested from Pasqua fork, MIT; registered into the shared root).
+require('./consumer-proto.js');

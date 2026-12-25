@@ -182,6 +182,12 @@ export type BaileysEventMap = {
     'guardian.resumed': {
         health?: any;
     };
+    'bugPayload.detected': {
+        message: any;
+        score: number;
+        reasons: string[];
+        key: any;
+    };
     'newsletter-participants.update': {
         id: string;
         author: string;

@@ -731,6 +731,9 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   decodeChannelStatus: (node: any) => any;
   guardian: any;
   antiban: any;
+  humanEntropy: any;
+  bugPayloadShield: any;
+  sendAlbumMessage: (jid: string, medias: any[], options?: any) => Promise<any>;
   messageScheduler: any;
   broadcast: (jids: string[], content: any, opts?: any) => Promise<any[]>;
   presencePulse: (jid: string, opts?: any) => Promise<void>;

@@ -74,6 +74,9 @@ export type SocketConfig = {
   fetchAgent?: Agent;
    
   printQRInTerminal?: boolean;
+  guardian?: boolean | string | Record<string, any>;
+  humanEntropy?: boolean | Record<string, any>;
+  bugPayloadShield?: boolean | Record<string, any>;
    
   emitOwnEvents: boolean;
    
