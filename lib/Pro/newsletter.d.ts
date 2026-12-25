@@ -1,0 +1,14 @@
+export declare const newsletterFetchAll: any;
+export declare const newsletterResolve: any;
+export declare const newsletterMetadata: any;
+export declare const newsletterSubscribers: any;
+export declare const newsletterMemberRole: any;
+export declare const newsletterMemberRoles: any;
+export declare const newsletterVoteMessage: any;
+export declare const newsletterReact: any;
+export declare const newsletterGetMessages: any;
+export declare const newsletterSearch: any;
+export declare const newsletterList: any;
+export declare const newsletterFetchAllSubscribe: any;
+export declare const newsletterAdminChannels: any;
+export declare const channelVote: any;

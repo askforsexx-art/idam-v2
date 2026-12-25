@@ -978,3 +978,6 @@ export const prepareChatThemeMessages: any;
 export const getChatThemeExamples: any;
 export const isChatThemeExample: any;
 export const NEWSLETTER_MEDIA_PATH_MAP: any;
+export declare const Builders: any;
+export declare const Games: any;
+export declare const Pro: any;

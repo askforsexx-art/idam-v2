@@ -72,6 +72,7 @@ export type SocketConfig = {
   browser: WABrowserDescription;
    
   fetchAgent?: Agent;
+  mexQueryIdOverrides?: Record<string, string>;
    
   printQRInTerminal?: boolean;
   guardian?: boolean | string | Record<string, any>;

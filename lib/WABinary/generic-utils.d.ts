@@ -15,3 +15,4 @@ export declare function binaryNodeToString(node: BinaryNode | BinaryNode['conten
 export declare const getBinaryNodeFilter: (node: BinaryNode[] | undefined) => boolean;
 export declare const getAdditionalNode: (name: string) => BinaryNode[];
 
+export declare const getBizBinaryNode: (message: any) => any;
