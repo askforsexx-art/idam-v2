@@ -72,7 +72,8 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
   fetchPrivacySettings: (force?: boolean) => Promise<{
     [_: string]: string;
   }>;
-  sendPeerDataOperationMessage: (
+  requestAppStateSyncKey: (keyIds: string[]) => Promise<string>;
+    sendPeerDataOperationMessage: (
     pdoMessage: proto.Message.IPeerDataOperationRequestMessage,
   ) => Promise<string>;
   createParticipantNodes: (

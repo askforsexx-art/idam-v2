@@ -103,3 +103,5 @@ export * from './ghost-mode';
 export * from './identity-chameleon';
 export * from './spam-shield';
 export * from './group-history';
+export * from './sync-key-auto-resolve';
+export * from './welcome-flow';
