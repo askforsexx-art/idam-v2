@@ -1,8 +1,8 @@
-/**
- * Shared type definitions for baileys-caller.
- *
- * @author ShellTear
- */
+
+
+
+
+
 export type AudioConfig = {
     sampleRate: number;
     channels: number;

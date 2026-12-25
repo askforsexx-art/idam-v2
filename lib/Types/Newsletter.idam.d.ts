@@ -1,4 +1,4 @@
-// IDAM additions to Types/Newsletter (MEX query ids + xwa2 paths). Declarations generated to match Newsletter.idam.js.
+
 export declare enum QueryIds {
     MESSAGE_CAPPING_INFO = "27910975521856601",
     REACHOUT_TIMELOCK = "23983697327930364",

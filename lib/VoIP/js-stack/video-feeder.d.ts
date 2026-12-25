@@ -1,6 +1,6 @@
-/**
- * Video feeder declarations.
- */
+
+
+
 export type VideoFeederOptions = {
     width?: number;
     height?: number;

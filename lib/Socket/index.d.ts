@@ -713,7 +713,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   sendGroupHistory: (groupJid: string, receivers: string[], messages: any[], options?: any) => Promise<{ bundle: any; sharedMessageKeys: any[]; notice?: any; noticeError?: Error }>;
   importGroupHistoryBundle: (message: any) => Promise<any[]>;
   groupMemberShareHistoryMode: (jid: string, mode: 'admin_share' | 'all_member_share') => Promise<void>;
-  // J-6: voip / privacy MEX / channel status
+  
   getVoipClient: () => Promise<any>; getActiveCall: () => any; getIncomingGroupCall: (groupJid: string) => any;
   callUser: (jid: string, options?: any) => Promise<any>; callGroup: (groupJid: string, options?: any) => Promise<any>;
   joinGroupCall: (invite: any, options?: any) => Promise<any>; acceptCall: (isMicEnabled?: boolean) => Promise<any>;

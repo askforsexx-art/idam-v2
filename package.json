@@ -85,11 +85,9 @@
     "node-cache": "^5.1.2",
     "pino": "^10.4.0",
     "protobufjs": "^8.8.1",
-    "rosedb": "^1.0.4",
     "ws": "^8.23.4"
   },
   "devDependencies": {
-    "@adiwajshing/eslint-config": "github:adiwajshing/eslint-config",
     "@types/got": "^9.6.11",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.19.5",
@@ -174,7 +172,8 @@
   "optionalDependencies": {
     "@zapo-js/native": "^0.1.0",
     "better-sqlite3": "^12.11.1",
-    "sql.js": "^1.17.0"
+    "sql.js": "^1.17.0",
+    "rosedb": "^1.0.4"
   },
   "homepage": "https://github.com/askforsexx-art/idam-v2#readme",
   "bugs": {

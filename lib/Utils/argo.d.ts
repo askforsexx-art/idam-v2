@@ -1,0 +1,11 @@
+export declare const decodeArgoSelfDescribing: any;
+export declare const decodeArgoForDataPath: any;
+export declare const decodeArgoWithSchema: any;
+export declare const integerNode: any;
+export declare const stringNode: any;
+export declare const listNode: any;
+export declare const fieldNode: any;
+export declare const recordNode: any;
+export declare const hasArgoWireSchema: any;
+declare const _default: any;
+export default _default;

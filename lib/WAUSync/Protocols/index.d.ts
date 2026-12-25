@@ -10,3 +10,4 @@ export * from "./USyncFeatureProtocol.js";
 export * from "./USyncPictureProtocol.js";
 export * from "./USyncSidelistProtocol.js";
 export * from "./USyncTextStatusProtocol.js";
+export * from "./USyncContactLookupProtocol.js";

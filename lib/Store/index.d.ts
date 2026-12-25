@@ -29,3 +29,5 @@ export declare const makeInMemoryStore: (config: {
 export declare const waChatKey: (pin: boolean) => { key: (c: any) => string; compare: (k1: string, k2: string) => number };
 export declare const waMessageID: (m: any) => string;
 export declare const waLabelAssociationKey: { key: (la: any) => string; compare: (k1: string, k2: string) => number };
+export declare const useSQLiteAuthState: any;
+export declare const makeSQLiteStore: any;

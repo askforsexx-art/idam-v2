@@ -27,9 +27,21 @@ It is designed to be lightweight, fast, and easy to use, with support for the ne
 
 ## Install
 
+From GitHub (works today, all platforms including Termux):
+
 ```bash
-npm install @askforsexx-art/idam-baileys
+npm install github:askforsexx-art/idam-v2
 ```
+
+Fast install without the optional native addons (better-sqlite3, rosedb, zapo):
+
+```bash
+npm install github:askforsexx-art/idam-v2 --omit=optional
+```
+
+The package installs under its npm name `@askforsexx-art/idam-baileys`, so all
+imports below stay the same. (The npm registry release under that name is
+pending a publish token; until then use the GitHub install above.)
 
 ## Quick start
 
