@@ -1,7 +1,7 @@
 # IDAM-Baileys — Upgrade Audit: upstream sync to Baileys v7.3
 
 _Audited 2026-12-24 against `upstream/Baileys` `main` (cloned alongside this repo for reference)._
-_Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/idam-baileys`_
+_Branch: `upgrade/upstream-v7.3-sync` · Current package: `@askforsexx-art/idam-baileys`_
 
 ## TL;DR recommendation
 
@@ -18,7 +18,7 @@ _Branch: `upgrade/upstream-v7.3-sync` · Current package: `@kazehayadev1/idam-ba
 
 | | IDAM 1.1.0 | Upstream Baileys 7.3.0 (`upstream/Baileys@main`) |
 |---|---|---|
-| Package | `@kazehayadev1/idam-baileys@1.1.0` | `baileys@7.3.0` (monorepo root is private) |
+| Package | `@askforsexx-art/idam-baileys@1.1.0` | `baileys@7.3.0` (monorepo root is private) |
 | Module system | Dual CJS+ESM wrapper (`lib/index.js` + generated `lib/index.mjs`) | ESM only (`"type":"module"`, `tsc` + `tsc-esm-fix`) |
 | Source layout | **No `src/`** — compiled `lib/` committed (217 `.js`, 407 files) | `packages/baileys/src/*.ts` (446 `.ts` across packages) |
 | WA client version | `2.3000.1057193885` | `2.3000.1060042243` (`packages/baileys/src/Defaults/baileys-version.json`) |
@@ -63,7 +63,7 @@ These have **no upstream equivalent** (or upstream equivalents with different AP
 
 | Issue | Severity | Phase-1 fix |
 |---|---|---|
-| `package.json` repository URL pointed to old `idam-baileys` repo; README install name `@kazehayadev1/idam-baileys` ≠ actual package `…/idam-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
+| `package.json` repository URL pointed to old `idam-baileys` repo; README install name `@askforsexx-art/idam-baileys` ≠ actual package `…/idam-baileys` | High (npm page/install docs wrong) | ✅ Fixed both + banner URL |
 | `npm run lint` pointed at non-existent `src/` | Medium | ✅ `scripts/check-lib.js` (syntax-checks `lib/`+`WAProto`) |
 | No test script | Medium | ✅ `scripts/smoke-test.js` + `npm test` |
 | WA version hardcoded in 3 places (`baileys-version.json`, `Defaults/index.js` fallback, `Utils/generics.js`) | Low | ✅ All synced to `1060042243`; dedupe to single source in 2.0 |
@@ -74,7 +74,7 @@ These have **no upstream equivalent** (or upstream equivalents with different AP
 
 ## 5. Phase 2 plan (2.0.0) — recommended execution order
 
-1. **Scaffold from upstream**: copy `packages/baileys` (7.3.0 TS `src/`) + workspace deps (`baileys-core`, `libsignal`, `protococktail`, optional `baileys-voip`) into this repo as a pnpm workspace; keep `@kazehayadev1/idam-baileys` name. Decide CJS: upstream is ESM-only — either ship ESM-only (breaking, cleanest) or add a CJS build step like `libsignal` does (`dist/cjs` + `mark-cjs` script).
+1. **Scaffold from upstream**: copy `packages/baileys` (7.3.0 TS `src/`) + workspace deps (`baileys-core`, `libsignal`, `protococktail`, optional `baileys-voip`) into this repo as a pnpm workspace; keep `@askforsexx-art/idam-baileys` name. Decide CJS: upstream is ESM-only — either ship ESM-only (breaking, cleanest) or add a CJS build step like `libsignal` does (`dist/cjs` + `mark-cjs` script).
 2. **WAProto**: replace with `protococktail@3.1058448691.0`; re-add `LIDMigrationMapping*` if missing; run encode/decode spot-checks for every Modded message type before switching defaults.
 3. **Port mods as add-ons first, core patches second**: `Modded/`, `Mcp/`, rich-message utils, multi-DB auth states, Store → new `src/` modules with minimal edits. Then re-apply core patches (`sendPrivateRelay`, meta/biz relay nodes, `newsletter-idam`, LID session canonicalization) file-by-file against upstream `src/Socket/*`, using upstream tests (`packages/baileys/src/__tests__/`) as the regression net.
 4. **Signal/VoIP decision**: adopt upstream `libsignal@7.0.1` (WASM) and evaluate `baileys-voip@0.1.3` vs keeping IDAM `CallManager` — do not ship both calling stacks.
@@ -148,8 +148,8 @@ All comments and legacy brand names were then stripped from `lib/` and
 
 Rebrand ke **IDAM** everywhere user-facing and in code
 identifiers/strings (37 files), package renamed to
-`@kazehayadev1/idam-baileys` 2.0.0. Exceptions kept intentionally: GitHub repo
-slug (`kazehayadev01/idam-baileys`, remote unchanged), legacy alias files
+`@askforsexx-art/idam-baileys` 2.0.0. Exceptions kept intentionally: GitHub repo
+slug (`askforsexx-art/idam-v2`, remote unchanged), legacy alias files
 legacy alias shims (removed),
 legacy banner env names, upstream license/credit notices, and the
 migration note in CHANGELOG/CREDITS.

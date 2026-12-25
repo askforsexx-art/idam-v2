@@ -1,12 +1,12 @@
 # IDAM-Baileys
 
 <p align="center">
-  <img src="assets/banner.png" width="500" alt="IDAM-Baileys banner"/>
+  <img src="assets/banner.png" width="640" alt="IDAM-Baileys banner"/>
 </p>
 
 <p align="center">
-  <b>Pustaka Bot WhatsApp</b><br>
-  Wrapper Baileys berkinerja tinggi untuk otomatisasi bot WhatsApp kalian
+  <b>WhatsApp Bot Library</b><br>
+  High-performance Baileys wrapper for WhatsApp bot automation
 </p>
 
 <p align="center">
@@ -19,297 +19,106 @@
 
 ## Overview
 
-IDAM-Baileys adalah library open source berbasis Baileys yang telah dimodifikasi untuk kebutuhan automation dan integrasi WhatsApp skala besar.
+IDAM-Baileys is an open-source library based on Baileys, heavily extended for WhatsApp automation and large-scale integrations.
 
-Dirancang agar ringan, cepat, dan mudah digunakan, serta mendukung fitur-fitur terbaru WhatsApp bot, termasuk dukungan **LID** (PN ↔ LID), username mapping, chat themes, dan versi WhatsApp Web `2.3000.1060042243`.
+It is designed to be lightweight, fast, and easy to use, with support for the newest WhatsApp bot features — including **LID** (PN ↔ LID) resolution, username mapping, chat themes, voice/video calls, payments, communities, channels, and the full anti-ban / anti-spam suite described below. Ships against WhatsApp Web `2.3000.1060042243`.
 
 ---
 
-## IDAM 2.0 — massive upgrade
+## Install
 
-Brand tunggal: **IDAM**. Paket npm: `@kazehayadev1/idam-baileys`.
+```bash
+npm install @askforsexx-art/idam-baileys
+```
 
-- **Anti rate-limit send queue** (port community fork): `makeWASocket({ rateLimit: { messagesPerSecond, concurrency, jitterMs, maxQueue } })` — opt-in, tanpa opsi ini perilaku tetap seperti sebelumnya. Queue juga terekspos sebagai `sock.rateLimitQueue` dan util `RateLimitQueue`.
-- **`onTarget` pada relayMessage** (port community fork): chat pribadi saja, pesan hanya ke perangkat penerima, tidak di-mirror ke perangkat sendiri yang lain.
-- **Carousel shorthand** (port community fork): `sendMessage(jid, { carousel: [{ title, body, footer, image, buttons }] })`.
-- **SQLite auth hardened** (port community fork): `useSqliteAuthState(path, { encryptionKey, maxPreKeys, compactThresholdBytes })` — AES-256-GCM at rest, pruning pre-key otomatis, VACUUM compaction, helper `compact()`/`prunePreKeys()`. `useMultiFileAuthState(folder, { maxPreKeys })` untuk pruning file pre-key lama.
-- **Newsletter media fix** (port community fork): `NEWSLETTER_MEDIA_PATH_MAP` eksplisit per tipe media + `server_thumb_gen`/`server_transcode` pada upload newsletter.
-- **Chat themes** (port community forks): `sock.sendChatTheme(jid, content)` / alias `setThemeGroup` / `setChatThemeGroup` — preset warna, bubble scheme, stock wallpaper, animated wallpaper, custom wallpaper, atau `{ reset: true }`. Lihat `getChatThemeExamples()`.
-- **Username tools** (port community fork): `validateUsername()`, `normalizeUsername()`, `UsernameMappingStore` (persist username ↔ LID di signal key store, LRU cache).
-- **Multi-session send queue** (pola multi-session pattern): `manager.sendMessage(sessionId, jid, content)` dengan pacing per sesi (`sendIntervalMs`, `sendJitterMs`, `maxQueuedMessagesPerUser`) + `maxConcurrentPairings`.
-- **VoIP playlist controls**: `call.pause()` / `call.resume()` / `call.isPaused()` di samping `play`/`enqueue`/`skip` yang sudah ada, plus group call, video, dan screen share.
-- **View-once recovery** (port community fork/community fork): `sock.readViewOnce(quotedMessage)` / util `readViewOnce(conn, quoted, options?)` — meminta resend lewat PDO placeholder resend lalu menunggu event pesan asli (bukan polling tidur). Handler `handleViewOnce(sock, { onViewOnce })` dengan sender-copy cache. Opsi `makeWASocket({ viewOnce: { placeholderResend: true, spoofAndroid: true } })` (default `false` = stock): `spoofAndroid` membuat sesi terdaftar sebagai Android phone (Pixel 6/Android 13) sehingga media view-once dikirim ke sesi ini — perlu re-pair, uji pada nomor yang siap. `Browsers.android()` untuk pairing sebagai klien Android Chrome. Profil spoof: `spoofAndroid: { profile: 'pixel9' | 'pixel6' | custom, scope: 'login' | 'full' }`; helper `getViewOnceInfo`/`stripQuotedViewOnceMedia`/`PdoAliasMap`, opsi kirim `viewOnceVersion`, dan event stub `VIEW_ONCE_UNAVAILABLE` untuk fanout yang ditahan server.
-- **Newsletter auto-follow** (port community fork-lineage): `makeWASocket({ autoFollowChannels: ['123@newsletter'], autoFollowMute: true })` mengikuti channel yang Anda daftarkan sendiri sekali saat koneksi terbuka; per-call lewat `sock.autoFollowNewsletter(jid)`. Tidak ada channel hardcoded di library.
+## Quick start
+
+CommonJS:
+
+```js
+const { default: makeWASocket, useMultiFileAuthState } = require('@askforsexx-art/idam-baileys')
+
+const { state, saveCreds } = await useMultiFileAuthState('./session')
+const sock = makeWASocket({ auth: state })
+sock.ev.on('creds.update', saveCreds)
+```
+
+ESM:
+
+```js
+import makeWASocket, { useMultiFileAuthState, proto } from '@askforsexx-art/idam-baileys'
+```
+
+Deep imports work through the package `exports` map, e.g. `@askforsexx-art/idam-baileys/lib/Utils/crypto` and `@askforsexx-art/idam-baileys/WAProto`.
+
+---
+
+## Account Guardian (anti-ban)
+
+Opt-in layer that humanizes outbound traffic to protect the number. Zero behavior change when off.
+
+```js
+const sock = makeWASocket({
+  auth: state,
+  guardian: 'conservative', // true | 'moderate' | 'aggressive' | 'high-volume' | { ...options }
+  humanEntropy: true,       // background presence / typing / delayed-read activity
+  bugPayloadShield: true,   // detect hostile crash-payload messages
+})
+```
+
+- Preset rate budgets (per-minute / hour / day, group-weighted) with Gaussian-jitter delays and burst allowance
+- Typing-time simulation (`composing` presence scaled to content length)
+- Multi-day warm-up ramps per account (randomized growth, inactivity re-warm), persisted in the auth store
+- Risk scoring (403/401/463/disconnect/failure signals) with tiered decay and auto-pause; events: `account.health`, `guardian.paused`, `guardian.resumed`
+- Reply-ratio cooldowns lifted on inbound replies, group-operation windows, identical-message suppression
+- Reachout-timelock (463) guard with optional MEX timelock refresh, post-reconnect throttle, deaf-session detector
+- Access via `sock.guardian` / `sock.antiban`: `getStats()`, `getHealth()`, `pause()`, `resume()`, `setPreset()`
+
+Companion utilities: `Utils/proxy-rotator` (SOCKS5/HTTP pool rotation), `Utils/content-variator`, `Utils/device-fingerprint`, `Utils/message-queue` (priority/paced/retry), `Utils/jid-circuit-breaker`, `Utils/legitimacy-injector`, `Utils/contact-graph`, `Utils/ban-recovery`, `Utils/guardian-webhooks`, `Utils/guardian-metrics` (Prometheus), `Utils/delivery-tracker`, `Utils/read-receipt-variance`.
+
+## Spam shield, reporting & ban checker
+
+- `spamShield` config: per-message scoring (URL/money/OTP/keyword signals) with `spam.detected` events, optional auto-report + auto-block, sender **reputation strikes** (persisted), velocity and repeat-content signals, strike-escalation reporting
+- Full report suite: `sock.reportSpam`, `sock.reportSmart` (65-flow spam report matrix)
+- `sock.checkBanStatus(jid)` and paced parallel `sock.checkBanStatusBatch(numbers)` with per-number reasons and summary counts (concurrency capped, jittered pacing)
 
 ## Features
 
-- Custom & automatic pairing
-- Interactive message & action buttons
-- Album message (multiple images)
-- Event message
-- Poll result message
-- Product message
-- Payment request message
-- Group & chat management
-- Privasi pesan/panggilan, call link, daftar bot, member label grup, `newsletterUpdate`
-- Kontak, label, dan quick reply (`addOrEditContact`, `removeContact`, `addLabel`, `addOrEditQuickReply`, `removeQuickReply`)
-- Multi-device support
-- Dukungan LID: pemetaan PN ↔ LID persisten, sesi Signal kanonik LID
-- Retry manager: cache pesan terkirim & auto session recreation
-- Transaksi kunci Signal serial per akun (mutex + antrean per tipe key)
-- Private relay (`sendPrivateRelay`): kirim ke sebagian perangkat saja, include/exclude per nomor, LID, atau device
-- Metadata relay otomatis: node `biz` untuk katalog, order, `payment_key_info`; node `meta` untuk poll dan event
-- `photoPoll`, `buttonLocation`, dan `rawMessage` di `sendMessage`
-- Lightweight & scalable
-
----
-
-## Upgrade status (v7.3 sync)
-
-> **1.2.0 (this branch `upgrade/upstream-v7.3-sync`):** Phase-1 sync — WA client version bumped to `2.3000.1060042243` (matching upstream Baileys 7.3.0), dependencies modernized (`pino@9`, `ws@8.21+`, `protobufjs@7.5+`, `axios@1.7+`, TypeScript 5 / `@types/node@20` dev), banner is now opt-in (`IDAM_SHOW_BANNER=1`), and package metadata/repo URLs fixed. Full upstream monorepo port (ESM + `baileys-core` WASM + new `libsignal` + `protococktail`) is planned as **2.0.0** — see [`UPGRADE_AUDIT.md`](./UPGRADE_AUDIT.md) for the diff, inventory of IDAM/IDAM mods, and migration phases.
-
-## Installation
-
-```bash
-npm install @kazehayadev1/idam-baileys
-```
-
-Atau langsung dari GitHub:
-
-```bash
-npm install github:<username>/<repo>
-```
-
-> Butuh **Node.js 20+**. Fitur audio/video (thumbnail, waveform, konversi) membutuhkan **ffmpeg** terpasang di sistem.
-
----
-
-## CommonJS & ESM
-
-Paket ini mendukung **CJS** dan **ESM** sekaligus (dual package). Keduanya memuat kode yang sama, jadi tidak ada instance ganda.
-
-```js
-// CommonJS
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/idam-baileys')
-```
-
-```js
-// ESM (.mjs, atau "type": "module" di package.json)
-import makeWASocket, { useMultiFileAuthState, proto } from '@kazehayadev1/idam-baileys'
-// atau
-import * as baileys from '@kazehayadev1/idam-baileys'
-```
-
-Catatan:
-- Import deep path memakai `exports`: `@kazehayadev1/idam-baileys/lib/Utils/crypto` (tanpa/dengan `.js`) dan `@kazehayadev1/idam-baileys/WAProto` tetap bisa. Import folder (misalnya `@kazehayadev1/idam-baileys/lib/Utils`) tidak bisa, tulis file-nya (`.../Utils/index`).
-- Tipe TypeScript tersedia untuk keduanya (`lib/index.d.ts` untuk CJS, `lib/index.d.mts` untuk ESM).
-- Setelah menambah export baru di `lib/index.js`, jalankan `npm run build:esm` untuk membuat ulang `lib/index.mjs`.
-
----
-
-## Quick Start
-
-```js
-const { default: makeWASocket, useMultiFileAuthState } = require('@kazehayadev1/idam-baileys')
-
-async function start() {
-  const { state, saveCreds } = await useMultiFileAuthState('session')
-  const sock = makeWASocket({ auth: state, printQRInTerminal: true })
-
-  sock.ev.on('creds.update', saveCreds)
-  sock.ev.on('messages.upsert', ({ messages }) => {
-    console.log(messages[0])
-  })
-}
-
-start()
-```
-
-### Opsi tambahan
-
-| Opsi | Default | Fungsi |
-| --- | --- | --- |
-| `enableRecentMessageCache` | `true` | Cache pesan terkirim untuk retry |
-| `enableAutoSessionRecreation` | `true` | Buat ulang sesi saat retry |
-| `lidSessionMigration` | `true` | Migrasi sesi Signal PN → LID |
-
----
-
-## Fitur Pengiriman Lanjutan
-
-### Private relay
-
-Kirim `proto.IMessage` hanya ke sebagian perangkat. Fungsi mengembalikan message id.
-
-```js
-// semua perangkat kecuali device 2 milik 628xxx
-await sock.sendPrivateRelay('628xxx@s.whatsapp.net', { conversation: 'halo' }, {
-  mode: 'exclude',          // 'exclude' (default) | 'include'
-  target: ['628xxx:2'],     // nomor, JID PN, JID LID, opsional ":device"
-})
-
-// hanya HP utama penerima
-await sock.sendPrivateRelay(jid, message, { mode: 'include', target: ['628xxx'], deviceMode: 'primary' })
-
-// grup: anggota target tidak menerima pesan
-await sock.sendPrivateRelay('1203...@g.us', message, { target: ['628yyy'] })
-```
-
-| Opsi | Default | Fungsi |
-| --- | --- | --- |
-| `mode` | `'exclude'` | `include` = hanya target, `exclude` = semua kecuali target |
-| `target` | `[]` | Daftar nomor / JID. Alias PN ↔ LID ikut dicocokkan |
-| `deviceMode` | `'all'` | `all`, `primary` (device 0), `secondary` (perangkat pendamping) |
-| `targetMe` | - | `true`/`false` memaksa perangkat sendiri ikut/tidak |
-| `hideDecryptFail` | `true` | Atribut `decrypt-fail="hide"` |
-| `ai` | `false` | Tambah node `<bot biz_bot="1"/>` |
-| `statusJidList` | - | Wajib untuk `status@broadcast` |
-
-Catatan grup: private relay membuat sender key baru, lalu mengosongkan `sender-key-memory` grup itu. Pesan grup normal berikutnya mengirim ulang sender key ke semua anggota.
-
-### Metadata relay otomatis
-
-`relayMessage` dan `sendMessage` kini menambah node berikut bila belum ada di `additionalNodes`:
-
-| Isi pesan | Node |
-| --- | --- |
-| `productMessage` | `<biz native_flow_name="catalog_message"/>` |
-| `orderMessage` | `<biz native_flow_name="order_details"/>` |
-| tombol `payment_key_info` | `<biz><interactive type="native_flow"><native_flow name="payment_key_info"/></interactive></biz>` |
-| `pollCreationMessage` (V1/V2/V3/V5) | `<meta polltype="creation"/>` |
-| `eventMessage` | `<meta event_type="creation"/>` |
-
-### photoPoll
-
-Alias `sock.sendImagePoll` lewat `sendMessage`.
-
-```js
-await sock.sendMessage(jid, {
-  photoPoll: {
-    name: 'Pilih menu',
-    selectableCount: 1,
-    values: [
-      { name: 'Nasi goreng', image: { url: './nasgor.jpg' } },
-      { name: 'Mie ayam', image: { url: './mieayam.jpg' } },
-    ],
-  },
-})
-```
-
-### buttonLocation
-
-Tombol dengan header lokasi. `thumbnail` berupa URL, path, atau Buffer (butuh paket opsional `jimp`).
-
-```js
-await sock.sendMessage(jid, {
-  buttonLocation: {
-    text: 'Kantor kami',
-    footer: 'IDAM',
-    title: 'Kantor Pusat',
-    address: 'Jl. Contoh No. 1',
-    thumbnail: 'https://example.com/peta.jpg',
-    buttons: [
-      { id: 'rute', text: 'Rute' },
-      { id: 'menu', text: 'Menu', type: 'single_select', params: { title: 'Menu', sections: [] } },
-    ],
-  },
-})
-```
-
-### rawMessage
-
-Kirim `proto.IMessage` mentah lewat `sendMessage`. Isi pesan tidak diubah oleh builder IDAM.
-
-```js
-await sock.sendMessage(jid, { rawMessage: { conversation: 'pesan mentah' } })
-```
-
-### sendMetaStep
-
-Pesan dengan indikator langkah/progres (`proto.BotProgressIndicatorMetadata`). Setiap langkah punya judul, isi, dan status `PLANNED` / `EXECUTING` / `FINISHED`. Pesan yang sama diedit tiap kali ada langkah baru.
-
-```js
-const meta = await sock.sendMetaStep(jid, { title: 'Memproses', body: 'tunggu', disabled: false })
-await meta.step({ title: 'Langkah 2', body: 'hampir selesai' })
-await meta.done('selesai')
-```
-
-Pesan dikirim dalam format balasan Meta AI: `richResponseMessage` dibungkus `botForwardedMessage`, dengan `botMetadata.progressIndicatorMetadata`, sehingga muncul tombol "Lihat perincian" untuk daftar Steps. Teks pesan adalah judul langkah terakhir. Langkah baru dikirim sebagai edit yang juga dibungkus `botForwardedMessage`.
-
-- `disabled: true` membuat langkah langsung `FINISHED`. Default `false` (`EXECUTING`). Bisa juga pakai `status: 'PLANNED'`.
-- `meta.done(teks)` menandai semua langkah `FINISHED`; `teks` jadi `progressDescription`, teks pesan tetap judul langkah terakhir. Objek `meta.done({ title, body })` menambah langkah penutup. `meta.finish` sama dengan `done`.
-- `meta.step()` menandai langkah lama `FINISHED` lalu menambah langkah baru. Pakai `meta.step(x, { keepPrevious: true })` agar status langkah lama tidak berubah.
-- Opsi langkah lain: `reasoning`, `sections: [{ title, body }]`, `sources: [{ title, url }]`, `description`, `text`.
-- Tampilan di klien penerima ditentukan WhatsApp. Field ini aslinya untuk balasan bot AI, jadi hasil di akun biasa belum dijamin.
-
-### Status Saluran (sendNewsletterStatus)
-
-Posting status di saluran WhatsApp (bukan post biasa). Bot harus admin saluran, dan saluran harus sudah punya fitur status dari WhatsApp. Jika tidak, server menolak dengan error `403` / `not-authorized`.
-
-```js
-const jid = '120363xxxxxxxxxx@newsletter'
-
-// teks
-const st = await sock.sendNewsletterStatus(jid, { text: 'Halo pengikut!' })
-console.log(st.key.id, st.newsletterStatusServerId)
-
-// gambar / video / audio
-await sock.sendNewsletterStatus(jid, { image: { url: './foto.jpg' }, caption: 'Info terbaru' })
-await sock.sendNewsletterStatus(jid, { video: buffer, caption: 'Video' })
-await sock.sendNewsletterStatus(jid, { audio: buffer, mimetype: 'audio/ogg; codecs=opus', ptt: true })
-
-// reaksi ke status (serverId dari hasil kirim atau getNewsletterStatuses); tanpa emoji = hapus reaksi
-await sock.sendNewsletterStatusReaction(jid, st.newsletterStatusServerId, '🔥')
-
-// hapus status
-await sock.revokeNewsletterStatus(jid, st.key.id)
-
-// daftar status dan pembaruan (views, reaksi)
-const { statuses } = await sock.getNewsletterStatuses(jid, { count: 20 })
-const updates = await sock.getNewsletterStatusUpdates(jid, { count: 20 })
-```
-
-- Isi yang didukung: teks, gambar, video, gif, audio. Dokumen dan stiker ditolak.
-- WhatsApp Web sendiri hanya memposting status gambar dan video; audio dan gif bisa ditolak server.
-- Upload media otomatis memakai jalur upload saluran. Hasil kirim berisi `newsletterStatusServerId` dan `newsletterStatusAck`.
-- Opsi: `ackTimeoutMs` (default 20000), `resolveServerId: false`, `statusAttribution: false`, `mediaId` (handle media yang sudah diunggah).
-
----
-
-## Changelog
-
-### [1.1.0]
-
-- Fitur IDAM-Baileys digabung (VoIP, CallManager, rich message, auth state multi-DB, newsletter extra, MCP, dll). Lihat CHANGELOG.md.
-- WAProto diperbarui ke WhatsApp Web `2.3000.1057193885`.
-
-### [1.0.0]
-
-- Rilis pertama.
-- WAProto diperbarui ke WhatsApp Web `2.3000.1056643362`; versi WhatsApp Web bawaan (fallback) ikut disamakan.
-- Entitas lama yang sudah tidak ada di proto terbaru dihapus (tidak dipakai kode paket); `LIDMigrationMapping` dan `LIDMigrationMappingSyncPayload` dipertahankan.
-
----
+- QR + pairing-code auth, promoted Android client profiles (`Browsers.android()`), custom pairing codes
+- LID support: persistent PN ↔ LID mapping, canonical LID Signal sessions, username resolution + mapping store
+- Rich & interactive messages: buttons, lists, native-flow, carousels, albums (`sock.sendAlbumMessage` or `{ album }` content), polls, events, products, payment requests/orders, AI rich responses, Meta AI / bot planning replay
+- HTML app & multiplayer payloads (`Utils/html-app`, `Utils/html-multiplayer`), HTML page sending helpers
+- View-once recovery (`sock.readViewOnce`, sender-copy cache, placeholder resend), anti-delete store, chat themes & wallpapers
+- Groups & **communities**: create/link/unlink groups, invite codes (incl. v4), linked-group discovery, participant requests, approval/member-add modes, settings; group history export/import (signed bundles), membership history mode
+- Newsletters/channels: create/update/admin, follow/unfollow/mute, fetch updates, reactions, channel status posting, auto-follow configured channels
+- Status: text/image/video status, status mentions, group status stories
+- Voice & video calls: 1:1 and group calls, screen share, playlist controls (play/pause/resume/enqueue/skip)
+- Payments & business: payment requests/invites, catalog/product messages, order messages, business GraphQL, generic GraphQL executor (WWW/Facebook/WAMO)
+- Scheduled messages: send scheduler + conditional-reveal scheduled-message protocol (parse/decrypt/build)
+- History: chunked history queue, offline resume processor/queue, sync-key auto-resolution, welcome flows
+- Labels, contacts, quick replies, profile management, privacy settings, disappearing messages, event messages
+- ConsumerApplication message decoding (`Utils/consumer-application`, proto types included)
+- MCP server (`lib/Mcp`) exposing socket tools over stdio/HTTP
+
+## Auth state stores
+
+- `useMultiFileAuthState` (with pre-key pruning)
+- `useSqliteAuthState` — single-file SQLite session (AES-256-GCM encryption at rest, auto pre-key pruning, compaction)
+- `useMongoFileAuthState`, multi-session manager, session pool, `Store/make-lite-store` (memory/SQLite/Redis backends with TTL + size limits), `Store/keyed-db`
+
+## Stores & utilities
+
+Chat/contact/group stores (in-memory, cache-manager), LRU/TTL caches (`Utils/ttl-cache`, `Utils/lru-map`), bounded-collection helpers, consumer crypto worker pool (`Utils/worker-pool`), zip (`Utils/zip`), command loader for prefix bots (`Utils/command-loader`), optional native bridge loader (`Utils/native-bridge`), bug-payload detector (`Utils/bug-payload-shield`, emits `bugPayload.detected`).
 
 ## Contact
 
-- WhatsApp : [+62 815-4950-1054](https://wa.me/6281549501054)
-- Instagram: [@qwerty267_](https://instagram.com/qwerty267_)
-
----
-
-## Contributors
-
-- Kaze ([kazehayadev01](https://github.com/kazehayadev01))
-- [Kelvin](https://github.com/vfmarket24-alt)
-- Tayro
-
----
+- WhatsApp: [+2348131210749](https://wa.me/2348131210749)
+- Maintainer: [askforsexx-art](https://github.com/askforsexx-art)
 
 ## Credits
 
-Lihat [CREDITS.md](CREDITS.md).
+See [CREDITS.md](CREDITS.md).
 
 ## License
 
-MIT © Kaze, Kelvin, Tayro
+MIT © askforsexx-art. Based on [Baileys](https://github.com/WhiskeySockets/Baileys) by WhiskeySockets (MIT). Some components ported from MIT-licensed community forks; Baileys-Neo components are vendored separately under GPL-3.0 in `vendor/neo/` with their license preserved.

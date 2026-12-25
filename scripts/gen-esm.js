@@ -23,7 +23,7 @@ if (bad.length) {
     process.exit(1)
 }
 
-const out = `// Wrapper ESM untuk @kazehayadev1/idam-baileys (dual package CJS + ESM).
+const out = `// ESM wrapper for @askforsexx-art/idam-baileys (dual CJS + ESM package).
 // File ini DIBUAT OTOMATIS oleh scripts/gen-esm.js - jangan diedit manual.
 // Kode asli tetap CommonJS (lib/index.js); wrapper ini hanya memuatnya via
 // createRequire sehingga hanya ada SATU instance modul (tidak ada dual-package hazard).

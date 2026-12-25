@@ -32,7 +32,7 @@ console.log('  proto round-trip: OK');
 
 
 const pkg = require('../package.json');
-assert.strictEqual(pkg.name, '@kazehayadev1/idam-baileys', 'package must be rebranded to idam-baileys');
+assert.strictEqual(pkg.name, '@askforsexx-art/idam-baileys', 'package must be rebranded to @askforsexx-art/idam-baileys');
 assert.strictEqual(pkg.version, '2.0.0');
 assert.strictEqual(typeof baileys.RateLimitQueue, 'function', 'RateLimitQueue missing');
 assert.strictEqual(typeof baileys.UsernameMappingStore, 'function', 'UsernameMappingStore missing');

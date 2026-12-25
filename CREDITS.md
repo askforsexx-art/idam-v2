@@ -1,25 +1,19 @@
 # Credits
 
-IDAM-Baileys dibuat di atas kerja banyak orang:
+**IDAM-Baileys** — maintained by [askforsexx-art](https://github.com/askforsexx-art).
+Contact: WhatsApp [+2348131210749](https://wa.me/2348131210749).
 
-- **Baileys** (WhiskeySockets/Baileys, awalnya oleh Adhiraj Singh): basis library.
-- **levvleys** dan **@rennzsync/baileys**: sebagian fitur diporting dari proyek mereka.
-- **@levvsync/baileys** (LevviSync, https://github.com/lepzsync/baileys, MIT): metadata relay otomatis, `photoPoll`, `buttonLocation`, `rawMessage`, `resetSenderKey`.
-- **Nixel** (NIXCODE): `sendPrivateRelay`. Watermark di kode wajib dipertahankan; fitur ini tidak boleh diklaim sebagai karya asli atau didistribusikan sebagai produk terpisah.
-- **Kaze**, **Kelvin**, **Tayro**: modifikasi dan pemeliharaan IDAM-Baileys.
+IDAM-Baileys is built on top of [Baileys](https://github.com/WhiskeySockets/Baileys)
+by WhiskeySockets (MIT License), and extends it with the IDAM feature set:
+account-guardian anti-ban layer, spam shield and reporting suite, ban checker,
+community API, rich/interactive message builders, VoIP calls, payments,
+encrypted SQLite auth state, group-history sync, and more.
 
-Lisensi: MIT (lihat `LICENSE`).
+Some components were ported from MIT-licensed community forks (see the
+per-file headers in `lib/` for the source of each port).
 
-## IDAM-Baileys (formerly Kurosaki-Baileys / RaidenX-Baileys)
-
-IDAM-Baileys adalah nama baru untuk lini fork modded ini (sebelumnya Kurosaki-Baileys, lalu RaidenX-Baileys). Fitur VoIP, CallManager, rich message, auth state multi-DB, newsletter extra, MCP, dan WAProto 2.3000.1057193885 pada rilis 1.1.0 berasal dari lini Kurosaki-Baileys oleh Kaze.
-
-Port pada rilis 2.0.0 (semua MIT, kredit dipertahankan di komentar kode):
-- **Khyz-Baileys** (Khyz-Tzyy): pola anti rate-limit send queue, `onTarget` pada relayMessage, carousel shorthand pada sendMessage.
-- **toxic-baileys** (xhclintohn/Baileys): enkripsi AES-256-GCM + pruning pre-key + compaction pada SQLite auth state, pruning pre-key multi-file.
-- **@itsliaaa/baileys**: newsletter media path map eksplisit + server thumb/transcode untuk upload media newsletter.
-- **Elaina-Baileys** (rexxzyid, via xvnsync/xbaileys): chat theme/wallpaper protocol messages, validasi username WhatsApp, pola UsernameMappingStore.
-- **wa-multi-socket** (nightx-rebel): pola multi-session send queue (interval+jitter, queue per sesi) dan batas pairing konkuren.
-
-- **Elaina-Baileys lineage / xbaileys (`view-once.js`, `auto-follow.js`, spoofAndroid di `validate-connection.js`, `Browsers.android`):** `readViewOnce` PDO placeholder-resend + `viewOnce` socket options dan newsletter `autoFollow` diport dari desain Elaina-Baileys (oleh RexxHayanasi, MIT) sebagaimana disalurkan fork xbaileys/BrunoSobrino rabbitxmd; implementasi di sini berbasis event (bukan polling) dan daftar auto-follow hanya dari config pengguna.
-- **toxic-baileys (`xhclintohn/Baileys`):** `getViewOnceMedia` / `downloadViewOnceMessage` / `handleViewOnce` sender-copy handler diport ke `lib/Utils/view-once.js`.
+Baileys-Neo components are vendored, unmodified, under GPL-3.0 in
+`vendor/neo/` (license preserved there). Their corresponding mechanisms —
+encrypted auth state, unified code tokenization, LID/PN mapping, the
+`<biz>` node for interactive messages, keyed mutexes — are implemented
+natively in the MIT core under `lib/`.

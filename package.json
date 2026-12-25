@@ -1,192 +1,187 @@
 {
-    "name": "@kazehayadev1/idam-baileys",
-    "version": "2.0.0",
-    "description": "IDAM-Baileys: advanced modded Baileys by Kaze - interactive & rich messages, VoIP/group calls, LID + username mapping, chat themes, multi-session, encrypted SQLite auth, newsletter fixes (WA 2.3000.1060042243)",
-    "keywords": [
-        "whatsapp",
-        "baileys",
-        "whatsapp-web",
-        "whatsapp-chat",
-        "whatsapp-group",
-        "botwa",
-        "libsignal",
-        "signal-protocol",
-        "typescript",
-        "idam",
-        "idam-baileys"
-    ],
-    "license": "MIT",
-    "author": "Kaze, Kelvin, Tayro (https://instagram.com/qwerty267_)",
-    "contributors": [
-        "Kaze (https://github.com/kazehayadev01)",
-        "Kelvin (https://github.com/vfmarket24-alt)",
-        "Tayro"
-    ],
-    "main": "lib/index.js",
-    "types": "lib/index.d.ts",
-    "module": "lib/index.mjs",
-    "exports": {
-        ".": {
-            "import": {
-                "types": "./lib/index.d.mts",
-                "default": "./lib/index.mjs"
-            },
-            "require": {
-                "types": "./lib/index.d.ts",
-                "default": "./lib/index.js"
-            },
-            "default": "./lib/index.js"
-        },
-        "./WAProto": {
-            "types": "./WAProto/index.d.ts",
-            "default": "./WAProto/index.js"
-        },
-        "./lib/*.js": "./lib/*.js",
-        "./lib/*.json": "./lib/*.json",
-        "./lib/*.mjs": "./lib/*.mjs",
-        "./lib/*": "./lib/*.js",
-        "./package.json": "./package.json"
+  "name": "@askforsexx-art/idam-baileys",
+  "version": "2.0.0",
+  "description": "IDAM-Baileys: advanced modded Baileys by askforsexx-art - account guardian anti-ban suite, spam shield, ban checker, communities, rich/interactive messages, VoIP/group calls, LID + username mapping, encrypted SQLite auth (WA 2.3000.1060042243)",
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "whatsapp-web",
+    "whatsapp-chat",
+    "whatsapp-group",
+    "botwa",
+    "libsignal",
+    "signal-protocol",
+    "typescript",
+    "idam",
+    "idam-baileys"
+  ],
+  "license": "MIT",
+  "author": "askforsexx-art",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "module": "lib/index.mjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/index.d.mts",
+        "default": "./lib/index.mjs"
+      },
+      "require": {
+        "types": "./lib/index.d.ts",
+        "default": "./lib/index.js"
+      },
+      "default": "./lib/index.js"
     },
-    "files": [
-        "lib/**/*",
-        "WAProto/*.js",
-        "WAProto/*.d.ts",
-        "WAProto/*.proto",
-        "engine-requirements.js"
-    ],
-    "scripts": {
-        "build:all": "tsc && typedoc",
-        "build:docs": "typedoc",
-        "build:esm": "node scripts/gen-esm.js",
-        "build:tsc": "tsc",
-        "changelog:last": "conventional-changelog -p angular -r 2",
-        "changelog:preview": "conventional-changelog -p angular -u",
-        "gen:protobuf": "sh WAProto/GenerateStatics.sh",
-        "lint": "node scripts/check-lib.js",
-        "lint:fix": "node scripts/check-lib.js",
-        "prepack": "",
-        "prepare": "",
-        "preinstall": "node ./engine-requirements.js",
-        "release": "release-it",
-        "test": "node scripts/smoke-test.js"
+    "./WAProto": {
+      "types": "./WAProto/index.d.ts",
+      "default": "./WAProto/index.js"
     },
-    "dependencies": {
-        "@adiwajshing/keyed-db": "^0.2.4",
-        "@cacheable/node-cache": "^3.1.3",
-        "@hapi/boom": "^10.0.1",
-        "async-mutex": "^0.5.0",
-        "axios": "^1.23.0",
-        "cache-manager": "4.0.1",
-        "fflate": "^0.8.2",
-        "fluent-ffmpeg": "^2.1.3",
-        "futoin-hkdf": "^1.5.1",
-        "libphonenumber-js": "^1.10.20",
-        "libsignal": "github:WhiskeySockets/libsignal-node",
-        "lodash": "^4.17.21",
-        "long": "^5.3.2",
-        "lru-cache": "^11.6.6",
-        "mathjax-full": "^3.2.2",
-        "music-metadata": "^13.7.0",
-        "node-cache": "^5.1.2",
-        "pino": "^10.4.0",
-        "protobufjs": "^8.8.1",
-        "rosedb": "^1.0.4",
-        "ws": "^8.23.4"
+    "./lib/*.js": "./lib/*.js",
+    "./lib/*.json": "./lib/*.json",
+    "./lib/*.mjs": "./lib/*.mjs",
+    "./lib/*": "./lib/*.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*",
+    "WAProto/*.js",
+    "WAProto/*.d.ts",
+    "WAProto/*.proto",
+    "engine-requirements.js"
+  ],
+  "scripts": {
+    "build:all": "tsc && typedoc",
+    "build:docs": "typedoc",
+    "build:esm": "node scripts/gen-esm.js",
+    "build:tsc": "tsc",
+    "changelog:last": "conventional-changelog -p angular -r 2",
+    "changelog:preview": "conventional-changelog -p angular -u",
+    "gen:protobuf": "sh WAProto/GenerateStatics.sh",
+    "lint": "node scripts/check-lib.js",
+    "lint:fix": "node scripts/check-lib.js",
+    "prepack": "",
+    "prepare": "",
+    "preinstall": "node ./engine-requirements.js",
+    "release": "release-it",
+    "test": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "@adiwajshing/keyed-db": "^0.2.4",
+    "@cacheable/node-cache": "^3.1.3",
+    "@hapi/boom": "^10.0.1",
+    "async-mutex": "^0.5.0",
+    "axios": "^1.23.0",
+    "cache-manager": "4.0.1",
+    "fflate": "^0.8.2",
+    "fluent-ffmpeg": "^2.1.3",
+    "futoin-hkdf": "^1.5.1",
+    "libphonenumber-js": "^1.10.20",
+    "libsignal": "github:WhiskeySockets/libsignal-node",
+    "lodash": "^4.17.21",
+    "long": "^5.3.2",
+    "lru-cache": "^11.6.6",
+    "mathjax-full": "^3.2.2",
+    "music-metadata": "^13.7.0",
+    "node-cache": "^5.1.2",
+    "pino": "^10.4.0",
+    "protobufjs": "^8.8.1",
+    "rosedb": "^1.0.4",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@adiwajshing/eslint-config": "github:adiwajshing/eslint-config",
+    "@types/got": "^9.6.11",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
+    "@types/sharp": "^0.32.0",
+    "@types/ws": "^8.18.2",
+    "conventional-changelog": "^8.1.3",
+    "conventional-changelog-angular": "^9.4.3",
+    "eslint": "^10.17.0",
+    "jest": "^30.5.2",
+    "jimp": "^2.3.1",
+    "json": "^11.0.0",
+    "link-preview-js": "^4.0.4",
+    "open": "^11.0.4",
+    "qrcode-terminal": "^0.12.0",
+    "release-it": "^21.3.0",
+    "sharp": "^0.35.6",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@nekodb/client": "*",
+    "@roamhq/wrtc": "*",
+    "audio-decode": "^2.1.3 || ^3.0.0 || ^4.0.0",
+    "ioredis": "^5.0.0 || ^6.0.0",
+    "jimp": "^0.16.1 || ^1.6.1 || ^2.3.1",
+    "link-preview-js": "^3.0.0 || ^4.0.4 || ^6.0.1",
+    "mongodb": "^6.0.0 || ^7.0.0",
+    "mysql2": "^3.0.0",
+    "node-datachannel": ">=0.33.6",
+    "pg": "^8.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "*"
+  },
+  "peerDependenciesMeta": {
+    "@nekodb/client": {
+      "optional": true
     },
-    "devDependencies": {
-        "@adiwajshing/eslint-config": "github:adiwajshing/eslint-config",
-        "@types/got": "^9.6.11",
-        "@types/jest": "^30.0.0",
-        "@types/node": "^24.19.5",
-        "@types/sharp": "^0.32.0",
-        "@types/ws": "^8.18.2",
-        "conventional-changelog": "^8.1.3",
-        "conventional-changelog-angular": "^9.4.3",
-        "eslint": "^10.17.0",
-        "jest": "^30.5.2",
-        "jimp": "^2.3.1",
-        "json": "^11.0.0",
-        "link-preview-js": "^4.0.4",
-        "open": "^11.0.4",
-        "qrcode-terminal": "^0.12.0",
-        "release-it": "^21.3.0",
-        "sharp": "^0.35.6",
-        "ts-jest": "^29.4.15",
-        "ts-node": "^10.9.2",
-        "typedoc": "^0.28.20",
-        "typescript": "^6.0.3"
+    "@roamhq/wrtc": {
+      "optional": true
     },
-    "peerDependencies": {
-        "@nekodb/client": "*",
-        "@roamhq/wrtc": "*",
-        "audio-decode": "^2.1.3 || ^3.0.0 || ^4.0.0",
-        "ioredis": "^5.0.0 || ^6.0.0",
-        "jimp": "^0.16.1 || ^1.6.1 || ^2.3.1",
-        "link-preview-js": "^3.0.0 || ^4.0.4 || ^6.0.1",
-        "mongodb": "^6.0.0 || ^7.0.0",
-        "mysql2": "^3.0.0",
-        "node-datachannel": ">=0.33.6",
-        "pg": "^8.0.0",
-        "qrcode-terminal": "^0.12.0",
-        "sharp": "*"
+    "audio-decode": {
+      "optional": true
     },
-    "peerDependenciesMeta": {
-        "@nekodb/client": {
-            "optional": true
-        },
-        "@roamhq/wrtc": {
-            "optional": true
-        },
-        "audio-decode": {
-            "optional": true
-        },
-        "ioredis": {
-            "optional": true
-        },
-        "jimp": {
-            "optional": true
-        },
-        "link-preview-js": {
-            "optional": true
-        },
-        "mongodb": {
-            "optional": true
-        },
-        "mysql2": {
-            "optional": true
-        },
-        "node-datachannel": {
-            "optional": true
-        },
-        "pg": {
-            "optional": true
-        },
-        "qrcode-terminal": {
-            "optional": true
-        },
-        "sharp": {
-            "optional": true
-        }
+    "ioredis": {
+      "optional": true
     },
-    "packageManager": "pnpm@10.28.2",
-    "engines": {
-        "node": ">=20.0.0"
+    "jimp": {
+      "optional": true
     },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/kazehayadev01/raidenx-baileys.git"
+    "link-preview-js": {
+      "optional": true
     },
-    "optionalDependencies": {
-        "@zapo-js/native": "^0.1.0",
-        "better-sqlite3": "^12.11.1",
-        "sql.js": "^1.17.0"
+    "mongodb": {
+      "optional": true
     },
-    "homepage": "https://github.com/kazehayadev01/raidenx-baileys#readme",
-    "bugs": {
-        "url": "https://github.com/kazehayadev01/raidenx-baileys/issues"
+    "mysql2": {
+      "optional": true
     },
-    "overrides": {
-        "parse5": "^8.1.1",
-        "minimatch": "^11.0.22"
+    "node-datachannel": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "qrcode-terminal": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
     }
+  },
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askforsexx-art/idam-v2.git"
+  },
+  "optionalDependencies": {
+    "@zapo-js/native": "^0.1.0",
+    "better-sqlite3": "^12.11.1",
+    "sql.js": "^1.17.0"
+  },
+  "homepage": "https://github.com/askforsexx-art/idam-v2#readme",
+  "bugs": {
+    "url": "https://github.com/askforsexx-art/idam-v2/issues"
+  },
+  "overrides": {
+    "parse5": "^8.1.1",
+    "minimatch": "^11.0.22"
+  }
 }
