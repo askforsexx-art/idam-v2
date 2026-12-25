@@ -116,6 +116,9 @@ Companion utilities: `Utils/proxy-rotator` (SOCKS5/HTTP pool rotation), `Utils/c
 - Labels, contacts, quick replies, profile management, privacy settings, disappearing messages, event messages
 - ConsumerApplication message decoding (`Utils/consumer-application`, proto types included)
 - MCP server (`lib/Mcp`) exposing socket tools over stdio/HTTP
+- On-demand recent conversations: `sock.fetchRecentConversations(conversationCount, messagesPerConversation)` requests full history for your most recent chats (answers via `messaging.history_set`)
+- Live WA Web version sync: the socket fetches the client version WhatsApp is currently serving (sw.js, check-update fallback) and announces it at login, falling back to the bundled [`2, 3000, 1060740457`] when unreachable or older — toggle with `syncWaWebVersion: false`
+- Clean console: libsignal session noise is filtered automatically (set `IDAM_BAILEYS_VERBOSE=1` to see everything); a one-time startup banner prints unless `IDAM_BAILEYS_NO_BANNER=1`
 
 ## Auth state stores
 
@@ -126,6 +129,19 @@ Companion utilities: `Utils/proxy-rotator` (SOCKS5/HTTP pool rotation), `Utils/c
 ## Stores & utilities
 
 Chat/contact/group stores (in-memory, cache-manager), LRU/TTL caches (`Utils/ttl-cache`, `Utils/lru-map`), bounded-collection helpers, consumer crypto worker pool (`Utils/worker-pool`), zip (`Utils/zip`), command loader for prefix bots (`Utils/command-loader`), optional native bridge loader (`Utils/native-bridge`), bug-payload detector (`Utils/bug-payload-shield`, emits `bugPayload.detected`).
+
+## Live session test
+
+Verify a real WhatsApp session end-to-end (pairing, connection, live version sync, on-demand recent conversations):
+
+```bash
+node scripts/live-session-test.js                      # QR pairing, then observe-only checks
+node scripts/live-session-test.js --pair 2348012345678 # pairing-code flow (country code + number)
+node scripts/live-session-test.js --recent             # also request recent conversations history
+TEST_JID=234...@s.whatsapp.net node scripts/live-session-test.js --send   # send one test message
+```
+
+The session is stored in `./idam-auth` (override with `AUTH_DIR`). Nothing is sent unless `--send` and `TEST_JID` are both given.
 
 ## Contact
 

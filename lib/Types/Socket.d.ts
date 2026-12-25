@@ -68,6 +68,7 @@ export type SocketConfig = {
   logger: ILogger;
    
   version: WAVersion;
+  syncWaWebVersion?: boolean;
    
   browser: WABrowserDescription;
    
