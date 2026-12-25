@@ -1,5 +1,5 @@
 import { proto } from '../../WAProto/index.js';
-import type { GroupMetadata, ParticipantAction, SocketConfig, WAMessageKey } from '../Types/index.js';
+import type { GroupAdminReport, GroupMetadata, ParticipantAction, SocketConfig, WAMessageKey } from '../Types/index.js';
 import { type BinaryNode } from '../WABinary/index.js';
 export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupMetadata: (jid: string) => Promise<GroupMetadata>;
@@ -31,6 +31,9 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     groupSettingUpdate: (jid: string, setting: "announcement" | "not_announcement" | "locked" | "unlocked") => Promise<void>;
     groupMemberShareHistoryMode: (jid: string, mode: 'admin_share' | 'all_member_share') => Promise<void>;
     groupMemberAddMode: (jid: string, mode: "admin_add" | "all_member_add") => Promise<void>;
+    groupAllowAdminReports: (jid: string, allow: boolean) => Promise<void>;
+    groupFetchAdminReports: (jid: string) => Promise<GroupAdminReport[]>;
+    groupReportMessageToAdmins: (jid: string, messageId: string) => Promise<void>;
     groupJoinApprovalMode: (jid: string, mode: "on" | "off") => Promise<void>;
     groupFetchAllParticipating: () => Promise<{
         [_: string]: GroupMetadata;
@@ -140,3 +143,4 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
 export declare const extractGroupMetadata: (result: BinaryNode) => GroupMetadata;
 export type GroupsSocket = ReturnType<typeof makeGroupsSocket>;
 
+export declare const extractGroupAdminReports: (result: BinaryNode) => GroupAdminReport[];

@@ -195,6 +195,7 @@ export * from "./connection-resilience.js";
 export * from "./offline-batch-requester.js";
 export * from "./protocol-debug.js";
 export * from "./assert-sessions.js";
+export * from "./bsuid.js";
 export * from "./use-keyv-auth-state.js";
 export * from "./argo.js";
 export * from "./cstoken.js";

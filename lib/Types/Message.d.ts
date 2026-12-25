@@ -224,6 +224,7 @@ export type StickerPackItem =
   | WAMediaUpload
   | {
       sticker?: WAMediaUpload;
+    requestLocation?: boolean;
       data?: WAMediaUpload;
       emojis?: string[];
       accessibilityLabel?: string;

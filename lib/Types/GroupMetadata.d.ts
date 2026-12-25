@@ -55,6 +55,9 @@ export interface GroupMetadata {
      
     author?: string;
     authorPn?: string;
+    authorUsername?: string;
+    allowAdminReports?: boolean;
+    suspended?: boolean;
 }
 export interface WAGroupCreateResponse {
     status: number;
@@ -70,3 +73,11 @@ export interface GroupModificationResponse {
     };
 }
 
+
+export interface GroupAdminReport {
+    messageId: string;
+    reporters: {
+        jid: string;
+        timestamp: number;
+    }[];
+}
