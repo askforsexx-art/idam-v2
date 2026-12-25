@@ -13,7 +13,7 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
         status: string;
         jid: string | undefined;
     }[]>;
-    groupParticipantsUpdate: (jid: string, participants: string[], action: ParticipantAction) => Promise<{
+    groupParticipantsUpdate: (jid: string, participants: string[], action: ParticipantAction, tag?: string) => Promise<{
         status: string;
         jid: string | undefined;
         content: BinaryNode;

@@ -418,6 +418,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     jid: string,
     participants: string[],
     action: import("../index.js").ParticipantAction,
+    tag?: string,
   ) => Promise<
     {
       status: string;
@@ -703,6 +704,12 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   PAYMENT_LIMITS: import("./payments.js").PAYMENT_LIMITS;
   sendInteractive: (jid: string, content: any, options?: any) => Promise<any>;
   scheduler: import("../Utils/outbound-scheduler.js").OutboundScheduler;
+  setChatTheme: (jid: string, theme: string | any, options?: any) => Promise<any>;
+  setChatThemeColor: (jid: string, colorOptions?: any, options?: any) => Promise<any>;
+  clearChatTheme: (jid: string, options?: any) => Promise<any>;
+  setChatWallpaper: (jid: string, image: any, options?: any) => Promise<any>;
+  updateMemberLabel: (jid: string, memberLabel: string, options?: any) => Promise<any>;
+  spamShield?: import("../Utils/spam-shield.js").SpamShield;
   messageScheduler: any;
   broadcast: (jids: string[], content: any, opts?: any) => Promise<any[]>;
   presencePulse: (jid: string, opts?: any) => Promise<void>;
@@ -732,3 +739,4 @@ export declare const makeGroupSenderKeys: (deps: any) => any;
 export declare const bindPaymentSuite: (sock: any, options?: any) => any;
 export declare const makeAccountRegistrationSocket: (sock: any) => any;
 export declare const makeManagedAccountSocket: (sock: any) => any;
+export declare const makeChatThemeSocket: (config: import("../Types/index.js").SocketConfig) => any;

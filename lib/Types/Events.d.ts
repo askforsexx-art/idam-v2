@@ -67,6 +67,7 @@ export type BaileysEventMap = {
         error?: Boom;
     }[];
      
+    'spam.detected': { message: import("./Message.js").WAMessage; jid: string; sender: string; score: number; verdict: 'suspicious' | 'spam'; signals: { id: string; weight: number; detail: string }[] };
     'messages.upsert': {
         messages: WAMessage[];
         type: MessageUpsertType;

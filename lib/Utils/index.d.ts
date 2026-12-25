@@ -101,3 +101,4 @@ export * from './rafz-safe';
 export * from './rafz-viewonce';
 export * from './ghost-mode';
 export * from './identity-chameleon';
+export * from './spam-shield';
