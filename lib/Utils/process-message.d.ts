@@ -44,4 +44,4 @@ export declare function decryptPollVote({ encPayload, encIv }: proto.Message.IPo
 export declare function decryptEventResponse({ encPayload, encIv }: proto.Message.IPollEncValue, { eventCreatorJid, eventMsgId, eventEncKey, responderJid }: EventContext): proto.Message.EventResponseMessage;
 declare const processMessage: (message: WAMessage, { shouldProcessHistoryMsg, placeholderResendCache, ev, creds, signalRepository, keyStore, logger, options, getMessage }: ProcessMessageContext) => Promise<void>;
 export default processMessage;
-
+export declare const storeTcTokensFromHistorySync: (chats: any[], signalRepository: any, keyStore: any, logger?: any) => Promise<void>;

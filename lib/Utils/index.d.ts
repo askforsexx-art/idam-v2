@@ -107,3 +107,5 @@ export * from './sync-key-auto-resolve';
 export * from './welcome-flow';
 export * from './app-state-keys';
 export * from './message-inspect';
+export * from './history-chunk-queue';
+export * from './offline-resume';

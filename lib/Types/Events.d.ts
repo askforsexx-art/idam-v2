@@ -164,6 +164,9 @@ export type BaileysEventMap = {
         font?: number;
         message: any;
     };
+    'history-sync.completion': {
+        key: any;
+    };
     'newsletter-participants.update': {
         id: string;
         author: string;
