@@ -152,6 +152,18 @@ export type BaileysEventMap = {
         server_id: string;
         count: number;
     };
+    'newsletter.status': {
+        id: string;
+        channelJid: string;
+        type: string;
+        serverId?: string;
+        messageTimestamp: number;
+        offline: boolean;
+        text?: string;
+        backgroundArgb?: number;
+        font?: number;
+        message: any;
+    };
     'newsletter-participants.update': {
         id: string;
         author: string;
