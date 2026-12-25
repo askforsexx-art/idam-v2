@@ -1,0 +1,12 @@
+export declare const PreKeyError: any;
+export declare const MessageCounterError: any;
+export declare const SessionError: any;
+export declare const UntrustedIdentityKeyError: any;
+export declare const SignalError: any;
+export declare const SessionRecord: any;
+export declare const SessionCipher: any;
+export declare const SessionBuilder: any;
+export declare const ProtocolAddress: any;
+export declare const keyhelper: any;
+export declare const curve: any;
+export declare const crypto: any;

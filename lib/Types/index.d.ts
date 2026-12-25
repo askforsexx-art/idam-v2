@@ -71,3 +71,5 @@ export type CurveKeyPair = {
 };
 export * from './RichType';
 export * from './Newsletter.idam';
+export * from "./MessageAssociation.js";
+export * from "./MexUpdates.js";

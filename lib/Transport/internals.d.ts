@@ -1,0 +1,16 @@
+export declare const generateIdentityKeyPair: any;
+export declare const ProtocolAddress: any;
+export declare const errors: any;
+export declare const PreKeyError: any;
+export declare const MessageCounterError: any;
+export declare const SessionError: any;
+export declare const UntrustedIdentityKeyError: any;
+export declare const SignalError: any;
+export declare const ChainType: any;
+export declare const BaseKeyType: any;
+export declare const queueJob: any;
+export declare const generateRegistrationId: any;
+export declare const generateSignedPreKey: any;
+export declare const generatePreKey: any;
+declare const _default: any;
+export default _default;
