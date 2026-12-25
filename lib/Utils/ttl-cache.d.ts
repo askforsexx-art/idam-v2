@@ -27,3 +27,20 @@ export declare class TTLCache<T = any> {
     readonly size: number;
 }
 export default TTLCache;
+
+export type SweepBudget = { remaining: number };
+export declare const startExpiring: (cache: { expire(now: number, budget?: SweepBudget): Generator<void> | void }) => void;
+export declare const stopExpiring: (cache: { expire(now: number, budget?: SweepBudget): Generator<void> | void }) => void;
+export declare class TtlCache<T = any> {
+    constructor(options: { stdTTL: number; updateAgeOnGet?: boolean });
+    readonly size: number;
+    get(key: string): T | undefined;
+    set(key: string, value: T, ttl?: number): boolean;
+    del(key: string): number;
+    mget(keys: string[]): Promise<Record<string, T>>;
+    mset(entries: Array<{ key: string; value: T }>): boolean;
+    mdel(keys: string[]): number;
+    flushAll(): void;
+    close(): void;
+    expire(now: number, budget?: SweepBudget): Generator<void> | void;
+}

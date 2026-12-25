@@ -30,6 +30,7 @@ export interface PrivateRelayOptions {
     ai?: boolean;
     useUserDevicesCache?: boolean;
     cachedGroupMetadata?: (jid: string) => Promise<AnyObject | undefined>;
+    detectGroupDistributionMismatch?: boolean;
     useCachedGroupMetadata?: boolean;
      
     statusJidList?: string[];
@@ -172,7 +173,8 @@ export interface WASocket {
     revokeNewsletterStatus(jid: string, statusId: string, options?: { ackTimeoutMs?: number }): Promise<NewsletterStatusSendResult>;
     getNewsletterStatuses(jid: string, options?: { count?: number; before?: number | string; after?: number | string; viewRole?: string }): Promise<NewsletterStatusList>;
     getNewsletterStatusUpdates(jid: string, options?: { count?: number; since?: number | string; before?: number | string; after?: number | string }): Promise<NewsletterStatusList>;
-    readMessages(keys: proto.IMessageKey[]): Promise<void>;
+    readMessages(keys: proto.IMessageKey[], options?: { perChat?: boolean }): Promise<void>;
+    markPlayed(key: proto.IMessageKey): Promise<void>;
     getUsername(): Promise<UsernameInfo>;
     setUsername(username: string): Promise<void>;
     removeUsername(): Promise<void>;
@@ -185,6 +187,16 @@ export interface WASocket {
     getKnownUsername(jid: string): string | undefined;
     applySyncedOwnUsername(username: string | null): Promise<void>;
     updateStatusAudience(setting: any): Promise<any>;
+    updateStatusMute(jid: string, muted: boolean): Promise<void>;
+    communitySubgroups(parent: string, hint?: string): Promise<any[]>;
+    communitySubgroupCounts(parent: string, hint?: string): Promise<any[]>;
+    communityGroupInfo(parent: string, child: string, hint?: string): Promise<any>;
+    communityJoinGroup(parent: string, child: string, kind?: string): Promise<any>;
+    communityAllowMemberGroupCreation(parent: string, allowed: boolean): Promise<void>;
+    communitySuggestions(parent: string, hint: string): Promise<any[]>;
+    communitySuggestGroup(parent: string, proposal: any): Promise<any>;
+    communityReviewSuggestions(parent: string, suggestions: any[], action: string): Promise<any[]>;
+    communityTransferOwnership(parent: string, newOwner: string): Promise<void>;
     getAgents(): Promise<any[]>;
     getChatAssignment(jid: string): Promise<any>;
     getAssignedChats(agent: any): Promise<string[]>;

@@ -21,6 +21,7 @@ export type BaileysEventMap = {
         chats: Chat[];
         contacts: Contact[];
         messages: WAMessage[];
+        statuses?: WAMessage[];
         lidPnMappings?: LIDMapping[];
         isLatest?: boolean;
         progress?: number | null;
@@ -87,6 +88,20 @@ export type BaileysEventMap = {
     'message-receipt.update': MessageUserReceiptUpdate[];
     'groups.upsert': GroupMetadata[];
     'groups.update': Partial<GroupMetadata>[];
+    'messages.distribution-mismatch': {
+        key: WAMessageKey;
+    };
+    'community.owner.update': {
+        id: string;
+        oldOwner?: string;
+        newOwner: string;
+        timestamp: number;
+    };
+    'status-mute.update': {
+        id: string;
+        idAlt?: string;
+        muted: boolean;
+    };
      
     'group-participants.update': {
         id: string;

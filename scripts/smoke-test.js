@@ -9,7 +9,7 @@ const makeWASocket = baileys.default || baileys.makeWASocket;
 assert.strictEqual(typeof makeWASocket, 'function', 'makeWASocket/default export missing');
 assert.strictEqual(typeof baileys.useMultiFileAuthState, 'function', 'useMultiFileAuthState missing');
 assert.ok(baileys.proto && baileys.proto.Message, 'proto.Message missing');
-assert.deepStrictEqual(baileys.version, [2, 3000, 1060042243], `unexpected WA version: ${baileys.version}`);
+assert.deepStrictEqual(baileys.version, [2, 3000, 1060740457], `unexpected WA version: ${baileys.version}`);
 
 
 
@@ -32,7 +32,7 @@ console.log('  proto round-trip: OK');
 
 
 const pkg = require('../package.json');
-assert.strictEqual(pkg.name, '@askforsexx-art/idam-baileys', 'package must be rebranded to @askforsexx-art/idam-baileys');
+assert.strictEqual(pkg.name, '@ask123/idam-baileys', 'package must be rebranded to @ask123/idam-baileys');
 assert.strictEqual(pkg.version, '2.0.0');
 assert.strictEqual(typeof baileys.RateLimitQueue, 'function', 'RateLimitQueue missing');
 assert.strictEqual(typeof baileys.UsernameMappingStore, 'function', 'UsernameMappingStore missing');

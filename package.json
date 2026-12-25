@@ -1,7 +1,7 @@
 {
-  "name": "@askforsexx-art/idam-baileys",
-  "version": "2.0.0",
-  "description": "IDAM-Baileys: advanced modded Baileys by askforsexx-art - account guardian anti-ban suite, spam shield, ban checker, communities, rich/interactive messages, VoIP/group calls, LID + username mapping, encrypted SQLite auth (WA 2.3000.1060042243)",
+  "name": "@ask123/idam-baileys",
+  "version": "2.1.0",
+  "description": "IDAM-Baileys: advanced modded Baileys by askforsexx-art - account guardian anti-ban suite, spam shield, ban checker, communities, rich/interactive messages, VoIP/group calls, LID + username mapping, encrypted SQLite auth (WA 2.3000.1060740457)",
   "keywords": [
     "whatsapp",
     "baileys",

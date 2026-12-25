@@ -21,34 +21,39 @@
 
 IDAM-Baileys is an open-source library based on Baileys, heavily extended for WhatsApp automation and large-scale integrations.
 
-It is designed to be lightweight, fast, and easy to use, with support for the newest WhatsApp bot features — including **LID** (PN ↔ LID) resolution, username mapping, chat themes, voice/video calls, payments, communities, channels, and the full anti-ban / anti-spam suite described below. Ships against WhatsApp Web `2.3000.1060042243`.
+It is designed to be lightweight, fast, and easy to use, with support for the newest WhatsApp bot features — including **LID** (PN ↔ LID) resolution, username mapping, chat themes, voice/video calls, payments, communities, channels, and the full anti-ban / anti-spam suite described below. Ships against WhatsApp Web `2.3000.1060740457`.
 
 ---
 
 ## Install
 
-From GitHub (works today, all platforms including Termux):
+From npm:
 
 ```bash
-npm install github:askforsexx-art/idam-v2
+npm install @ask123/idam-baileys
 ```
 
 Fast install without the optional native addons (better-sqlite3, rosedb, zapo):
 
 ```bash
-npm install github:askforsexx-art/idam-v2 --omit=optional
+npm install @ask123/idam-baileys --omit=optional
 ```
 
-The package installs under its npm name `@askforsexx-art/idam-baileys`, so all
-imports below stay the same. (The npm registry release under that name is
-pending a publish token; until then use the GitHub install above.)
+Or straight from GitHub (all platforms including Termux):
+
+```bash
+npm install github:askforsexx-art/idam-v2
+```
+
+All three install the same code under the package name
+`@ask123/idam-baileys`, so the imports below stay the same.
 
 ## Quick start
 
 CommonJS:
 
 ```js
-const { default: makeWASocket, useMultiFileAuthState } = require('@askforsexx-art/idam-baileys')
+const { default: makeWASocket, useMultiFileAuthState } = require('@ask123/idam-baileys')
 
 const { state, saveCreds } = await useMultiFileAuthState('./session')
 const sock = makeWASocket({ auth: state })
@@ -58,10 +63,10 @@ sock.ev.on('creds.update', saveCreds)
 ESM:
 
 ```js
-import makeWASocket, { useMultiFileAuthState, proto } from '@askforsexx-art/idam-baileys'
+import makeWASocket, { useMultiFileAuthState, proto } from '@ask123/idam-baileys'
 ```
 
-Deep imports work through the package `exports` map, e.g. `@askforsexx-art/idam-baileys/lib/Utils/crypto` and `@askforsexx-art/idam-baileys/WAProto`.
+Deep imports work through the package `exports` map, e.g. `@ask123/idam-baileys/lib/Utils/crypto` and `@ask123/idam-baileys/WAProto`.
 
 ---
 
