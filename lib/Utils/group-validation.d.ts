@@ -1,0 +1,15 @@
+export declare const PARTICIPANT_ACTIONS: readonly string[];
+export declare const REQUEST_ACTIONS: readonly string[];
+export declare const GROUP_SETTINGS: readonly string[];
+export declare const MEMBER_ADD_MODES: readonly string[];
+export declare const JOIN_APPROVAL_MODES: readonly string[];
+export declare const assertGroupJid: (method: string, jid: string, name?: string) => void;
+export declare const assertParticipants: (method: string, participants: string[]) => void;
+export declare const assertOptionalParticipants: (method: string, participants?: string[]) => void;
+export declare const assertOneOf: (method: string, name: string, value: any, allowed: readonly any[]) => void;
+export declare const assertText: (method: string, name: string, value: string) => void;
+export declare const assertExpiration: (method: string, value: number) => void;
+export declare const normalizeInviteCode: (method: string, code: string) => string;
+export declare const assertInviteMessage: (method: string, inviteMessage: any) => void;
+export declare const parseGroupParticipant: (node: any) => any;
+export declare const parseParticipantResults: (result: any, parentTag: string, actionTag: string) => any[];

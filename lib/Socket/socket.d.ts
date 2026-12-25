@@ -31,6 +31,9 @@ export declare const makeSocket: (config: SocketConfig) => {
     end: (error: Error | undefined) => Promise<void>;
     onUnexpectedError: (err: Error | Boom, msg: string) => void;
     uploadPreKeys: (count?: number, retryCount?: number) => Promise<void>;
+    fetchNewChatMessageCap: () => Promise<any>;
+    fetchAccountReachoutTimelock: () => Promise<import("../Types/index.js").ReachoutTimelockState>;
+    registerSocketEndHandler: (handler: (error?: Error) => void | Promise<void>) => void;
     uploadPreKeysToServerIfRequired: () => Promise<void>;
     digestKeyBundle: () => Promise<void>;
     rotateSignedPreKey: () => Promise<void>;

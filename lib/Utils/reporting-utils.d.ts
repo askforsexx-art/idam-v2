@@ -8,4 +8,4 @@ export type ReportingField = {
 };
 export declare const shouldIncludeReportingToken: (message: proto.IMessage) => boolean;
 export declare const getMessageReportingToken: (msgProtobuf: Buffer, message: WAMessageContent, key: WAMessageKey) => Promise<BinaryNode | null>;
-
+export declare const extractReportingTokenContentForMessage: (msgProtobuf: Uint8Array) => Buffer;

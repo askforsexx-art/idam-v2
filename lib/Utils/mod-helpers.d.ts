@@ -17,3 +17,22 @@ export declare const jidTools: {
     phoneOf: (jid: string) => string;
     lidGuess: (pn: string) => string;
 };
+
+export declare const buildNativeButtons: (text: string, buttons?: any[], footer?: string) => any;
+export declare const buildListMessage: (text: string, buttonText: string, sections?: any[], footer?: string) => any;
+export declare const sendListMessage: (sock: any, jid: string, text: string, buttonText: string, sections: any[], footer?: string, opts?: any) => Promise<any>;
+export declare const buildAiRich: (text: string, opts?: any) => any;
+export declare const withAiIcon: (content?: any) => any;
+export declare const isLidJid: (jid: any) => boolean;
+export declare const lidToJid: (lid: string, map?: Record<string, string>) => string;
+export declare const resolveLid: (jid: string, keyOrMap?: any) => string;
+export declare const displayName: (pushName: string, jid: string, fallback?: string) => string;
+export declare const channelJid: (id: string) => string;
+export declare const buildAlbum: (items?: any[], caption?: string) => any;
+export declare const fullProfilePic: (sock: any, jid: string) => Promise<string>;
+export declare const sendNativeButtons: (sock: any, jid: string, text: string, buttons: any[], footer?: string, opts?: any) => Promise<any>;
+export declare const sendAiRich: (sock: any, jid: string, text: string, opts?: any) => Promise<any>;
+export declare const buildAiRichHtml: (html: string, opts?: any) => any;
+export declare const sendAiRichHtml: (sock: any, jid: string, html: string, opts?: any) => Promise<any>;
+export declare const buildSideButtons: (text: string, buttons?: any[], footer?: string, opts?: any) => any;
+export declare const sendSideButtons: (sock: any, jid: string, text: string, buttons: any[], footer?: string, opts?: any) => Promise<any>;

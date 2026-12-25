@@ -1,0 +1,13 @@
+export declare const createJidPlotter: any;
+export declare const getRemoteJidFromMessage: any;
+export declare const constructJidWithDevice: any;
+export declare const getJidVariants: any;
+export declare const isSameUser: any;
+export declare const formatJidDisplay: any;
+export declare const extractPhoneNumber: any;
+export declare const normalizePhoneToJid: any;
+export declare const plotJid: any;
+export declare const isSelf: any;
+export declare const getCurrentSenderInfo: any;
+export declare const getSenderPn: any;
+export declare const parseJid: any;

@@ -3,6 +3,7 @@ export * from "./GroupMetadata.js";
 export * from "./Chat.js";
 export * from "./Contact.js";
 export * from "./State.js";
+export * from "./Report.js";
 export * from "./Message.js";
 export * from "./Socket.js";
 export * from "./Events.js";

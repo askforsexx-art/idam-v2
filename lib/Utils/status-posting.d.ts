@@ -1,0 +1,10 @@
+export declare const StatusHelper: any;
+export declare const getStatusJid: any;
+export declare const STATUS_BROADCAST_JID: any;
+export declare const createAudioStatus: any;
+export declare const createVideoStatus: any;
+export declare const createImageStatus: any;
+export declare const createTextStatus: any;
+export declare const generateStatusMessageId: any;
+export declare const STATUS_FONTS: any;
+export declare const STATUS_BACKGROUNDS: any;

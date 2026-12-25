@@ -1,0 +1,1 @@
+export declare const withAutoReconnect: (makeSocketFn: () => any, opts?: { maxRetries?: number; baseDelayMs?: number; logger?: any }) => { start: () => Promise<any>; stop: () => void; current: () => any };

@@ -1,0 +1,15 @@
+export declare const buildSpamReportNode: (message: any, options: any, meJid?: string) => any;
+export declare const buildTargetReportNode: (jid: string, options?: any, meJid?: string) => any;
+export declare const parseReportId: (result: any) => string | null;
+export type ReportDeps = { query: (node: any) => Promise<any>; meJid?: string; updateBlockStatus?: (jid: string, action: string) => Promise<any>; ev?: any };
+export declare const reportSpamMessages: (messages: any[], deps: ReportDeps, options?: any) => Promise<{ reportId: string | null; messageId: string }[]>;
+export declare const reportTarget: (jid: string, deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportContact: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportGroup: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportStatus: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportNewsletter: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportChannelStatus: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportEvent: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const reportAndBlock: (jid: string, messages: any[], deps: ReportDeps, options?: any) => Promise<any>;
+export declare const attachReportSuite: (deps: ReportDeps) => any;
+export declare const makeReportSocket: (config: any) => any;

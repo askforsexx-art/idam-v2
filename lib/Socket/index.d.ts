@@ -655,6 +655,67 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   executeUSyncQuery: (
     usyncQuery: import("../index.js").USyncQuery,
   ) => Promise<import("../index.js").USyncQueryResult | undefined>;
+  fetchNewChatMessageCap: () => Promise<any>;
+  fetchAccountReachoutTimelock: () => Promise<import("../Types/index.js").ReachoutTimelockState>;
+  registerSocketEndHandler: (handler: (error?: Error) => void | Promise<void>) => void;
+  reportSpam: (target: any, options?: any) => Promise<any>;
+  reportTarget: (jid: string, options?: any) => Promise<any>;
+  reportSpamMessages: (messages: any[], options?: any) => Promise<any>;
+  reportContact: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportGroup: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportStatus: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportNewsletter: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportChannelStatus: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportEvent: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportAndBlock: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  reportSmart: (jid: string, messages?: any[], options?: any) => Promise<any>;
+  aiGroupMetadata: (jid: string) => Promise<any>;
+  aiGroupCreate: (subject: string, participants?: string[], options?: any) => Promise<any>;
+  aiGroupAddBot: (jid: string, botUser?: string) => Promise<any>;
+  aiGroupLeave: (id: string) => Promise<void>;
+  aiGroupParticipantsUpdate: (jid: string, participants: string[], action: string) => Promise<any>;
+  aiGroupUpdateSubject: (jid: string, subject: string) => Promise<void>;
+  aiGroupInviteCode: (jid: string) => Promise<string | undefined>;
+  aiGroupRevokeInvite: (jid: string) => Promise<string | undefined>;
+  aiGroupAcceptInvite: (code: string) => Promise<string | undefined>;
+  aiGroupSettingUpdate: (jid: string, setting: string) => Promise<void>;
+  aiGroupToggleEphemeral: (jid: string, ephemeralExpiration?: number) => Promise<void>;
+  fetchIntegrators: () => Promise<any[]>;
+  acceptInteropTOS: () => Promise<void>;
+  optInIntegrators: (integratorIds?: number[]) => Promise<void>;
+  optOutIntegrators: (integratorIds?: number[]) => Promise<void>;
+  resolveInteropUser: (externalId: string, integratorId: number) => Promise<any>;
+  resolveInteropUsers: (users: { externalId: string; integratorId: number }[]) => Promise<any[]>;
+  getReachabilitySettings: () => Promise<any>;
+  setReachabilitySettings: (users: { externalId: string; integratorId: number }[], enabled?: string) => Promise<void>;
+  blockInteropUser: (jid: string) => Promise<void>;
+  unblockInteropUser: (jid: string) => Promise<void>;
+  reportInteropSpam: (jid: string, spamFlow?: string) => Promise<void>;
+  trustInteropContact: (jid: string) => Promise<void>;
+  initInterop: () => Promise<any[]>;
+  INTEGRATOR_BIRDYCHAT: number;
+  INTEGRATOR_HAIKET: number;
+  requestPayment: (jid: string, request: any) => Promise<any>;
+  sendPayment: (jid: string, payment: any) => Promise<any>;
+  declinePaymentRequest: (jid: string, requestKey: any) => Promise<any>;
+  cancelPaymentRequest: (jid: string, requestKey: any) => Promise<any>;
+  sendPaymentInvite: (jid: string, invite?: any) => Promise<any>;
+  PAYMENT_LIMITS: import("./payments.js").PAYMENT_LIMITS;
+  sendInteractive: (jid: string, content: any, options?: any) => Promise<any>;
+  scheduler: import("../Utils/outbound-scheduler.js").OutboundScheduler;
+  messageScheduler: any;
+  broadcast: (jids: string[], content: any, opts?: any) => Promise<any[]>;
+  presencePulse: (jid: string, opts?: any) => Promise<void>;
+  health: () => any;
+  jidTools: import("../Utils/rafz-extras.js").jidTools;
+  commands: (conf?: any) => any;
+  vcardCard: import("../Utils/rafz-middleware.js").buildVCard;
+  reactionGuard: { allow: () => boolean };
+  sendContact: (jid: string, contacts: any, options?: any) => Promise<any>;
+  sendMiniApp: (jid: string, content: any, options?: any) => Promise<any>;
+  sendAI: (jid: string, content: any, options?: any) => Promise<any>;
+  sendSpoiler: (jid: string, content: any, options?: any) => Promise<any>;
+  sendGroupStatus: (jid: string, content: any, options?: any) => Promise<any>;
   onWhatsApp: (...phoneNumber: string[]) => Promise<
     | {
         jid: string;
@@ -664,5 +725,10 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
   >;
 };
 export default makeWASocket;
-
-
+export declare const makeReportSocket: (config: import("../Types/index.js").SocketConfig) => any;
+export declare const makeAIGroupsSocket: (config: import("../Types/index.js").SocketConfig) => any;
+export declare const makeInteropSocket: (config: import("../Types/index.js").SocketConfig) => any;
+export declare const makeGroupSenderKeys: (deps: any) => any;
+export declare const bindPaymentSuite: (sock: any, options?: any) => any;
+export declare const makeAccountRegistrationSocket: (sock: any) => any;
+export declare const makeManagedAccountSocket: (sock: any) => any;
