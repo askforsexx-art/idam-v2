@@ -116,3 +116,8 @@ export * from './meta-compositing';
 export * from './use-mongo-file-auth-state';
 export * from './session-pool';
 export * from './multi-auth-session';
+export * from './call-id';
+export * from './safe-json';
+export * from './view-once-cache';
+export * from './interactive-message';
+export * from './jid-display-normalization';

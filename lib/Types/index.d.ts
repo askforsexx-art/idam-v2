@@ -70,3 +70,4 @@ export type CurveKeyPair = {
   public: Uint8Array;
 };
 export * from './RichType';
+export * from './Newsletter.idam';
